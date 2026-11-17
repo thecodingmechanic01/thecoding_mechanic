@@ -371,8 +371,38 @@ def scene_outro(L, s, t):
     a, dy = reveal(t, 2.6); draw_rich_center(L, 1130, s["next"], F_BODY(40), a * .85, dy)
 
 
+def scene_chars(L, s, t):
+    """Characters as beads threaded on a string, appearing one by one; optional index numbers below.
+    fields: kicker (small label above), title, chars (string), index (bool), item_gap, note"""
+    d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): a, dy = reveal(t, .2); draw_rich_center(L, 270, s["kicker"], F_BODY(40), a, dy)
+    sz = fit_size(d, [s["title"]], F_HEAD, 76, W - 160)
+    a, dy = reveal(t, .4); draw_rich_center(L, 330, s["title"], F_HEAD(sz), a, dy)
+    chars = list(s["chars"]); n = len(chars); gap = float(s.get("item_gap", .5))
+    r = min(80, (W - 200) / (2.3 * n)); step = 2.3 * r; x0 = W / 2 - step * (n - 1) / 2; cy = 820
+    # the string: draws from left to right first
+    p = ease_io((t - .8) / 1.0)
+    if p > 0:
+        xa, xb = x0 - r * 1.6, x0 + step * (n - 1) + r * 1.6
+        d.line([(xa, cy), (xa + (xb - xa) * p, cy)], fill=MUTED + (200,), width=6)
+    for i, ch in enumerate(chars):
+        st = 1.6 + i * gap; q = ease_out((t - st) / APPEAR)
+        if q <= 0: continue
+        x = x0 + i * step; y = cy - (1 - back_out((t - st) / APPEAR)) * 120
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(10, 40, 70, int(255 * q)), outline=CYAN + (int(255 * q),), width=5)
+        d.text((x, y), ch, font=F_HEAD(int(r * 1.05)), fill=WHITE + (int(255 * q),), anchor="mm")
+        if s.get("index"):
+            ia = ease_out((t - st - .3) / APPEAR)
+            d.text((x, cy + r + 60), str(i), font=F_CODE(int(r * .8)), fill=ORANGE + (int(255 * ia),), anchor="mm")
+    if s.get("index"):
+        ia = ease_out((t - 1.6 - n * gap - .3) / APPEAR)
+        d.text((x0 - r * 1.2, cy + r + 60), "index", font=F_CODE(30), fill=MUTED + (int(255 * ia),), anchor="rm")
+    if s.get("note"):
+        a, dy = reveal(t, 1.6 + n * gap + .4); draw_rich_center(L, 1120, s["note"], F_BODY(46), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars}
 
 
 # ---------- voiceover (Kokoro, female) ----------
@@ -442,6 +472,10 @@ def make_vo(ep):
             dur = max(dur, s["_run_at"] + 3.0)
         if s["type"] == "eval":
             dur = max(dur, .8 + len(s["steps"]) * float(s.get("step_gap", 1.8)) + 2.5)
+        if s["type"] == "chars":
+            dur = max(dur, 1.6 + len(s["chars"]) * float(s.get("item_gap", .5)) + 2.5)
+        if s["type"] == "statement":
+            dur = max(dur, 4.0)
         if s["type"] == "analogy":
             dur = max(dur, 2.2 + len(s["items"]) * float(s.get("item_gap", 1.6)) + 2.0)
         if s["type"] == "quiz":
