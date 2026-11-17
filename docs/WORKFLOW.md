@@ -11,7 +11,7 @@
 | 1 Research | `/ig-viral`, `/ig-audit`, Claude in Chrome (Insights) | niche + own stats → `analytics/*.csv`, `content/research/` |
 | 2 Write | `/ig-reel` + [`content/voice.md`](../content/voice.md) | topic → episode in `content/topics.json` |
 | 3 Check | `pipeline/lint_content.py` (runs ig-reel `hookscore`, ig-caption `caption.py`, ig-human `detect.py`) | hook ≥ 50, caption rules, script not AI-sounding → `content_report.txt` |
-| 4 Voice | Kokoro `af_heart` (female), speed 0.9 | each `vo` line → narration; **scene length = speech length + pause** |
+| 4 Voice | Kokoro `af_heart` (female), speed 0.8, 0.45 s between sentences | each `vo` line → narration; **scene length = speech length + pause** |
 | 5 Render | `pipeline/render.py` | → `output/ep<id>/ep<id>.mp4` (1080×1920, 30 fps) |
 | 6 QA | `pipeline/qa.py` | format, 15–180 s, −14 LUFS, `contact_sheet.png` |
 | 7 Post | Claude in Chrome, **your approval every time** | `READY_TO_POST.md` → Instagram |

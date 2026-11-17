@@ -31,7 +31,8 @@ GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
 COL = {"c": CYAN, "o": ORANGE, "w": WHITE}
 
 # pacing: calm, never rushed
-VOICE, SPEED = "af_heart", 0.9
+VOICE, SPEED = "af_heart", 0.8   # slower so beginners can follow (was 0.9)
+SENTENCE_PAUSE, CLAUSE_PAUSE = .45, .15   # seconds of silence after . ? ! and after , ; (kokoro-onnx)
 LEAD, TAIL = .6, 1.3          # silence before / after each spoken line
 APPEAR = .7                   # seconds for one element to settle in
 STAGGER = .5                  # gap between consecutive elements
@@ -390,7 +391,8 @@ def voice_engine():
             k = Kokoro(*(os.path.join(d, f) for f in ONNX_FILES))
             print("voice: kokoro-onnx", d)
             def say(text):
-                a, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+                a, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us",
+                                 sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
                 return np.asarray(a, dtype=np.float32) if sr == 24000 else resample(a, sr, 24000).astype(np.float32)
             return say
     from kokoro import KPipeline
