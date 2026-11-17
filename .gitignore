@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+output/**/*.wav
+output/daily.log
+output/**/frames_check.png

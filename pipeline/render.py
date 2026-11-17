@@ -1,0 +1,474 @@
+"""The Coding Mechanic: reel renderer ("Mechanic's Blueprint" style).
+
+  python pipeline/render.py            # render next episode that has no output/ep<id>/ep<id>.mp4
+  python pipeline/render.py --id 15    # (re)render a specific episode
+Outputs: output/ep<id>/ep<id>.mp4 and output/ep<id>/caption.txt
+
+Signature episode format (see docs/WORKFLOW.md):
+  hook -> analogy (real life, drawn) -> code (traced) -> statement (the rule)
+  -> quiz ("Your turn, mechanic": predict, 3-2-1, reveal) -> outro (sign-off)
+"""
+import json, math, os, re, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "output")
+TOPICS = os.path.join(ROOT, "content", "topics.json")
+W, H, FPS = 1080, 1920, 30
+FONTS = "C:/Windows/Fonts/"
+NAVY, NAVY2 = (8, 17, 36), (14, 30, 58)
+CYAN, ORANGE, WHITE, MUTED = (46, 197, 255), (255, 138, 31), (240, 246, 255), (130, 152, 185)
+GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
+COL = {"c": CYAN, "o": ORANGE, "w": WHITE}
+
+# pacing: calm, never rushed
+VOICE, SPEED = "af_heart", 0.9
+LEAD, TAIL = .6, 1.3          # silence before / after each spoken line
+APPEAR = .7                   # seconds for one element to settle in
+STAGGER = .5                  # gap between consecutive elements
+TYPE_CPS = 20                 # code typing speed (chars/s)
+TR = .8                       # camera move between scenes
+COUNTDOWN = 3.0               # quiz thinking time
+
+
+def font(name, size): return ImageFont.truetype(FONTS + name, size)
+F_HEAD = lambda s: font("ariblk.ttf", s)
+F_BODY = lambda s: font("arialbd.ttf", s)
+F_CODE = lambda s: font("consolab.ttf", s)
+
+
+def ease_out(t): t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
+def ease_io(t): t = max(0.0, min(1.0, t)); return 4 * t ** 3 if t < .5 else 1 - (-2 * t + 2) ** 3 / 2
+def back_out(t):
+    t = max(0.0, min(1.0, t)); c = 1.4; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+
+def parse(markup, base=WHITE):
+    segs, pos = [], 0
+    for m in re.finditer(r"\{(c|o|w):([^}]*)\}", markup):
+        if m.start() > pos: segs.append((markup[pos:m.start()], base))
+        segs.append((m.group(2), COL[m.group(1)])); pos = m.end()
+    if pos < len(markup): segs.append((markup[pos:], base))
+    return segs
+
+
+def rich_width(d, segs, f): return sum(d.textlength(t, font=f) for t, _ in segs)
+
+
+def fit_size(d, lines, mk, start, maxw):
+    s = start
+    while s > 30 and max(rich_width(d, parse(l), mk(s)) for l in lines) > maxw: s -= 4
+    return s
+
+
+# ---------- static world ----------
+BG_EXTRA = 450
+
+
+def make_bg():
+    h = H + BG_EXTRA
+    yy, xx = np.mgrid[0:h, 0:W]
+    r = np.sqrt((xx - W / 2) ** 2 + ((yy - h * .42) * .8) ** 2) / (W * .9)
+    glow = np.clip(1 - r, 0, 1)[..., None] ** 2
+    arr = np.full((h, W, 3), NAVY, float) + glow * (np.array(NAVY2) - np.array(NAVY) + 18)
+    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(img, "RGBA")
+    for x in range(0, W, 45): d.line([(x, 0), (x, h)], fill=(46, 197, 255, 14 if x % 225 else 30))
+    for y in range(0, h, 45): d.line([(0, y), (W, y)], fill=(46, 197, 255, 14 if y % 225 else 30))
+    return img
+
+
+def make_tape():
+    tape = Image.new("RGBA", (W, 26), (0, 0, 0, 0)); td = ImageDraw.Draw(tape)
+    for x in range(-40, W + 40, 40):
+        td.polygon([(x, 26), (x + 20, 26), (x + 46, 0), (x + 26, 0)], fill=ORANGE + (200,))
+    return tape
+
+
+def make_gear(R=260, teeth=12):
+    S = R * 2 + 20; g = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(g)
+    c = S / 2; pts = []
+    for i in range(teeth * 4):
+        a = i / (teeth * 4) * 2 * math.pi; rr = R if (i % 4) in (1, 2) else R * .82
+        pts.append((c + rr * math.cos(a), c + rr * math.sin(a)))
+    d.polygon(pts, outline=CYAN + (55,), width=4)
+    d.ellipse([c - R * .45, c - R * .45, c + R * .45, c + R * .45], outline=CYAN + (55,), width=4)
+    d.ellipse([c - R * .15, c - R * .15, c + R * .15, c + R * .15], outline=ORANGE + (90,), width=4)
+    return g
+
+
+BG, GEAR, TAPE = None, None, None
+
+
+def base_frame(t, ep, progress, cam):
+    off = int(cam) % BG_EXTRA
+    img = BG.crop((0, off, W, off + H))
+    gr = GEAR.rotate(-t * 8 - cam * .06, resample=Image.BICUBIC)
+    img.paste(gr, (W - gr.width // 2 - 40, H - gr.height // 2 - 260), gr)
+    img.paste(TAPE, (0, 0), TAPE); img.paste(TAPE, (0, H - 26), TAPE)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rounded_rectangle([60, 110, 520, 170], 30, fill=(46, 197, 255, 28), outline=CYAN + (120,), width=2)
+    d.text((88, 124), "THE CODING MECHANIC", font=F_BODY(28), fill=CYAN)
+    d.text((W - 60, 124), f"EP {ep:02d}", font=F_CODE(32), fill=ORANGE, anchor="ra")
+    d.rounded_rectangle([60, H - 330, W - 60, H - 322], 4, fill=(255, 255, 255, 25))
+    d.rounded_rectangle([60, H - 330, 60 + (W - 120) * progress, H - 322], 4, fill=CYAN)
+    return img
+
+
+# ---------- helpers ----------
+def draw_rich_center(layer, y, markup, f, alpha=1.0, dy=0, cx=W / 2):
+    d = ImageDraw.Draw(layer)
+    segs = parse(markup)
+    maxw = W - 120 if cx == W / 2 else 420
+    while rich_width(d, segs, f) > maxw and f.size > 24:   # never let text leave the frame
+        f = ImageFont.truetype(f.path, f.size - 2)
+    x = cx - rich_width(d, segs, f) / 2
+    for t, c in segs:
+        d.text((x, y + dy), t, font=f, fill=c + (int(255 * alpha),)); x += d.textlength(t, font=f)
+
+
+def reveal(local, start, dur=APPEAR):
+    p = ease_out((local - start) / dur); return p, (1 - p) * 50
+
+
+def underline(d, y, local, start, color=CYAN, width=360):
+    p = ease_io((local - start) / APPEAR)
+    if p > 0: d.rounded_rectangle([W / 2 - width / 2 * p, y, W / 2 + width / 2 * p, y + 6], 3, fill=color)
+
+
+# ---------- icons (simple line drawings, 1 unit = icon radius) ----------
+def icon(d, kind, cx, cy, r, a):
+    A = int(255 * a); lw = max(4, int(r * .09))
+    def C(c): return c + (A,)
+    if kind == "umbrella":
+        d.pieslice([cx - r, cy - r * .8, cx + r, cy + r * .8], 180, 360, fill=C(CYAN))
+        for k in range(-1, 2): d.ellipse([cx + k * r * .66 - r * .34, cy - r * .12, cx + k * r * .66 + r * .34, cy + r * .12], fill=(8, 17, 36, A))
+        d.line([cx, cy, cx, cy + r * .9], fill=C(WHITE), width=lw)
+        d.arc([cx - r * .3, cy + r * .7, cx + r * .02, cy + r * 1.05], 0, 180, fill=C(WHITE), width=lw)
+        for k in range(3): d.line([cx - r * .9 + k * r * .9, cy - r * 1.3, cx - r * 1.0 + k * r * .9, cy - r * 1.05], fill=C(CYAN), width=lw)
+    elif kind == "sun":
+        d.ellipse([cx - r * .45, cy - r * .45, cx + r * .45, cy + r * .45], fill=C(ORANGE))
+        for k in range(8):
+            ang = k * math.pi / 4
+            d.line([cx + math.cos(ang) * r * .65, cy + math.sin(ang) * r * .65, cx + math.cos(ang) * r * .95, cy + math.sin(ang) * r * .95], fill=C(ORANGE), width=lw)
+    elif kind == "question":
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=C(ORANGE), width=lw)
+        d.text((cx, cy), "?", font=F_HEAD(int(r * 1.3)), fill=C(ORANGE), anchor="mm")
+    elif kind == "box":
+        d.polygon([(cx - r, cy - r * .3), (cx, cy - r * .7), (cx + r, cy - r * .3), (cx, cy + r * .1)], outline=C(CYAN), width=lw)
+        d.line([cx - r, cy - r * .3, cx - r, cy + r * .6, cx, cy + r, cx + r, cy + r * .6, cx + r, cy - r * .3], fill=C(CYAN), width=lw)
+        d.line([cx, cy + r * .1, cx, cy + r], fill=C(CYAN), width=lw)
+    elif kind == "scale":
+        d.line([cx, cy - r, cx, cy + r * .8], fill=C(WHITE), width=lw); d.line([cx - r * .5, cy + r * .8, cx + r * .5, cy + r * .8], fill=C(WHITE), width=lw)
+        d.line([cx - r, cy - r * .7, cx + r, cy - r * .7], fill=C(WHITE), width=lw)
+        for sx in (-1, 1):
+            d.line([cx + sx * r, cy - r * .7, cx + sx * r * .7, cy, cx + sx * r * 1.3, cy, cx + sx * r, cy - r * .7], fill=C(ORANGE), width=lw)
+    elif kind.startswith("light_"):
+        on = {"light_red": 0, "light_yellow": 1, "light_green": 2}[kind]
+        d.rounded_rectangle([cx - r * .45, cy - r * 1.1, cx + r * .45, cy + r * 1.1], int(r * .25), outline=C(WHITE), width=lw)
+        for k, c in enumerate((RED, YELLOW, GREEN)):
+            yy = cy - r * .7 + k * r * .7
+            d.ellipse([cx - r * .28, yy - r * .28, cx + r * .28, yy + r * .28], fill=(c + (A,)) if k == on else (60, 70, 90, A))
+    elif kind == "check":
+        d.line([cx - r * .6, cy, cx - r * .15, cy + r * .45, cx + r * .7, cy - r * .5], fill=C(GREEN), width=lw * 2)
+    elif kind == "cross":
+        d.line([cx - r * .5, cy - r * .5, cx + r * .5, cy + r * .5], fill=C(RED), width=lw * 2); d.line([cx - r * .5, cy + r * .5, cx + r * .5, cy - r * .5], fill=C(RED), width=lw * 2)
+
+
+# ---------- scenes (each receives its local time t and the scene dict) ----------
+def scene_hook(L, s, t):
+    d = ImageDraw.Draw(L)
+    sz = fit_size(d, s["title"], F_HEAD, 110, W - 140)
+    for i, line in enumerate(s["title"]):
+        a, dy = reveal(t, .3 + i * STAGGER); draw_rich_center(L, 680 + i * (sz + 22), line, F_HEAD(sz), a, dy)
+    y = 680 + len(s["title"]) * (sz + 22) + 34
+    underline(d, y, t, .3 + len(s["title"]) * STAGGER)
+    a, dy = reveal(t, .6 + len(s["title"]) * STAGGER); draw_rich_center(L, y + 54, s["sub"], F_BODY(46), a, dy)
+
+
+def scene_analogy(L, s, t):
+    """Real-life picture: a road that splits into N choices, each ending in an icon + label."""
+    d = ImageDraw.Draw(L, "RGBA")
+    a, dy = reveal(t, .2); draw_rich_center(L, 270, "{o:REAL LIFE}", F_BODY(40), a, dy)
+    sz = fit_size(d, [s["title"]], F_HEAD, 76, W - 160)
+    a, dy = reveal(t, .5); draw_rich_center(L, 330, s["title"], F_HEAD(sz), a, dy)
+    # trunk of the road
+    root, fork = (W / 2, 1480), (W / 2, 1060)
+    p = ease_io((t - 1.0) / 1.0)
+    if p > 0:
+        d.line([root, (W / 2, root[1] - (root[1] - fork[1]) * p)], fill=(255, 255, 255, 60), width=54)
+        d.line([root, (W / 2, root[1] - (root[1] - fork[1]) * p)], fill=WHITE + (160,), width=4)
+    if p >= 1: icon(d, s.get("fork_icon", "question"), fork[0], fork[1] + 40, 52, ease_out((t - 2.0) / APPEAR))
+    n = len(s["items"]); margin = 270 if n == 2 else 200
+    xs = [W / 2] if n == 1 else [margin + k * (W - 2 * margin) / (n - 1) for k in range(n)]
+    for k, (it, x) in enumerate(zip(s["items"], xs)):
+        st = 2.2 + k * float(s.get("item_gap", 1.6))
+        q = ease_io((t - st) / .8)
+        if q <= 0: continue
+        end = (x, 790)   # road tip sits under the icon; label goes above the icon
+        mid = (fork[0] + (end[0] - fork[0]) * q, fork[1] + (end[1] - fork[1]) * q)
+        d.line([fork, mid], fill=(255, 255, 255, 60), width=46); d.line([fork, mid], fill=WHITE + (160,), width=4)
+        ia = ease_out((t - st - .6) / APPEAR); sc = back_out((t - st - .6) / APPEAR)
+        if ia > 0:
+            d.ellipse([x - 95, 590, x + 95, 780], fill=(8, 17, 36, int(230 * ia)), outline=WHITE + (int(60 * ia),), width=2)
+            icon(d, it["icon"], x, 690, 62 * max(.01, sc), ia)
+            f = F_BODY(38 if n < 3 else 32); lines = it["label"].split("\n")
+            for j, ln in enumerate(lines):
+                draw_rich_center(L, 560 - (len(lines) - j) * 46, ln, f, ia, 0, cx=x)
+
+
+def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
+    d = ImageDraw.Draw(L, "RGBA")
+    x0, x1 = 80, W - 80; y0 += dy
+    fc = F_CODE(50); lh = 78
+    y1 = y0 + 110 + lh * len(s["lines"]) + 30
+    d.rounded_rectangle([x0, y0, x1, y1], 28, fill=(4, 10, 22, int(235 * a)), outline=CYAN + (int(110 * a),), width=3)
+    for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+        d.ellipse([x0 + 34 + i * 40, y0 + 34, x0 + 58 + i * 40, y0 + 58], fill=c + (int(255 * a),))
+    d.text((x1 - 34, y0 + 30), s.get("label", "main.py"), font=F_CODE(30), fill=MUTED + (int(255 * a),), anchor="ra")
+    total = sum(len(l) for l in s["lines"]); count = 0
+    for i, line in enumerate(s["lines"]):
+        ly = y0 + 110 + i * lh
+        show = line if typed is None else line[:max(0, min(len(line), typed - count))]
+        is_act = i in active; dim = 1.0
+        if run_p > 0:
+            dim = 1.0 if is_act else 1 - .65 * run_p
+            if is_act and line.strip():
+                d.rounded_rectangle([x0 + 14, ly - 10, x1 - 14, ly + lh - 18], 12, fill=CYAN + (int(40 * run_p),))
+                d.polygon([(x0 + 26, ly + 10), (x0 + 26, ly + 46), (x0 + 54, ly + 28)], fill=ORANGE + (int(255 * run_p),))
+        x = x0 + 70
+        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\bTrue\b|\bFalse\b|==|\(\))", show):
+            if not tok: continue
+            c = ORANGE if tok in ("if", "elif", "else", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
+        if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
+            d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
+        count += len(line)
+    return y1
+
+
+def scene_code(L, s, t):
+    a, dy = reveal(t, 0)
+    total = sum(len(l) for l in s["lines"]); typed = int(max(0, t - .6) * TYPE_CPS)
+    run_start = s.get("_run_at", .6 + total / TYPE_CPS + .6)
+    run_p = ease_out((t - run_start) / APPEAR)
+    y1 = draw_code_card(L, s, t, a, dy, typed, s["active"], run_p)
+    aa, ddy = reveal(t, run_start + .8); draw_rich_center(L, y1 + 70, s["note"], F_BODY(46), aa, ddy)
+
+
+def scene_eval(L, s, t):
+    """UNDER THE HOOD: show how Python rewrites an expression step by step."""
+    d = ImageDraw.Draw(L, "RGBA")
+    a, dy = reveal(t, .1)
+    bw = 520; d.rounded_rectangle([W / 2 - bw / 2, 330 + dy, W / 2 + bw / 2, 410 + dy], 40, outline=CYAN + (int(255 * a),), width=3, fill=(46, 197, 255, int(30 * a)))
+    d.text((W / 2, 370 + dy), "UNDER THE HOOD", font=F_HEAD(40), fill=CYAN + (int(255 * a),), anchor="mm")
+    n = len(s["steps"]); gap = float(s.get("step_gap", 1.8)); y = 520
+    fc = F_CODE(fit_size(d, s["steps"], F_CODE, 60, W - 200))
+    for i, st in enumerate(s["steps"]):
+        t0 = .8 + i * gap; p, ddy = reveal(t, t0)
+        if p <= 0: break
+        last = i == n - 1
+        box = [100, y - 20 + ddy, W - 100, y + 90 + ddy]
+        d.rounded_rectangle(box, 20, fill=(4, 10, 22, int(230 * p)), outline=(ORANGE if last else CYAN) + (int((230 if last else 90) * p),), width=4 if last else 2)
+        x = W / 2 - d.textlength(st, font=fc) / 2
+        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\bTrue\b|\bFalse\b|==|bool)", st):
+            if not tok: continue
+            c = ORANGE if tok in ("if", "elif", "else", "==") else CYAN if tok in ("True", "False", "bool") else WHITE
+            d.text((x, y + ddy), tok, font=fc, fill=c + (int(255 * p),)); x += d.textlength(tok, font=fc)
+        if not last:
+            q = ease_out((t - t0 - gap * .6) / .5)
+            if q > 0: d.text((W / 2, y + 140), "↓", font=F_BODY(64), fill=MUTED + (int(255 * q),), anchor="mm")
+        y += 200
+    aa, ddy = reveal(t, .8 + n * gap); draw_rich_center(L, y + 10, s["note"], F_BODY(46), aa, ddy)
+
+
+def scene_statement(L, s, t):
+    d = ImageDraw.Draw(L)
+    sz = fit_size(d, s["title"], F_HEAD, 120, W - 140)
+    y0 = 640
+    for i, line in enumerate(s["title"]):
+        st = .2 + i * STAGGER; a, dy = reveal(t, st)
+        pop = 1 + .06 * max(0, 1 - (t - st) / .5) if (t > st and i == 0) else 1
+        draw_rich_center(L, y0 + i * (sz + 26), line, F_HEAD(int(sz * pop)), a, dy)
+    y = y0 + len(s["title"]) * (sz + 26) + 30
+    underline(d, y, t, .3 + len(s["title"]) * STAGGER, ORANGE)
+    a, dy = reveal(t, .7 + len(s["title"]) * STAGGER); draw_rich_center(L, y + 54, s["sub"], F_BODY(48), a, dy)
+
+
+def scene_compare(L, s, t):
+    d = ImageDraw.Draw(L, "RGBA")
+    for k, (side, x0) in enumerate([(s["left"], 80), (s["right"], 560)]):
+        p = ease_out((t - .2 - k * 1.2) / APPEAR)
+        if p <= 0: continue
+        c = COL[side["color"]]; y0 = 640 + (1 - p) * 60
+        d.rounded_rectangle([x0, y0, x0 + 440, y0 + 420], 30, fill=c + (int(30 * p),), outline=c + (int(220 * p),), width=4)
+        d.text((x0 + 220, y0 + 110), side["head"], font=F_HEAD(84), fill=c + (int(255 * p),), anchor="mm")
+        d.text((x0 + 220, y0 + 215), "↓", font=F_BODY(70), fill=WHITE + (int(200 * p),), anchor="mm")
+        d.text((x0 + 220, y0 + 320), side["body"], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
+    a, dy = reveal(t, 2.8); draw_rich_center(L, 1140, s["sub"], F_HEAD(56), a, dy)
+
+
+def scene_quiz(L, s, t):
+    """Signature segment: 'YOUR TURN, MECHANIC'. Show code, count down, reveal what runs."""
+    d = ImageDraw.Draw(L, "RGBA")
+    a, dy = reveal(t, 0)
+    # badge
+    bw = 560; d.rounded_rectangle([W / 2 - bw / 2, 330 + dy, W / 2 + bw / 2, 410 + dy], 40, fill=ORANGE + (int(255 * a),))
+    d.text((W / 2, 370 + dy), "YOUR TURN, MECHANIC", font=F_HEAD(40), fill=NAVY + (int(255 * a),), anchor="mm")
+    rev = s["_reveal_at"]
+    run_p = ease_out((t - rev) / APPEAR)
+    y1 = draw_code_card(L, s, t, a, dy, None, s["active"], run_p)
+    cd_start = rev - COUNTDOWN
+    if cd_start <= t < rev:
+        k = t - cd_start; num = 3 - int(k); frac = k - int(k)
+        sc = 1.25 - .25 * ease_out(frac / .4)
+        ring = ease_io(frac)
+        cy = y1 + 170
+        d.ellipse([W / 2 - 90, cy - 90, W / 2 + 90, cy + 90], outline=(255, 255, 255, 40), width=10)
+        d.arc([W / 2 - 90, cy - 90, W / 2 + 90, cy + 90], -90, -90 + 360 * ring, fill=ORANGE, width=10)
+        d.text((W / 2, cy), str(num), font=F_HEAD(int(110 * sc)), fill=WHITE, anchor="mm")
+    elif t < cd_start:
+        aa, ddy = reveal(t, .8); draw_rich_center(L, y1 + 70, s["question"], F_BODY(48), aa, ddy)
+    else:
+        aa, ddy = reveal(t, rev + .5); draw_rich_center(L, y1 + 70, s["answer"], F_BODY(48), aa, ddy)
+        icon(d, "check", W / 2, y1 + 220, 60 * back_out((t - rev - .3) / APPEAR), ease_out((t - rev - .3) / APPEAR))
+
+
+def scene_outro(L, s, t):
+    d = ImageDraw.Draw(L, "RGBA")
+    a, dy = reveal(t, .2); draw_rich_center(L, 560, "THAT'S THE {c:WHY}.", F_HEAD(96), a, dy)
+    sub = s.get("rule")
+    if sub: a, dy = reveal(t, .8); draw_rich_center(L, 690, sub, F_BODY(46), a, dy)
+    p = ease_out((t - 1.5) / APPEAR)
+    if p > 0:
+        sc = .85 + .15 * back_out((t - 1.5) / APPEAR) + .02 * math.sin(max(0, t - 2.2) * 3)
+        bw, bh = 640 * sc, 120 * sc
+        d.rounded_rectangle([W / 2 - bw / 2, 900 - bh / 2, W / 2 + bw / 2, 900 + bh / 2], 60, fill=ORANGE + (int(255 * p),))
+        d.text((W / 2, 900), "FOLLOW  +", font=F_HEAD(int(56 * sc)), fill=NAVY + (int(255 * p),), anchor="mm")
+    a, dy = reveal(t, 2.0); draw_rich_center(L, 1020, "@thecoding_mechanic", F_BODY(46), a, dy)
+    a, dy = reveal(t, 2.6); draw_rich_center(L, 1130, s["next"], F_BODY(40), a * .85, dy)
+
+
+SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro}
+
+
+# ---------- voiceover (Kokoro, female) ----------
+def tts(pipe, text):
+    parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(text, voice=VOICE, speed=SPEED)]
+    return np.concatenate(parts) if parts else np.zeros(1, np.float32)
+
+
+def make_vo(ep):
+    """Returns [(start_time_in_scene, clip), ...] per scene and sets each scene's duration."""
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    plan = []
+    for s in ep["scenes"]:
+        a = tts(pipe, s["vo"]); spoken = len(a) / 24000; cues = [(LEAD, a)]
+        dur = LEAD + spoken + TAIL
+        if s["type"] == "code":
+            type_end = .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
+            s["_run_at"] = max(type_end + .6, LEAD + spoken * .55)
+            dur = max(dur, s["_run_at"] + 3.0)
+        if s["type"] == "eval":
+            dur = max(dur, .8 + len(s["steps"]) * float(s.get("step_gap", 1.8)) + 2.5)
+        if s["type"] == "analogy":
+            dur = max(dur, 2.2 + len(s["items"]) * float(s.get("item_gap", 1.6)) + 2.0)
+        if s["type"] == "quiz":
+            s["_reveal_at"] = LEAD + spoken + .4 + COUNTDOWN
+            b = tts(pipe, s["vo_answer"]); cues.append((s["_reveal_at"] + .3, b))
+            dur = s["_reveal_at"] + .3 + len(b) / 24000 + TAIL
+        s["dur"] = max(3.0, dur)
+        plan.append(cues)
+    return plan
+
+
+def resample(a, sr_in, sr_out):
+    x = np.linspace(0, len(a) - 1, int(len(a) * sr_out / sr_in)); return np.interp(x, np.arange(len(a)), a)
+
+
+# ---------- audio: voice on top of a calm bed; no whooshes ----------
+def make_audio(ep, path, plan):
+    sr = 44100; total = sum(s["dur"] for s in ep["scenes"]); n = int(sr * total)
+    tt = np.arange(n) / sr
+    # warm pad: slow chord changes per scene, soft low-pass feel via low partials only
+    chords = [(110, 138.6, 164.8), (98, 123.5, 146.8), (87.3, 110, 130.8), (98, 123.5, 155.6)]
+    pad = np.zeros(n); cur = 0
+    for k, s in enumerate(ep["scenes"]):
+        i0, i1 = int(cur * sr), int((cur + s["dur"]) * sr); seg = tt[i0:i1]
+        env = np.minimum(1, np.minimum((seg - cur) / 1.2, (cur + s["dur"] - seg) / 1.2 + .3))
+        pad[i0:i1] = sum(np.sin(2 * np.pi * f * seg) + .3 * np.sin(2 * np.pi * 2 * f * seg) for f in chords[k % 4]) * .028 * env
+        cur += s["dur"]
+    # gentle pulse (soft, low): no clicks
+    k_t = np.arange(int(sr * .25)) / sr
+    thump = np.sin(2 * np.pi * 60 * k_t) * np.exp(-k_t * 14) * .10
+    beat = np.zeros(n)
+    for b in np.arange(0, total, 60 / 80):
+        i = int(b * sr); beat[i:i + len(thump)] += thump[:n - i]
+    vo = np.zeros(n); cur = 0
+    for s, cues in zip(ep["scenes"], plan):
+        for st, clip in cues:
+            c = resample(clip, 24000, sr); i = int((cur + st) * sr); m = max(0, min(len(c), n - i))
+            vo[i:i + m] += c[:m]
+        cur += s["dur"]
+    vo = vo / (np.abs(vo).max() + 1e-9) * .85
+    env = np.convolve(np.abs(vo) > .02, np.ones(int(sr * .4)) / (sr * .4), "same")
+    duck = 1 - .6 * np.clip(env * 3, 0, 1)
+    mix = (pad + beat) * duck + vo
+    fade = np.minimum(1, np.minimum(tt / .8, (total - tt) / 1.5))
+    mix = np.clip(mix * fade, -1, 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix * 32000).astype(np.int16).tobytes())
+
+
+# ---------- main ----------
+def ep_dir(i): return os.path.join(OUT, f"ep{i}")
+def load_topics(): return json.load(open(TOPICS, encoding="utf-8"))
+def next_episode(eps):
+    return next((e for e in eps if not os.path.exists(os.path.join(ep_dir(e["id"]), f"ep{e['id']}.mp4"))), None)
+
+
+def render(ep):
+    global BG, GEAR, TAPE
+    BG, GEAR, TAPE = make_bg(), make_gear(), make_tape()
+    d = ep_dir(ep["id"]); os.makedirs(d, exist_ok=True)
+    wav = os.path.join(d, "voice_mix.wav"); mp4 = os.path.join(d, f"ep{ep['id']}.mp4")
+    plan = make_vo(ep)
+    make_audio(ep, wav, plan)
+    total = sum(s["dur"] for s in ep["scenes"]); nf = int(total * FPS)
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium",
+                           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+                           "-shortest", "-movflags", "+faststart", mp4], stdin=subprocess.PIPE)
+    starts = np.cumsum([0] + [s["dur"] for s in ep["scenes"]])
+    last = len(ep["scenes"]) - 1
+    for f in range(nf):
+        t = f / FPS
+        si = min(int(np.searchsorted(starts, t, side="right") - 1), last)
+        s = ep["scenes"][si]; local = t - starts[si]
+        out_p = ease_io((local - (s["dur"] - TR)) / TR) if si < last else 0
+        cam = (si + out_p) * 900 + t * 5
+        frame = base_frame(t, ep["id"], t / total, cam)
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        SCENES[s["type"]](layer, s, local)
+        if out_p > 0:
+            layer = layer.transform(layer.size, Image.AFFINE, (1, 0, 0, 0, 1, out_p * 900))
+            layer.putalpha(layer.getchannel("A").point(lambda v: int(v * (1 - .6 * out_p))))
+        frame.paste(layer, (0, 0), layer)
+        ff.stdin.write(frame.tobytes())
+    ff.stdin.close(); ff.wait(); os.remove(wav)
+    with open(os.path.join(d, "caption.txt"), "w", encoding="utf-8") as fh: fh.write(ep["caption"])
+    print(mp4)
+    return mp4
+
+
+if __name__ == "__main__":
+    eps = load_topics()
+    if "--id" in sys.argv:
+        ep = next(e for e in eps if e["id"] == int(sys.argv[sys.argv.index("--id") + 1]))
+    else:
+        ep = next_episode(eps)
+        if not ep: sys.exit("No unrendered episodes left in content/topics.json")
+    render(ep)

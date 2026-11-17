@@ -1,0 +1,15 @@
+source,metric,value,notes
+account_90d,views,1610,"Reels = 100% of views"
+account_90d,viewers,1339,
+account_90d,views_from_non_followers_pct,94.5,
+account_90d,interactions,48,
+account_90d,accounts_engaged,35,
+account_90d,profile_visits,26,
+account_90d,followers,8,
+account_30d,views,5,"no posts since ~2026-09-10"
+account_30d,interactions,0,
+top_reel,views_aug23,187,
+top_reel,views_sep01,177,
+top_reel,views_aug25,154,"also most interactions (10)"
+top_reel,views_sep10,153,
+top_reel,views_aug22,127,
