@@ -402,7 +402,29 @@ def voice_engine():
     return say
 
 
-def tts(say, text): return say(text)
+# Pronunciation: code words are rewritten into speakable spellings just before the voice reads them
+# (the on-screen text is unchanged). Add episode-specific fixes with an episode-level "say" map in
+# topics.json, e.g. "say": {"len": "length"}. Check a word with:
+#   python3 -c "from kokoro_onnx import Kokoro as K; ..." -> k.tokenizer.phonemize("elif", "en-us")
+SAY = [
+    (r"\b(\w+)\(\)", r"\1"),                 # bool() -> bool, print() -> print
+    (r"\bElif\b", "Ellif"), (r"\belif\b", "ellif"),   # Kokoro says "ih-LIF"; we want "ELL-if"
+    (r"==", " double equals "), (r"!=", " not equal to "),
+    (r">=", " greater than or equal to "), (r"<=", " less than or equal to "),
+    (r"\[\]", " an empty list "), (r'""', " an empty string "),
+    (r"(?<=\w)_(?=\w)", " "),                   # leave_house -> leave house
+    (r"\bstr\b", "string"), (r"\bint\b", "integer"), (r"\bdef\b", "deff"),
+    (r"  +", " "),
+]
+
+
+def speakable(text, extra=None):
+    for pat, rep in SAY: text = re.sub(pat, rep, text)
+    for word, rep in (extra or {}).items(): text = re.sub(r"\b" + re.escape(word) + r"\b", rep, text)
+    return text.strip()
+
+
+def tts(say, text, extra=None): return say(speakable(text, extra))
 
 
 def make_vo(ep):
@@ -410,7 +432,7 @@ def make_vo(ep):
     pipe = voice_engine()
     plan = []
     for s in ep["scenes"]:
-        a = tts(pipe, s["vo"]); spoken = len(a) / 24000; cues = [(LEAD, a)]
+        a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]
         dur = LEAD + spoken + TAIL
         if s["type"] == "code":
             type_end = .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
@@ -422,7 +444,7 @@ def make_vo(ep):
             dur = max(dur, 2.2 + len(s["items"]) * float(s.get("item_gap", 1.6)) + 2.0)
         if s["type"] == "quiz":
             s["_reveal_at"] = LEAD + spoken + .4 + COUNTDOWN
-            b = tts(pipe, s["vo_answer"]); cues.append((s["_reveal_at"] + .3, b))
+            b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((s["_reveal_at"] + .3, b))
             dur = s["_reveal_at"] + .3 + len(b) / 24000 + TAIL
         s["dur"] = max(3.0, dur)
         plan.append(cues)

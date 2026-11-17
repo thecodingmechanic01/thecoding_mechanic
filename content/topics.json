@@ -15,7 +15,7 @@
           "PYTHON RUNS {c:bool()}"
         ],
         "sub": "Every condition becomes True or False first.",
-        "vo": "Your if never sees your value. Only bool() does."
+        "vo": "Python's if statement never sees your value. It sees True or False."
       },
       {
         "type": "analogy",
