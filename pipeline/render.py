@@ -22,8 +22,9 @@ FONT_FALLBACK = {
     "ariblk.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
     "arialbd.ttf": ["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
-    "consolab.ttf": ["/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf",
-                     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"],
+    # no ligature fonts: beginners must see >= and == exactly as they type them
+    "consolab.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+                     "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"],
 }
 NAVY, NAVY2 = (8, 17, 36), (14, 30, 58)
 CYAN, ORANGE, WHITE, MUTED = (46, 197, 255), (255, 138, 31), (240, 246, 255), (130, 152, 185)

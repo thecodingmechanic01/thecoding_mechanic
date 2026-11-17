@@ -77,7 +77,11 @@
     "vo": "A string is characters in order, and quotes are what turn something into text, no matter what's inside them. Next up: booleans. Follow so you don't miss it."
    }
   ],
-  "caption": "Why \"5\" and 5 are completely different things. 🧵\n\nPython strings and data types, explained:\n→ a string is characters in order\n→ every character has a position, starting at 0\n→ quotes turn anything into text\n\nWhat does \"5\" + \"5\" give you? Comment your answer.\n\n#LearnToCode #Strings #DataTypes #TechEducation #CodeNewbie"
+  "caption": "Why \"5\" and 5 are completely different things. 🧵\n\nPython strings and data types, explained:\n→ a string is characters in order\n→ every character has a position, starting at 0\n→ quotes turn anything into text\n\nWhat does \"5\" + \"5\" give you? Comment your answer.\n\n#LearnToCode #Strings #DataTypes #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-17",
+   "media_id": "18048515012827276"
+  }
  },
  {
   "id": 16,
@@ -337,14 +341,17 @@
     ],
     "question": "{c:items} is an empty list. What prints?",
     "answer": "{o:cart is empty}. [] is falsy.",
-    "vo": "Your turn, mechanic. Items is an empty list. What prints? Pause, and think.",
+    "vo": "Your turn. Items is an empty list. What prints? Pause, and think.",
     "vo_answer": "Cart is empty! An empty list is falsy, so bool of items is False, and the else block runs."
    },
    {
-    "type": "outro",
-    "rule": "if → bool(condition) → one branch.",
-    "next": "Tomorrow: elif, and why order matters.",
-    "vo": "That's the why behind if. Tomorrow, we look at elif. Follow so you don't miss it."
+    "type": "statement",
+    "title": [
+     "IF ONLY SEES",
+     "{c:TRUE} OR {o:FALSE}."
+    ],
+    "sub": "Python runs bool() on your condition first.",
+    "vo": "Python turns every condition into True or False first, then picks exactly one branch. Next up: elif. Follow so you don't miss it."
    }
   ],
   "caption": "You write `if raining:` but Python runs `bool(raining)` first. That's why `if []:` is False.\n\nLearn Python if else at code level:\n→ how if/else picks exactly one branch\n→ truthy vs falsy (0, \"\", [] are False)\n→ indentation IS the block\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
@@ -477,14 +484,17 @@
     ],
     "question": "score is 95. What is {c:grade}?",
     "answer": "{o:\"C\"}! 95 >= 50 is True first.",
-    "vo": "Your turn, mechanic. Score is 95. What is grade? Pause, and think.",
+    "vo": "Your turn. Score is 95. What is grade? Pause, and think.",
     "vo_answer": "C! Score greater than or equal to 50 is True first, so the chain stops there. Order matters."
    },
    {
-    "type": "outro",
-    "rule": "One chain. First True wins. Order matters.",
-    "next": "Tomorrow: = vs ==. One character, big bug.",
-    "vo": "That's the why behind elif. Tomorrow, one equals sign versus two. Follow so you don't miss it."
+    "type": "statement",
+    "title": [
+     "FIRST {c:TRUE}",
+     "WINS."
+    ],
+    "sub": "One chain. Order matters.",
+    "vo": "In an elif chain, the first True wins, so the order of your conditions matters. Next up: one equals sign versus two. Follow so you don't miss it."
    }
   ],
   "caption": "3 separate ifs check every condition. An elif chain stops at the first True.\n\nLearn Python elif properly:\n→ how Python evaluates if / elif / else\n→ the overwrite bug with separate ifs\n→ why the most specific condition goes first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
@@ -599,16 +609,330 @@
     ],
     "question": "What do the {c:two prints} show?",
     "answer": "{c:True}, then {o:False}. int ≠ str.",
-    "vo": "Your turn, mechanic. What do the two prints show? Pause, and think.",
+    "vo": "Your turn. What do the two prints show? Pause, and think.",
     "vo_answer": "True, then False! The number five and the string five are different types, so they are not equal."
    },
    {
-    "type": "outro",
-    "rule": "= stores. == compares and returns a bool.",
-    "next": "Tomorrow: and, or, not. Combining conditions.",
-    "vo": "That's the why behind equals. Tomorrow, and, or, and not. Follow so you don't miss it."
+    "type": "statement",
+    "title": [
+     "{o:=} STORES.",
+     "{c:==} COMPARES."
+    ],
+    "sub": "And == always gives back True or False.",
+    "vo": "One equals sign stores a value. Two equals signs compare, and give you True or False. Next up: and, or, not. Follow so you don't miss it."
    }
   ],
   "caption": "`if x = 5:` won't run. `=` stores, `==` compares and returns True or False.\n\nLearn Python operators the right way:\n→ assignment (statement) vs comparison (expression)\n→ why this fails in Python but compiles in C\n→ why 5 == \"5\" is False\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #debugging"
+ },
+ {
+  "id": 21,
+  "slug": "and-or-not",
+  "title": "and / or / not",
+  "keywords": [
+   "python and, or, not",
+   "condition"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "{o:and} NEEDS BOTH.",
+     "{c:or} NEEDS ONE."
+    ],
+    "sub": "And not flips the answer.",
+    "vo": "Two conditions, one if. Most beginners mix up and with or."
+   },
+   {
+    "type": "analogy",
+    "title": "GETTING INTO A MOVIE",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "check",
+      "label": "{o:and}\nticket + ID"
+     },
+     {
+      "icon": "check",
+      "label": "{c:or}\ncash or card"
+     },
+     {
+      "icon": "cross",
+      "label": "{w:not}\nnot closed"
+     }
+    ],
+    "item_gap": 1.4,
+    "vo": "Getting into a movie. You need a ticket and an ID. You can pay with cash or card. And the cinema must not be closed."
+   },
+   {
+    "type": "code",
+    "label": "movie.py",
+    "lines": [
+     "age = 20",
+     "has_ticket = True",
+     "",
+     "if age >= 18 and has_ticket:",
+     "    print(\"Enjoy the movie\")"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "note": "{o:and}: both sides must be {c:True}.",
+    "vo": "In Python, the and keyword needs both sides to be True. Age is at least eighteen, and there's a ticket, so the message prints."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "age >= 18 and has_ticket",
+     "True and True",
+     "True"
+    ],
+    "step_gap": 1.6,
+    "note": "{c:or} needs just one. {o:not} flips it.",
+    "vo": "Under the hood, each side becomes True or False first. Then the and keyword combines them. True and True gives True. The or keyword only needs one side to be True. And the not keyword flips the answer."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "raining = False",
+     "cold = True",
+     "",
+     "print(raining or cold)",
+     "print(not cold)"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "question": "What do the {c:two prints} show?",
+    "answer": "{c:True}, then {o:False}.",
+    "vo": "Your turn. What do the two prints show? Pause, and think.",
+    "vo_answer": "True, then False! Or needs only one True, and not flips cold from True to False."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "AND NEEDS {o:BOTH}.",
+     "OR NEEDS {c:ONE}."
+    ],
+    "sub": "not flips True and False.",
+    "vo": "And needs both. Or needs one. Not flips the answer. Next up: the while loop. Follow so you don't miss it."
+   }
+  ],
+  "caption": "and needs both sides True. or needs just one. That's the whole difference. ✅\n\nPython and, or, not explained:\n→ and: every condition must be True\n→ or: one True is enough\n→ not: flips True and False\n\nWhat do the two quiz prints show? Comment your answer.\n\n#LearnToCode #Python #CodingConcepts #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 22,
+  "slug": "while-loop",
+  "title": "The while loop",
+  "keywords": [
+   "python while loop",
+   "condition"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "FORGET {o:ONE LINE}.",
+     "IT {o:NEVER} STOPS."
+    ],
+    "sub": "How a while loop decides to stop.",
+    "vo": "Forget one line and your while loop never stops. Here's which one."
+   },
+   {
+    "type": "analogy",
+    "title": "STIRRING SOUP",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "cross",
+      "label": "{o:not ready}\nstir again"
+     },
+     {
+      "icon": "check",
+      "label": "{c:ready}\nstop"
+     }
+    ],
+    "vo": "Think of stirring soup. Is it ready? No. Stir again, and ask again. Yes? Stop. That's a while loop."
+   },
+   {
+    "type": "code",
+    "label": "countdown.py",
+    "lines": [
+     "count = 3",
+     "",
+     "while count > 0:",
+     "    print(count)",
+     "    count = count - 1",
+     "print(\"Go!\")"
+    ],
+    "active": [
+     2,
+     3,
+     4
+    ],
+    "note": "Checks the condition {c:before} every round.",
+    "vo": "While the condition is True, the indented block runs. Then Python jumps back up and checks again. Count goes three, two, one."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "3 > 0  → True",
+     "2 > 0  → True",
+     "1 > 0  → True",
+     "0 > 0  → False"
+    ],
+    "step_gap": 1.3,
+    "note": "{o:False} ends the loop.",
+    "vo": "Under the hood, Python checks count greater than zero before every round. When count reaches zero, the check is False, the loop ends, and Go prints."
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "count - 1",
+     "body": "loop ends",
+     "color": "c"
+    },
+    "right": {
+     "head": "forgot it",
+     "body": "runs forever",
+     "color": "o"
+    },
+    "sub": "Change something, or it {o:never stops}.",
+    "vo": "The classic bug: forget to change count, and the condition stays True forever. That's an infinite loop."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "n = 1",
+     "while n < 10:",
+     "    n = n * 2",
+     "print(n)"
+    ],
+    "active": [
+     3
+    ],
+    "question": "What does {c:print(n)} show?",
+    "answer": "{o:16}. 1, 2, 4, 8, 16.",
+    "vo": "Your turn. What does print n show? Pause, and think.",
+    "vo_answer": "Sixteen! n doubles: one, two, four, eight, sixteen. Sixteen is not less than ten, so the loop stops."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "CHECK. RUN.",
+     "{c:CHECK AGAIN}."
+    ],
+    "sub": "A while loop stops the moment its condition is False.",
+    "vo": "A while loop checks, runs, and checks again, until the condition is False. Next up: the for loop. Follow so you don't miss it."
+   }
+  ],
+  "caption": "A while loop asks the same question every round. Forget to change the answer and it never stops. 🔁\n\nPython while loop explained:\n→ checks the condition before every round\n→ runs the block while it's True\n→ forget to update it and it runs forever\n\nWhat does the quiz print? Comment your answer.\n\n#LearnToCode #Python #Loops #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 23,
+  "slug": "for-loop",
+  "title": "The for loop",
+  "keywords": [
+   "python for loop",
+   "range"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "A {c:for} LOOP",
+     "DOESN'T {o:COUNT}."
+    ],
+    "sub": "It walks through your data.",
+    "vo": "Stop counting in your for loop. Python walks the data for you."
+   },
+   {
+    "type": "chars",
+    "kicker": "{o:REAL LIFE}",
+    "title": "CHECKING TICKETS IN A LINE",
+    "chars": "ABCDE",
+    "index": false,
+    "item_gap": 0.5,
+    "note": "Next person, until {c:no one is left}.",
+    "vo": "Picture checking tickets in a line. You don't count people first. You just go to the next person, until there's no one left."
+   },
+   {
+    "type": "code",
+    "label": "letters.py",
+    "lines": [
+     "for letter in \"HELLO\":",
+     "    print(letter)"
+    ],
+    "active": [
+     0,
+     1
+    ],
+    "note": "{c:letter} becomes each character, in order.",
+    "vo": "Remember, strings are characters in order. A for loop walks through them. Each round, letter becomes the next character. H, E, L, L, O."
+   },
+   {
+    "type": "code",
+    "label": "numbers.py",
+    "lines": [
+     "for i in range(3):",
+     "    print(i)",
+     "",
+     "# 0",
+     "# 1",
+     "# 2"
+    ],
+    "active": [
+     0,
+     1
+    ],
+    "note": "range(3) is {o:0, 1, 2}. Not 3.",
+    "vo": "Need numbers? Range gives you a sequence to walk through. Range of three is zero, one, two. It stops before three."
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "for",
+     "body": "known items",
+     "color": "c"
+    },
+    "right": {
+     "head": "while",
+     "body": "until False",
+     "color": "o"
+    },
+    "sub": "Walk a list: {c:for}. Wait for a change: {o:while}.",
+    "vo": "So which one? Walking through items you already have: use for. Repeating until something changes: use while."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "total = 0",
+     "for n in [1, 2, 3]:",
+     "    total = total + n",
+     "print(total)"
+    ],
+    "active": [
+     3
+    ],
+    "question": "What is {c:total}?",
+    "answer": "{c:6}. 0 + 1 + 2 + 3.",
+    "vo": "Your turn. What does print total show? Pause, and think.",
+    "vo_answer": "Six! Total starts at zero, then adds one, two, and three."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "FOR WALKS.",
+     "{c:ONE ITEM} AT A TIME."
+    ],
+    "sub": "No counter needed. Python moves to the next item for you.",
+    "vo": "A for loop walks through your data, one item at a time, and stops when there's nothing left. Next up: break and continue. Follow so you don't miss it."
+   }
+  ],
+  "caption": "range(3) gives 0, 1, 2. Never 3. Here's how a Python for loop really walks. 🚶\n\nPython for loop explained:\n→ works on strings, lists and range()\n→ range(3) gives 0, 1, 2, not 3\n→ for walks items, while waits for a change\n\nWhat does total print in the quiz? Comment your answer.\n\n#LearnToCode #Python #Loops #TechEducation #CodeNewbie"
  }
 ]
