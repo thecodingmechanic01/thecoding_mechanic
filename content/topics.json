@@ -15,7 +15,7 @@
           "PYTHON RUNS {c:bool()}"
         ],
         "sub": "Every condition becomes True or False first.",
-        "vo": "You write if raining, but Python quietly runs bool(raining) first. Here's why that matters."
+        "vo": "Your if never sees your value. Only bool() does."
       },
       {
         "type": "analogy",

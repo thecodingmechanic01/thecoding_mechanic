@@ -17,6 +17,14 @@ OUT = os.path.join(ROOT, "output")
 TOPICS = os.path.join(ROOT, "content", "topics.json")
 W, H, FPS = 1080, 1920, 30
 FONTS = "C:/Windows/Fonts/"
+# Linux stand-ins when the Windows fonts are not installed (cloud renders)
+FONT_FALLBACK = {
+    "ariblk.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "arialbd.ttf": ["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+                    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "consolab.ttf": ["/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf",
+                     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"],
+}
 NAVY, NAVY2 = (8, 17, 36), (14, 30, 58)
 CYAN, ORANGE, WHITE, MUTED = (46, 197, 255), (255, 138, 31), (240, 246, 255), (130, 152, 185)
 GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
@@ -32,7 +40,17 @@ TR = .8                       # camera move between scenes
 COUNTDOWN = 3.0               # quiz thinking time
 
 
-def font(name, size): return ImageFont.truetype(FONTS + name, size)
+def font_path(name):
+    for p in [FONTS + name] + FONT_FALLBACK.get(name, []):
+        if os.path.exists(p): return p
+    raise FileNotFoundError(f"no font for {name}: install it or add a fallback in FONT_FALLBACK")
+
+
+_FONT_CACHE = {}
+def font(name, size):
+    k = (name, size)
+    if k not in _FONT_CACHE: _FONT_CACHE[k] = ImageFont.truetype(font_path(name), size)
+    return _FONT_CACHE[k]
 F_HEAD = lambda s: font("ariblk.ttf", s)
 F_BODY = lambda s: font("arialbd.ttf", s)
 F_CODE = lambda s: font("consolab.ttf", s)
@@ -357,15 +375,39 @@ SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "sta
 
 
 # ---------- voiceover (Kokoro, female) ----------
-def tts(pipe, text):
-    parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(text, voice=VOICE, speed=SPEED)]
-    return np.concatenate(parts) if parts else np.zeros(1, np.float32)
+# Two ways to run the same Kokoro voice, both 24 kHz:
+#   kokoro-onnx: model files from GitHub releases (used in the cloud, where Hugging Face is blocked);
+#                looked up in $KOKORO_DIR, then ~/.cache/kokoro (scripts/setup_cloud.sh downloads them)
+#   kokoro:      the PyTorch package, downloads its model from Hugging Face (scripts/setup.ps1 on the PC)
+ONNX_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
+
+
+def voice_engine():
+    """Returns a function text -> float32 numpy array at 24 kHz."""
+    for d in [os.environ.get("KOKORO_DIR", ""), os.path.expanduser("~/.cache/kokoro")]:
+        if d and all(os.path.exists(os.path.join(d, f)) for f in ONNX_FILES):
+            from kokoro_onnx import Kokoro
+            k = Kokoro(*(os.path.join(d, f) for f in ONNX_FILES))
+            print("voice: kokoro-onnx", d)
+            def say(text):
+                a, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+                return np.asarray(a, dtype=np.float32) if sr == 24000 else resample(a, sr, 24000).astype(np.float32)
+            return say
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    print("voice: kokoro (PyTorch)")
+    def say(text):
+        parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(text, voice=VOICE, speed=SPEED)]
+        return np.concatenate(parts) if parts else np.zeros(1, np.float32)
+    return say
+
+
+def tts(say, text): return say(text)
 
 
 def make_vo(ep):
     """Returns [(start_time_in_scene, clip), ...] per scene and sets each scene's duration."""
-    from kokoro import KPipeline
-    pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    pipe = voice_engine()
     plan = []
     for s in ep["scenes"]:
         a = tts(pipe, s["vo"]); spoken = len(a) / 24000; cues = [(LEAD, a)]

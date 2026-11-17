@@ -59,6 +59,24 @@ Colour words with `{c:cyan}` / `{o:orange}`.
 ```
 A 90–110 s episode takes about 10–15 min to render on this PC.
 
+## Rendering in a Claude cloud session
+The cloud container can't reach Hugging Face, so the renderer uses **kokoro-onnx** (the same Kokoro
+`af_heart` voice, ONNX model files from GitHub releases) when it finds them in `$KOKORO_DIR` or
+`~/.cache/kokoro`, and Linux stand-in fonts when the Windows fonts are missing.
+```bash
+bash scripts/setup_cloud.sh                 # once per container: kokoro-onnx + model files (~350 MB)
+python3 pipeline/run_daily.py --id 16       # check → voice → render → QA, same as on the PC
+```
+
+## Posting from the cloud (Windsor.ai)
+Tell Claude **"post ep16"** in a cloud session. Claude shows you the video and caption and **waits for
+your yes**, then:
+1. pushes `output/ep16/ep16.mp4` to the session branch (`git add -f`, since `output/` is ignored) so it
+   has a public `raw.githubusercontent.com` link (the repo is public);
+2. publishes it with Windsor.ai's Instagram action `create_video_post` (`video_url` = that link,
+   `caption` = `caption.txt`). Instagram publishes it as a Reel;
+3. checks the post appears, and marks `READY_TO_POST.md` as posted.
+
 ## Posting (step 7)
 Tell Claude **"post ep16"**. Claude shows you the video and caption and **waits for your yes**. Then, in
 Chrome, it goes to Instagram → Create (+) → Post → upload `output/ep16/ep16.mp4` → crop *Original
