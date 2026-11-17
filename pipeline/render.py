@@ -31,7 +31,7 @@ GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
 COL = {"c": CYAN, "o": ORANGE, "w": WHITE}
 
 # pacing: calm, never rushed
-VOICE, SPEED = "af_heart", 0.8   # slower so beginners can follow (was 0.9)
+VOICE, SPEED = "af_heart", 0.9
 SENTENCE_PAUSE, CLAUSE_PAUSE = .45, .15   # seconds of silence after . ? ! and after , ; (kokoro-onnx)
 LEAD, TAIL = .6, 1.3          # silence before / after each spoken line
 APPEAR = .7                   # seconds for one element to settle in
@@ -125,7 +125,7 @@ def base_frame(t, ep, progress, cam):
     img = BG.crop((0, off, W, off + H))
     gr = GEAR.rotate(-t * 8 - cam * .06, resample=Image.BICUBIC)
     img.paste(gr, (W - gr.width // 2 - 40, H - gr.height // 2 - 260), gr)
-    img.paste(TAPE, (0, 0), TAPE); img.paste(TAPE, (0, H - 26), TAPE)
+    # (no header/footer stripes)
     d = ImageDraw.Draw(img, "RGBA")
     d.rounded_rectangle([60, 110, 520, 170], 30, fill=(46, 197, 255, 28), outline=CYAN + (120,), width=2)
     d.text((88, 124), "THE CODING MECHANIC", font=F_BODY(28), fill=CYAN)
@@ -461,7 +461,7 @@ def resample(a, sr_in, sr_out):
 # The channel tune: a soft lo-fi loop (Am - F - C - G, 92 BPM) with a plucked pentatonic melody,
 # bass, light kick and hat, low-passed. Generated here, so no licensing. MUSIC_LEVEL sets how loud
 # it sits under the voice (the voice peaks at 0.85); it is also ducked while she speaks.
-MUSIC_LEVEL = .08   # very low: a light texture under the voice, never competing with it
+MUSIC_LEVEL = .04   # very low: a light texture under the voice, never competing with it
 TUNE_BPM = 92
 TUNE_PROG = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
 TUNE_SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76]
