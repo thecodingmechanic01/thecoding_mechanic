@@ -181,7 +181,9 @@ def scene_hook(L, s, t):
     d = ImageDraw.Draw(L)
     sz = fit_size(d, s["title"], F_HEAD, 110, W - 140)
     for i, line in enumerate(s["title"]):
-        a, dy = reveal(t, .3 + i * STAGGER); draw_rich_center(L, 680 + i * (sz + 22), line, F_HEAD(sz), a, dy)
+        # line 1 is fully visible on frame 0 (analytics: viewers leave in ~2 s, so the first frame must already say something)
+        a, dy = (1.0, 0) if i == 0 else reveal(t, .25 + i * .35)
+        draw_rich_center(L, 680 + i * (sz + 22), line, F_HEAD(sz), a, dy)
     y = 680 + len(s["title"]) * (sz + 22) + 34
     underline(d, y, t, .3 + len(s["title"]) * STAGGER)
     a, dy = reveal(t, .6 + len(s["title"]) * STAGGER); draw_rich_center(L, y + 54, s["sub"], F_BODY(46), a, dy)

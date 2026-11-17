@@ -68,6 +68,19 @@ as posted.
 After posting, use `/ig-reply` for the comment thread (quiz answers are the main source of comments)
 and `/ig-comment` for 10 comments a day on other coding creators' posts (from `/ig-plan`).
 
+## Daily review (every day, about 5 min)
+Tell Claude **"daily review"**. Claude:
+1. opens every reel → *View insights* in Chrome and appends one row per post to `analytics/posts.csv`
+   (views, viewers, follower %, avg watch time, likes, comments, saves, shares, profile visits, follows).
+   New voiced episodes get `format = voiced-v2` so the two formats can be compared.
+2. runs `python pipeline/analyze.py` → `analytics/reports/<date>.md` (account rates vs targets, per-post
+   change since yesterday, format comparison, and a **Next episode changes** list).
+3. applies those changes to the upcoming episodes in `content/topics.json` (hooks, quiz wording, captions,
+   order of topics) and re-runs `lint_content.py`. Anything that changes the account or posts publicly
+   still waits for your yes.
+
+Targets: avg watch ≥ 8 s · engagement ≥ 5% · saves+shares ≥ 15/1k · comments ≥ 5/1k · **follows ≥ 10/1k**.
+
 ## Weekly (step 1 + 8)
 - *"check our Instagram insights"* → new `analytics/insights_<date>.csv`
 - `/ig-audit` → which episodes over/under-performed, by sends and saves per reach
