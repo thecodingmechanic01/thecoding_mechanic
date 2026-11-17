@@ -433,24 +433,70 @@ def resample(a, sr_in, sr_out):
     x = np.linspace(0, len(a) - 1, int(len(a) * sr_out / sr_in)); return np.interp(x, np.arange(len(a)), a)
 
 
-# ---------- audio: voice on top of a calm bed; no whooshes ----------
+# ---------- audio: voice on top of the channel tune; no whooshes ----------
+# The channel tune: a soft lo-fi loop (Am - F - C - G, 92 BPM) with a plucked pentatonic melody,
+# bass, light kick and hat, low-passed. Generated here, so no licensing. MUSIC_LEVEL sets how loud
+# it sits under the voice (the voice peaks at 0.85); it is also ducked while she speaks.
+MUSIC_LEVEL = .30
+TUNE_BPM = 92
+TUNE_PROG = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
+TUNE_SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76]
+TUNE_MELODY = [[4, None, 5, 4, 2, None, 3, None], [2, None, 3, 2, 1, None, 0, None],
+               [1, None, 2, 3, 4, None, 3, None], [5, None, 4, 3, 2, None, None, None]]
+
+
+def _hz(m): return 440 * 2 ** ((m - 69) / 12)
+
+
+def _pluck(sr, f, dur, amp):
+    t = np.arange(int(sr * dur)) / sr
+    tone = np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t) + .12 * np.sin(6 * np.pi * f * t)
+    return tone * np.exp(-t * 5.5) * np.minimum(1, t / .005) * amp
+
+
+def _pad(sr, notes, dur, amp):
+    t = np.arange(int(sr * dur)) / sr
+    env = np.minimum(1, np.minimum(t / .4, (dur - t) / .6 + .2))
+    return sum(np.sin(2 * np.pi * _hz(m) * t) + .2 * np.sin(2 * np.pi * _hz(m) * 2.003 * t) for m in notes) * env * amp
+
+
+def _lowpass(x, a=.25):
+    # one-pole low-pass, vectorised on short blocks (no scipy needed; short blocks keep (1-a)^k in range)
+    B = 128; y = np.empty_like(x); acc = 0.0; decay = (1 - a) ** np.arange(1, B + 1)
+    for i in range(0, len(x), B):
+        blk = x[i:i + B]; d = decay[:len(blk)]
+        y[i:i + len(blk)] = d * acc + a * d * np.cumsum(blk / d)
+        acc = y[i + len(blk) - 1]
+    return y
+
+
+def make_tune(sr, total):
+    n = int(sr * total); out = np.zeros(n + 2 * sr)
+    beat = 60 / TUNE_BPM; bar = 4 * beat; e = beat / 2
+    k_t = np.arange(int(sr * .18)) / sr
+    kick = np.sin(2 * np.pi * (55 + 40 * np.exp(-k_t * 30)) * k_t) * np.exp(-k_t * 16) * .5
+    hat = np.random.default_rng(1).standard_normal(int(sr * .03)) * np.exp(-np.arange(int(sr * .03)) / sr * 120) * .04
+
+    def add(t, clip):
+        i = int(t * sr); m = max(0, min(len(clip), len(out) - i)); out[i:i + m] += clip[:m]
+    t0, i = 0.0, 0
+    while t0 < total:
+        ch = TUNE_PROG[i % 4]
+        add(t0, _pad(sr, ch, bar, .05)); add(t0, _pluck(sr, _hz(ch[0] - 12), bar, .10))
+        for j, note in enumerate(TUNE_MELODY[i % 4]):
+            if note is not None: add(t0 + j * e, _pluck(sr, _hz(TUNE_SCALE[note] + 12), .9, .09))
+        for j in range(4):
+            if j in (0, 2): add(t0 + j * beat, kick)
+            add(t0 + j * beat + e, hat)
+        t0 += bar; i += 1
+    y = _lowpass(out[:n])
+    return y / (np.abs(y).max() + 1e-9)
+
+
 def make_audio(ep, path, plan):
     sr = 44100; total = sum(s["dur"] for s in ep["scenes"]); n = int(sr * total)
     tt = np.arange(n) / sr
-    # warm pad: slow chord changes per scene, soft low-pass feel via low partials only
-    chords = [(110, 138.6, 164.8), (98, 123.5, 146.8), (87.3, 110, 130.8), (98, 123.5, 155.6)]
-    pad = np.zeros(n); cur = 0
-    for k, s in enumerate(ep["scenes"]):
-        i0, i1 = int(cur * sr), int((cur + s["dur"]) * sr); seg = tt[i0:i1]
-        env = np.minimum(1, np.minimum((seg - cur) / 1.2, (cur + s["dur"] - seg) / 1.2 + .3))
-        pad[i0:i1] = sum(np.sin(2 * np.pi * f * seg) + .3 * np.sin(2 * np.pi * 2 * f * seg) for f in chords[k % 4]) * .028 * env
-        cur += s["dur"]
-    # gentle pulse (soft, low): no clicks
-    k_t = np.arange(int(sr * .25)) / sr
-    thump = np.sin(2 * np.pi * 60 * k_t) * np.exp(-k_t * 14) * .10
-    beat = np.zeros(n)
-    for b in np.arange(0, total, 60 / 80):
-        i = int(b * sr); beat[i:i + len(thump)] += thump[:n - i]
+    music = make_tune(sr, total) * MUSIC_LEVEL
     vo = np.zeros(n); cur = 0
     for s, cues in zip(ep["scenes"], plan):
         for st, clip in cues:
@@ -460,7 +506,7 @@ def make_audio(ep, path, plan):
     vo = vo / (np.abs(vo).max() + 1e-9) * .85
     env = np.convolve(np.abs(vo) > .02, np.ones(int(sr * .4)) / (sr * .4), "same")
     duck = 1 - .6 * np.clip(env * 3, 0, 1)
-    mix = (pad + beat) * duck + vo
+    mix = music * duck + vo
     fade = np.minimum(1, np.minimum(tt / .8, (total - tt) / 1.5))
     mix = np.clip(mix * fade, -1, 1)
     with wave.open(path, "wb") as w:
