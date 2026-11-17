@@ -117,7 +117,7 @@
         "type": "outro",
         "rule": "if → bool(condition) → one branch.",
         "next": "Tomorrow: elif, and why order matters.",
-        "vo": "That's the why behind if. Follow the Coding Mechanic. See you tomorrow, mechanic."
+        "vo": "That's the why behind if. Tomorrow, we look at elif. Follow so you don't miss it."
       }
     ],
     "caption": "You write `if raining:` but Python runs `bool(raining)` first. That's why `if []:` is False.\n\nLearn Python if else at code level:\n→ how if/else picks exactly one branch\n→ truthy vs falsy (0, \"\", [] are False)\n→ indentation IS the block\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
@@ -257,7 +257,7 @@
         "type": "outro",
         "rule": "One chain. First True wins. Order matters.",
         "next": "Tomorrow: = vs ==. One character, big bug.",
-        "vo": "That's the why behind elif. Follow the Coding Mechanic. See you tomorrow, mechanic."
+        "vo": "That's the why behind elif. Tomorrow, one equals sign versus two. Follow so you don't miss it."
       }
     ],
     "caption": "3 separate ifs check every condition. An elif chain stops at the first True.\n\nLearn Python elif properly:\n→ how Python evaluates if / elif / else\n→ the overwrite bug with separate ifs\n→ why the most specific condition goes first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
@@ -379,7 +379,7 @@
         "type": "outro",
         "rule": "= stores. == compares and returns a bool.",
         "next": "Tomorrow: and, or, not. Combining conditions.",
-        "vo": "That's the why behind equals. Follow the Coding Mechanic. See you tomorrow, mechanic."
+        "vo": "That's the why behind equals. Tomorrow, and, or, and not. Follow so you don't miss it."
       }
     ],
     "caption": "`if x = 5:` won't run. `=` stores, `==` compares and returns True or False.\n\nLearn Python operators the right way:\n→ assignment (statement) vs comparison (expression)\n→ why this fails in Python but compiles in C\n→ why 5 == \"5\" is False\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #debugging"

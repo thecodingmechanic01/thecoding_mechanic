@@ -101,7 +101,7 @@ def make_bg():
 def make_tape():
     tape = Image.new("RGBA", (W, 26), (0, 0, 0, 0)); td = ImageDraw.Draw(tape)
     for x in range(-40, W + 40, 40):
-        td.polygon([(x, 26), (x + 20, 26), (x + 46, 0), (x + 26, 0)], fill=ORANGE + (200,))
+        td.polygon([(x, 26), (x + 20, 26), (x + 46, 0), (x + 26, 0)], fill=CYAN + (170,))   # header/footer stripes: blue
     return tape
 
 
@@ -461,7 +461,7 @@ def resample(a, sr_in, sr_out):
 # The channel tune: a soft lo-fi loop (Am - F - C - G, 92 BPM) with a plucked pentatonic melody,
 # bass, light kick and hat, low-passed. Generated here, so no licensing. MUSIC_LEVEL sets how loud
 # it sits under the voice (the voice peaks at 0.85); it is also ducked while she speaks.
-MUSIC_LEVEL = .30
+MUSIC_LEVEL = .08   # very low: a light texture under the voice, never competing with it
 TUNE_BPM = 92
 TUNE_PROG = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
 TUNE_SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76]
@@ -529,7 +529,7 @@ def make_audio(ep, path, plan):
         cur += s["dur"]
     vo = vo / (np.abs(vo).max() + 1e-9) * .85
     env = np.convolve(np.abs(vo) > .02, np.ones(int(sr * .4)) / (sr * .4), "same")
-    duck = 1 - .6 * np.clip(env * 3, 0, 1)
+    duck = 1 - .7 * np.clip(env * 3, 0, 1)
     mix = music * duck + vo
     fade = np.minimum(1, np.minimum(tt / .8, (total - tt) / 1.5))
     mix = np.clip(mix * fade, -1, 1)
