@@ -414,8 +414,56 @@ SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "sta
 ONNX_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 
 
+# Gemini TTS (voice Autonoe): used when TTS_ENGINE=gemini. The API key is attached by the cloud
+# environment's network secret (x-goog-api-key for generativelanguage.googleapis.com), or read from
+# $GEMINI_API_KEY on a PC. Clips are cached in ~/.cache/gemini_tts so re-renders cost no quota.
+GEMINI_MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+GEMINI_VOICE = os.environ.get("GEMINI_VOICE", "Autonoe")
+GEMINI_STYLE = os.environ.get("GEMINI_STYLE", "Read this aloud like a warm, upbeat coding teacher, at a brisk, natural pace with short pauses: ")
+
+
+def gemini_engine():
+    import base64, hashlib, json, urllib.request
+    cache = os.path.expanduser("~/.cache/gemini_tts"); os.makedirs(cache, exist_ok=True)
+    print("voice: gemini", GEMINI_MODEL, GEMINI_VOICE)
+    def say(text):
+        f = os.path.join(cache, hashlib.sha1(f"{GEMINI_MODEL}|{GEMINI_VOICE}|{GEMINI_STYLE}|{text}".encode()).hexdigest() + ".npy")
+        if os.path.exists(f): return tidy(np.load(f))
+        body = {"contents": [{"parts": [{"text": GEMINI_STYLE + text}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                    "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}}}
+        headers = {"Content-Type": "application/json"}
+        if os.environ.get("GEMINI_API_KEY"): headers["x-goog-api-key"] = os.environ["GEMINI_API_KEY"]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+        r = json.load(urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), headers), timeout=120))
+        raw = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        if raw[:4] == b"RIFF": raw = raw[44:]                       # plain PCM header
+        a = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768
+        np.save(f, a); return tidy(a)
+    return say
+
+
+def tidy(a, max_gap=.35, sr=24000):
+    """Gemini clips come back at full scale with long pauses: shorten every pause to max_gap and
+    trim the ends, then bring the peak down to -3 dBFS like the Kokoro clips."""
+    win = sr // 100                                                    # 10 ms windows
+    n = len(a) // win
+    rms = np.sqrt((a[:n * win].reshape(n, win) ** 2).mean(1))
+    quiet = rms < .012
+    keep, run, limit = [], 0, int(max_gap * 100)
+    for i in range(n):
+        run = run + 1 if quiet[i] else 0
+        if run <= limit: keep.append(i)
+    loud = np.nonzero(~quiet)[0]
+    if len(loud): keep = [i for i in keep if loud[0] - 5 <= i <= loud[-1] + 15]
+    out = a[:n * win].reshape(n, win)[keep].ravel() if keep else a
+    return (out / max(1e-6, np.abs(out).max()) * .7).astype(np.float32)
+
+
 def voice_engine():
     """Returns a function text -> float32 numpy array at 24 kHz."""
+    if os.environ.get("TTS_ENGINE", "").lower() == "gemini":
+        return gemini_engine()
     for d in [os.environ.get("KOKORO_DIR", ""), os.path.expanduser("~/.cache/kokoro")]:
         if d and all(os.path.exists(os.path.join(d, f)) for f in ONNX_FILES):
             from kokoro_onnx import Kokoro
@@ -463,6 +511,14 @@ def tts(say, text, extra=None): return say(speakable(text, extra))
 def make_vo(ep):
     """Returns [(start_time_in_scene, clip), ...] per scene and sets each scene's duration."""
     pipe = voice_engine()
+    if os.environ.get("TTS_ENGINE", "").lower() == "gemini":   # any Gemini failure -> whole reel in Kokoro
+        try:
+            for s in ep["scenes"]:
+                for k in ("vo", "vo_answer"):
+                    if s.get(k): tts(pipe, s[k], ep.get("say"))
+        except Exception as e:
+            print("gemini failed, falling back to kokoro:", e)
+            os.environ["TTS_ENGINE"] = "kokoro"; pipe = voice_engine()
     plan = []
     for s in ep["scenes"]:
         a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]
