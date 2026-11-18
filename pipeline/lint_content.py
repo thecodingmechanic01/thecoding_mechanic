@@ -7,6 +7,9 @@ Per episode:
   hook     ig-reel/hookscore.py on the first spoken line    (fail if < 50)
   caption  ig-caption/caption.py: feed preview, length, max 5 hashtags, one ask
   script   ig-human/detect.py on the full voiceover          (flags AI-sounding wording)
+  spoken   every vo line as Kokoro will read it (after render.speakable): fail on symbols,
+           brackets or abbreviations it would mispronounce; warn on em dashes and long sentences
+           (rules: content/voice.md, "Writing for the ear")
 Writes output/ep<id>/content_report.txt. Exit 1 if a hard rule fails.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -28,6 +31,31 @@ def tool(rel, *args, text=None):
         os.remove(p)
 
 
+SPOKEN_FAIL = [(r"[=<>*%\[\]{}`#_|\\^~]", "code symbol"), (r"\w/\w", "slash"), (r"[()]", "brackets"),
+               (r"\b(e\.g|i\.e|etc)\b\.?", "abbreviation"), (r"\bvs\.?\b", "'vs' (say 'versus')")]
+SPOKEN_WARN = [(r"—|--", "em dash (use a comma or a full stop)")]
+MAX_WORDS = 25
+
+
+def spoken(ep):
+    """Checks narration the way the listener hears it. Returns (fails, warnings)."""
+    sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+    from render import speakable
+    fails, warns = [], []
+    for i, sc in enumerate(ep["scenes"]):
+        for key in ("vo", "vo_answer"):
+            if not sc.get(key): continue
+            said = speakable(sc[key], ep.get("say"))
+            where = f"scene {i + 1} {key}"
+            for pat, what in SPOKEN_FAIL:
+                if re.search(pat, said): fails.append(f"{where}: {what}: {said!r}")
+            for pat, what in SPOKEN_WARN:
+                if re.search(pat, said): warns.append(f"{where}: {what}")
+            for sent in re.split(r"[.!?]+", said):
+                if len(sent.split()) > MAX_WORDS: warns.append(f"{where}: {len(sent.split())}-word sentence, split it")
+    return fails, warns
+
+
 def lint(ep):
     hook = ep["scenes"][0]["vo"]
     script = "\n".join(s["vo"] + (" " + s["vo_answer"] if "vo_answer" in s else "") for s in ep["scenes"])
@@ -43,7 +71,10 @@ def lint(ep):
     if score < 50: problems.append(f"hook score {score} < 50")
     if tags > 5: problems.append(f"{tags} hashtags (Instagram cap is 5)")
     if "FAIL" in cap: problems.append("caption has FAIL lines")
-    report = f"EP {ep['id']}: hook score {score}\n\n--- CAPTION ---\n{cap}\n--- SCRIPT (humanizer) ---\n{hum}"
+    sp_fail, sp_warn = spoken(ep)
+    if sp_fail: problems.append(f"{len(sp_fail)} narration line(s) Kokoro would misread")
+    report = (f"EP {ep['id']}: hook score {score}\n\n--- CAPTION ---\n{cap}\n--- SCRIPT (humanizer) ---\n{hum}"
+              f"\n--- SPOKEN CLARITY (Kokoro) ---\n" + ("\n".join(["FAIL " + x for x in sp_fail] + ["WARN " + x for x in sp_warn]) or "OK"))
     d = os.path.join(ROOT, "output", f"ep{ep['id']}"); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "content_report.txt"), "w", encoding="utf-8").write(report)
     print(f"EP {ep['id']:>3}  hook {score:5.1f}  tags {tags}  " + ("OK" if not problems else "PROBLEMS: " + "; ".join(problems)))

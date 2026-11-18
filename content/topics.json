@@ -534,7 +534,7 @@
      "WON'T EVEN RUN."
     ],
     "sub": "One missing = and Python stops you.",
-    "vo": "Write if x = 5 in Python and your code won't even start. Here's why."
+    "vo": "Write if x, single equals, five, in Python, and your code won't even start. Here's why."
    },
    {
     "type": "analogy",
