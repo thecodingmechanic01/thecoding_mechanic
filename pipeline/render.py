@@ -419,7 +419,9 @@ ONNX_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 # $GEMINI_API_KEY on a PC. Clips are cached in ~/.cache/gemini_tts so re-renders cost no quota.
 GEMINI_MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
 GEMINI_VOICE = os.environ.get("GEMINI_VOICE", "Autonoe")
-GEMINI_STYLE = os.environ.get("GEMINI_STYLE", "Read this aloud like a warm, upbeat coding teacher, at a brisk, natural pace with short pauses: ")
+# Only the script itself is sent: the TTS model speaks every word of the prompt, so a delivery note
+# placed in front of the line ("Read this aloud like...") gets read out on every line.
+GEMINI_STYLE = os.environ.get("GEMINI_STYLE", "")
 
 
 def gemini_engine():
