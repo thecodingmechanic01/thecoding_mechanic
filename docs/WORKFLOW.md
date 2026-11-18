@@ -77,6 +77,16 @@ your yes**, then:
    `caption` = `caption.txt`). Instagram publishes it as a Reel;
 3. checks the post appears, and marks `READY_TO_POST.md` as posted.
 
+## Posting with Composio (Instagram + YouTube Shorts, repo can stay private)
+1. In the Composio workbench, request a presigned upload URL (`/api/v3/tool_router/internal/presigned_url`,
+   `{"operation": "upload"}`); keep its `key` (the s3key) and `upload_url`.
+2. `bash scripts/upload_to_composio.sh <upload_url> output/ep<id>/ep<id>.mp4` (allowed in
+   `.claude/settings.json`; the script only accepts Composio's storage host and `.mp4` files).
+3. Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` with `video_file = {name, mimetype: video/mp4, s3key}`,
+   `media_type REELS`, caption, `thumb_offset`, `share_to_feed`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
+4. YouTube: `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with the same `videoFile`, title, description (+ `#Shorts`),
+   tags, `categoryId 27` (Education), `privacyStatus public`. Upload once; re-running creates a duplicate.
+
 ## Posting (step 7)
 Tell Claude **"post ep16"**. Claude shows you the video and caption and **waits for your yes**. Then, in
 Chrome, it goes to Instagram → Create (+) → Post → upload `output/ep16/ep16.mp4` → crop *Original
