@@ -16,6 +16,7 @@ content/topics.json ─► lint_content.py ─► render.py ─► qa.py ─► 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # once
 .venv\Scripts\python pipeline\run_daily.py                    # render + QA the next episode
+# cloud (Claude Code on the web): bash scripts/setup_cloud.sh && python3 pipeline/run_daily.py
 ```
 
 ## Layout

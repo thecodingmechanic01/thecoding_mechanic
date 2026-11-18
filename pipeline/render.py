@@ -17,6 +17,15 @@ OUT = os.path.join(ROOT, "output")
 TOPICS = os.path.join(ROOT, "content", "topics.json")
 W, H, FPS = 1080, 1920, 30
 FONTS = "C:/Windows/Fonts/"
+# Linux stand-ins when the Windows fonts are not installed (cloud renders)
+FONT_FALLBACK = {
+    "ariblk.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "arialbd.ttf": ["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+                    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    # no ligature fonts: beginners must see >= and == exactly as they type them
+    "consolab.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+                     "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"],
+}
 NAVY, NAVY2 = (8, 17, 36), (14, 30, 58)
 CYAN, ORANGE, WHITE, MUTED = (46, 197, 255), (255, 138, 31), (240, 246, 255), (130, 152, 185)
 GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
@@ -24,6 +33,7 @@ COL = {"c": CYAN, "o": ORANGE, "w": WHITE}
 
 # pacing: calm, never rushed
 VOICE, SPEED = "af_heart", 0.9
+SENTENCE_PAUSE, CLAUSE_PAUSE = .45, .15   # seconds of silence after . ? ! and after , ; (kokoro-onnx)
 LEAD, TAIL = .6, 1.3          # silence before / after each spoken line
 APPEAR = .7                   # seconds for one element to settle in
 STAGGER = .5                  # gap between consecutive elements
@@ -32,7 +42,17 @@ TR = .8                       # camera move between scenes
 COUNTDOWN = 3.0               # quiz thinking time
 
 
-def font(name, size): return ImageFont.truetype(FONTS + name, size)
+def font_path(name):
+    for p in [FONTS + name] + FONT_FALLBACK.get(name, []):
+        if os.path.exists(p): return p
+    raise FileNotFoundError(f"no font for {name}: install it or add a fallback in FONT_FALLBACK")
+
+
+_FONT_CACHE = {}
+def font(name, size):
+    k = (name, size)
+    if k not in _FONT_CACHE: _FONT_CACHE[k] = ImageFont.truetype(font_path(name), size)
+    return _FONT_CACHE[k]
 F_HEAD = lambda s: font("ariblk.ttf", s)
 F_BODY = lambda s: font("arialbd.ttf", s)
 F_CODE = lambda s: font("consolab.ttf", s)
@@ -82,7 +102,7 @@ def make_bg():
 def make_tape():
     tape = Image.new("RGBA", (W, 26), (0, 0, 0, 0)); td = ImageDraw.Draw(tape)
     for x in range(-40, W + 40, 40):
-        td.polygon([(x, 26), (x + 20, 26), (x + 46, 0), (x + 26, 0)], fill=ORANGE + (200,))
+        td.polygon([(x, 26), (x + 20, 26), (x + 46, 0), (x + 26, 0)], fill=CYAN + (170,))   # header/footer stripes: blue
     return tape
 
 
@@ -106,7 +126,7 @@ def base_frame(t, ep, progress, cam):
     img = BG.crop((0, off, W, off + H))
     gr = GEAR.rotate(-t * 8 - cam * .06, resample=Image.BICUBIC)
     img.paste(gr, (W - gr.width // 2 - 40, H - gr.height // 2 - 260), gr)
-    img.paste(TAPE, (0, 0), TAPE); img.paste(TAPE, (0, H - 26), TAPE)
+    # (no header/footer stripes)
     d = ImageDraw.Draw(img, "RGBA")
     d.rounded_rectangle([60, 110, 520, 170], 30, fill=(46, 197, 255, 28), outline=CYAN + (120,), width=2)
     d.text((88, 124), "THE CODING MECHANIC", font=F_BODY(28), fill=CYAN)
@@ -352,23 +372,100 @@ def scene_outro(L, s, t):
     a, dy = reveal(t, 2.6); draw_rich_center(L, 1130, s["next"], F_BODY(40), a * .85, dy)
 
 
+def scene_chars(L, s, t):
+    """Characters as beads threaded on a string, appearing one by one; optional index numbers below.
+    fields: kicker (small label above), title, chars (string), index (bool), item_gap, note"""
+    d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): a, dy = reveal(t, .2); draw_rich_center(L, 270, s["kicker"], F_BODY(40), a, dy)
+    sz = fit_size(d, [s["title"]], F_HEAD, 76, W - 160)
+    a, dy = reveal(t, .4); draw_rich_center(L, 330, s["title"], F_HEAD(sz), a, dy)
+    chars = list(s["chars"]); n = len(chars); gap = float(s.get("item_gap", .5))
+    r = min(80, (W - 200) / (2.3 * n)); step = 2.3 * r; x0 = W / 2 - step * (n - 1) / 2; cy = 820
+    # the string: draws from left to right first
+    p = ease_io((t - .8) / 1.0)
+    if p > 0:
+        xa, xb = x0 - r * 1.6, x0 + step * (n - 1) + r * 1.6
+        d.line([(xa, cy), (xa + (xb - xa) * p, cy)], fill=MUTED + (200,), width=6)
+    for i, ch in enumerate(chars):
+        st = 1.6 + i * gap; q = ease_out((t - st) / APPEAR)
+        if q <= 0: continue
+        x = x0 + i * step; y = cy - (1 - back_out((t - st) / APPEAR)) * 120
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(10, 40, 70, int(255 * q)), outline=CYAN + (int(255 * q),), width=5)
+        d.text((x, y), ch, font=F_HEAD(int(r * 1.05)), fill=WHITE + (int(255 * q),), anchor="mm")
+        if s.get("index"):
+            ia = ease_out((t - st - .3) / APPEAR)
+            d.text((x, cy + r + 60), str(i), font=F_CODE(int(r * .8)), fill=ORANGE + (int(255 * ia),), anchor="mm")
+    if s.get("index"):
+        ia = ease_out((t - 1.6 - n * gap - .3) / APPEAR)
+        d.text((x0 - r * 1.2, cy + r + 60), "index", font=F_CODE(30), fill=MUTED + (int(255 * ia),), anchor="rm")
+    if s.get("note"):
+        a, dy = reveal(t, 1.6 + n * gap + .4); draw_rich_center(L, 1120, s["note"], F_BODY(46), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars}
 
 
 # ---------- voiceover (Kokoro, female) ----------
-def tts(pipe, text):
-    parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(text, voice=VOICE, speed=SPEED)]
-    return np.concatenate(parts) if parts else np.zeros(1, np.float32)
+# Two ways to run the same Kokoro voice, both 24 kHz:
+#   kokoro-onnx: model files from GitHub releases (used in the cloud, where Hugging Face is blocked);
+#                looked up in $KOKORO_DIR, then ~/.cache/kokoro (scripts/setup_cloud.sh downloads them)
+#   kokoro:      the PyTorch package, downloads its model from Hugging Face (scripts/setup.ps1 on the PC)
+ONNX_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
+
+
+def voice_engine():
+    """Returns a function text -> float32 numpy array at 24 kHz."""
+    for d in [os.environ.get("KOKORO_DIR", ""), os.path.expanduser("~/.cache/kokoro")]:
+        if d and all(os.path.exists(os.path.join(d, f)) for f in ONNX_FILES):
+            from kokoro_onnx import Kokoro
+            k = Kokoro(*(os.path.join(d, f) for f in ONNX_FILES))
+            print("voice: kokoro-onnx", d)
+            def say(text):
+                a, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us",
+                                 sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
+                return np.asarray(a, dtype=np.float32) if sr == 24000 else resample(a, sr, 24000).astype(np.float32)
+            return say
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    print("voice: kokoro (PyTorch)")
+    def say(text):
+        parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(text, voice=VOICE, speed=SPEED)]
+        return np.concatenate(parts) if parts else np.zeros(1, np.float32)
+    return say
+
+
+# Pronunciation: code words are rewritten into speakable spellings just before the voice reads them
+# (the on-screen text is unchanged). Add episode-specific fixes with an episode-level "say" map in
+# topics.json, e.g. "say": {"len": "length"}. Check a word with:
+#   python3 -c "from kokoro_onnx import Kokoro as K; ..." -> k.tokenizer.phonemize("elif", "en-us")
+SAY = [
+    (r"\b(\w+)\(\)", r"\1"),                 # bool() -> bool, print() -> print
+    (r"\bElif\b", "Ellif"), (r"\belif\b", "ellif"),   # Kokoro says "ih-LIF"; we want "ELL-if"
+    (r"==", " double equals "), (r"!=", " not equal to "),
+    (r">=", " greater than or equal to "), (r"<=", " less than or equal to "),
+    (r"\[\]", " an empty list "), (r'""', " an empty string "),
+    (r"(?<=\w)_(?=\w)", " "),                   # leave_house -> leave house
+    (r"\bstr\b", "string"), (r"\bint\b", "integer"), (r"\bdef\b", "deff"),
+    (r"  +", " "),
+]
+
+
+def speakable(text, extra=None):
+    for pat, rep in SAY: text = re.sub(pat, rep, text)
+    for word, rep in (extra or {}).items(): text = re.sub(r"\b" + re.escape(word) + r"\b", rep, text)
+    return text.strip()
+
+
+def tts(say, text, extra=None): return say(speakable(text, extra))
 
 
 def make_vo(ep):
     """Returns [(start_time_in_scene, clip), ...] per scene and sets each scene's duration."""
-    from kokoro import KPipeline
-    pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    pipe = voice_engine()
     plan = []
     for s in ep["scenes"]:
-        a = tts(pipe, s["vo"]); spoken = len(a) / 24000; cues = [(LEAD, a)]
+        a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]
         dur = LEAD + spoken + TAIL
         if s["type"] == "code":
             type_end = .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
@@ -376,11 +473,15 @@ def make_vo(ep):
             dur = max(dur, s["_run_at"] + 3.0)
         if s["type"] == "eval":
             dur = max(dur, .8 + len(s["steps"]) * float(s.get("step_gap", 1.8)) + 2.5)
+        if s["type"] == "chars":
+            dur = max(dur, 1.6 + len(s["chars"]) * float(s.get("item_gap", .5)) + 2.5)
+        if s["type"] == "statement":
+            dur = max(dur, 4.0)
         if s["type"] == "analogy":
             dur = max(dur, 2.2 + len(s["items"]) * float(s.get("item_gap", 1.6)) + 2.0)
         if s["type"] == "quiz":
             s["_reveal_at"] = LEAD + spoken + .4 + COUNTDOWN
-            b = tts(pipe, s["vo_answer"]); cues.append((s["_reveal_at"] + .3, b))
+            b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((s["_reveal_at"] + .3, b))
             dur = s["_reveal_at"] + .3 + len(b) / 24000 + TAIL
         s["dur"] = max(3.0, dur)
         plan.append(cues)
@@ -391,24 +492,70 @@ def resample(a, sr_in, sr_out):
     x = np.linspace(0, len(a) - 1, int(len(a) * sr_out / sr_in)); return np.interp(x, np.arange(len(a)), a)
 
 
-# ---------- audio: voice on top of a calm bed; no whooshes ----------
+# ---------- audio: voice on top of the channel tune; no whooshes ----------
+# The channel tune: a soft lo-fi loop (Am - F - C - G, 92 BPM) with a plucked pentatonic melody,
+# bass, light kick and hat, low-passed. Generated here, so no licensing. MUSIC_LEVEL sets how loud
+# it sits under the voice (the voice peaks at 0.85); it is also ducked while she speaks.
+MUSIC_LEVEL = .04   # very low: a light texture under the voice, never competing with it
+TUNE_BPM = 92
+TUNE_PROG = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
+TUNE_SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76]
+TUNE_MELODY = [[4, None, 5, 4, 2, None, 3, None], [2, None, 3, 2, 1, None, 0, None],
+               [1, None, 2, 3, 4, None, 3, None], [5, None, 4, 3, 2, None, None, None]]
+
+
+def _hz(m): return 440 * 2 ** ((m - 69) / 12)
+
+
+def _pluck(sr, f, dur, amp):
+    t = np.arange(int(sr * dur)) / sr
+    tone = np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t) + .12 * np.sin(6 * np.pi * f * t)
+    return tone * np.exp(-t * 5.5) * np.minimum(1, t / .005) * amp
+
+
+def _pad(sr, notes, dur, amp):
+    t = np.arange(int(sr * dur)) / sr
+    env = np.minimum(1, np.minimum(t / .4, (dur - t) / .6 + .2))
+    return sum(np.sin(2 * np.pi * _hz(m) * t) + .2 * np.sin(2 * np.pi * _hz(m) * 2.003 * t) for m in notes) * env * amp
+
+
+def _lowpass(x, a=.25):
+    # one-pole low-pass, vectorised on short blocks (no scipy needed; short blocks keep (1-a)^k in range)
+    B = 128; y = np.empty_like(x); acc = 0.0; decay = (1 - a) ** np.arange(1, B + 1)
+    for i in range(0, len(x), B):
+        blk = x[i:i + B]; d = decay[:len(blk)]
+        y[i:i + len(blk)] = d * acc + a * d * np.cumsum(blk / d)
+        acc = y[i + len(blk) - 1]
+    return y
+
+
+def make_tune(sr, total):
+    n = int(sr * total); out = np.zeros(n + 2 * sr)
+    beat = 60 / TUNE_BPM; bar = 4 * beat; e = beat / 2
+    k_t = np.arange(int(sr * .18)) / sr
+    kick = np.sin(2 * np.pi * (55 + 40 * np.exp(-k_t * 30)) * k_t) * np.exp(-k_t * 16) * .5
+    hat = np.random.default_rng(1).standard_normal(int(sr * .03)) * np.exp(-np.arange(int(sr * .03)) / sr * 120) * .04
+
+    def add(t, clip):
+        i = int(t * sr); m = max(0, min(len(clip), len(out) - i)); out[i:i + m] += clip[:m]
+    t0, i = 0.0, 0
+    while t0 < total:
+        ch = TUNE_PROG[i % 4]
+        add(t0, _pad(sr, ch, bar, .05)); add(t0, _pluck(sr, _hz(ch[0] - 12), bar, .10))
+        for j, note in enumerate(TUNE_MELODY[i % 4]):
+            if note is not None: add(t0 + j * e, _pluck(sr, _hz(TUNE_SCALE[note] + 12), .9, .09))
+        for j in range(4):
+            if j in (0, 2): add(t0 + j * beat, kick)
+            add(t0 + j * beat + e, hat)
+        t0 += bar; i += 1
+    y = _lowpass(out[:n])
+    return y / (np.abs(y).max() + 1e-9)
+
+
 def make_audio(ep, path, plan):
     sr = 44100; total = sum(s["dur"] for s in ep["scenes"]); n = int(sr * total)
     tt = np.arange(n) / sr
-    # warm pad: slow chord changes per scene, soft low-pass feel via low partials only
-    chords = [(110, 138.6, 164.8), (98, 123.5, 146.8), (87.3, 110, 130.8), (98, 123.5, 155.6)]
-    pad = np.zeros(n); cur = 0
-    for k, s in enumerate(ep["scenes"]):
-        i0, i1 = int(cur * sr), int((cur + s["dur"]) * sr); seg = tt[i0:i1]
-        env = np.minimum(1, np.minimum((seg - cur) / 1.2, (cur + s["dur"] - seg) / 1.2 + .3))
-        pad[i0:i1] = sum(np.sin(2 * np.pi * f * seg) + .3 * np.sin(2 * np.pi * 2 * f * seg) for f in chords[k % 4]) * .028 * env
-        cur += s["dur"]
-    # gentle pulse (soft, low): no clicks
-    k_t = np.arange(int(sr * .25)) / sr
-    thump = np.sin(2 * np.pi * 60 * k_t) * np.exp(-k_t * 14) * .10
-    beat = np.zeros(n)
-    for b in np.arange(0, total, 60 / 80):
-        i = int(b * sr); beat[i:i + len(thump)] += thump[:n - i]
+    music = make_tune(sr, total) * MUSIC_LEVEL
     vo = np.zeros(n); cur = 0
     for s, cues in zip(ep["scenes"], plan):
         for st, clip in cues:
@@ -417,8 +564,8 @@ def make_audio(ep, path, plan):
         cur += s["dur"]
     vo = vo / (np.abs(vo).max() + 1e-9) * .85
     env = np.convolve(np.abs(vo) > .02, np.ones(int(sr * .4)) / (sr * .4), "same")
-    duck = 1 - .6 * np.clip(env * 3, 0, 1)
-    mix = (pad + beat) * duck + vo
+    duck = 1 - .7 * np.clip(env * 3, 0, 1)
+    mix = music * duck + vo
     fade = np.minimum(1, np.minimum(tt / .8, (total - tt) / 1.5))
     mix = np.clip(mix * fade, -1, 1)
     with wave.open(path, "wb") as w:

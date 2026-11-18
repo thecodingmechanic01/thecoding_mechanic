@@ -11,7 +11,7 @@
 | 1 Research | `/ig-viral`, `/ig-audit`, Claude in Chrome (Insights) | niche + own stats → `analytics/*.csv`, `content/research/` |
 | 2 Write | `/ig-reel` + [`content/voice.md`](../content/voice.md) | topic → episode in `content/topics.json` |
 | 3 Check | `pipeline/lint_content.py` (runs ig-reel `hookscore`, ig-caption `caption.py`, ig-human `detect.py`) | hook ≥ 50, caption rules, script not AI-sounding → `content_report.txt` |
-| 4 Voice | Kokoro `af_heart` (female), speed 0.9 | each `vo` line → narration; **scene length = speech length + pause** |
+| 4 Voice | Kokoro `af_heart` (female), speed 0.9, 0.45 s between sentences | each `vo` line → narration; **scene length = speech length + pause** |
 | 5 Render | `pipeline/render.py` | → `output/ep<id>/ep<id>.mp4` (1080×1920, 30 fps) |
 | 6 QA | `pipeline/qa.py` | format, 15–180 s, −14 LUFS, `contact_sheet.png` |
 | 7 Post | Claude in Chrome, **your approval every time** | `READY_TO_POST.md` → Instagram |
@@ -58,6 +58,24 @@ Colour words with `{c:cyan}` / `{o:orange}`.
 .venv\Scripts\python pipeline\run_daily.py --id 16     # a specific one
 ```
 A 90–110 s episode takes about 10–15 min to render on this PC.
+
+## Rendering in a Claude cloud session
+The cloud container can't reach Hugging Face, so the renderer uses **kokoro-onnx** (the same Kokoro
+`af_heart` voice, ONNX model files from GitHub releases) when it finds them in `$KOKORO_DIR` or
+`~/.cache/kokoro`, and Linux stand-in fonts when the Windows fonts are missing.
+```bash
+bash scripts/setup_cloud.sh                 # once per container: kokoro-onnx + model files (~350 MB)
+python3 pipeline/run_daily.py --id 16       # check → voice → render → QA, same as on the PC
+```
+
+## Posting from the cloud (Windsor.ai)
+Tell Claude **"post ep16"** in a cloud session. Claude shows you the video and caption and **waits for
+your yes**, then:
+1. pushes `output/ep16/ep16.mp4` to the session branch (`git add -f`, since `output/` is ignored) so it
+   has a public `raw.githubusercontent.com` link (the repo is public);
+2. publishes it with Windsor.ai's Instagram action `create_video_post` (`video_url` = that link,
+   `caption` = `caption.txt`). Instagram publishes it as a Reel;
+3. checks the post appears, and marks `READY_TO_POST.md` as posted.
 
 ## Posting (step 7)
 Tell Claude **"post ep16"**. Claude shows you the video and caption and **waits for your yes**. Then, in

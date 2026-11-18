@@ -1,387 +1,938 @@
 [
-  {
-    "id": 15,
-    "slug": "if-else",
-    "title": "If / Else",
-    "keywords": [
-      "python if else",
-      "learn python"
+ {
+  "id": 15,
+  "slug": "strings",
+  "title": "Strings: Text as Data",
+  "keywords": [
+   "python strings",
+   "data types"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "WHY IS TEXT",
+     "CALLED A {c:STRING}?"
     ],
-    "scenes": [
-      {
-        "type": "hook",
-        "title": [
-          "YOU WRITE {o:if raining:}",
-          "PYTHON RUNS {c:bool()}"
-        ],
-        "sub": "Every condition becomes True or False first.",
-        "vo": "You write if raining, but Python quietly runs bool(raining) first. Here's why that matters."
-      },
-      {
-        "type": "analogy",
-        "title": "IS IT RAINING?",
-        "fork_icon": "question",
-        "items": [
-          {
-            "icon": "umbrella",
-            "label": "{c:True}\ntake umbrella"
-          },
-          {
-            "icon": "sun",
-            "label": "{o:False}\nwear sunglasses"
-          }
-        ],
-        "vo": "In real life, you ask one question. Is it raining? Yes, umbrella. No, sunglasses. Code makes decisions exactly like this."
-      },
-      {
-        "type": "code",
-        "label": "weather.py",
-        "lines": [
-          "raining = True",
-          "",
-          "if raining:",
-          "    take_umbrella()",
-          "else:",
-          "    wear_sunglasses()"
-        ],
-        "active": [
-          2,
-          3
-        ],
-        "note": "Condition is {c:True}: if block runs, else is skipped.",
-        "vo": "Here's the code. The if line holds a condition. Raining is True, so the indented if block runs, and the else block is skipped entirely."
-      },
-      {
-        "type": "eval",
-        "steps": [
-          "if raining:",
-          "if bool(raining):",
-          "if True:"
-        ],
-        "note": "Python needs a {c:bool} before it picks a branch.",
-        "vo": "Under the hood, Python converts the condition into a boolean. Raining becomes bool of raining, which is True. Only then does it jump to a branch."
-      },
-      {
-        "type": "code",
-        "label": "truthiness.py",
-        "lines": [
-          "bool(0)      # False",
-          "bool(42)     # True",
-          "bool(\"\")     # False",
-          "bool(\"hi\")   # True",
-          "bool([])     # False",
-          "bool([1, 2]) # True"
-        ],
-        "active": [],
-        "note": "Zero and empty are {o:falsy}. The rest are {c:truthy}.",
-        "vo": "That's why you can write if on anything, not just True or False. Zero, an empty string, and an empty list all count as False. We call them falsy. Almost everything else is truthy."
-      },
-      {
-        "type": "code",
-        "label": "blocks.py",
-        "lines": [
-          "if raining:",
-          "    take_umbrella()",
-          "    zip_jacket()",
-          "leave_house()"
-        ],
-        "active": [
-          0,
-          1,
-          2
-        ],
-        "note": "{c:Indentation} is the block. leave_house() always runs.",
-        "vo": "One more rule. Python has no curly braces. The indentation is the block. Both indented lines belong to the if. leave house is not indented, so it always runs."
-      },
-      {
-        "type": "quiz",
-        "label": "cart.py",
-        "lines": [
-          "items = []",
-          "",
-          "if items:",
-          "    print(\"checkout\")",
-          "else:",
-          "    print(\"cart is empty\")"
-        ],
-        "active": [
-          4,
-          5
-        ],
-        "question": "{c:items} is an empty list. What prints?",
-        "answer": "{o:cart is empty}. [] is falsy.",
-        "vo": "Your turn, mechanic. Items is an empty list. What prints? Pause, and think.",
-        "vo_answer": "Cart is empty! An empty list is falsy, so bool of items is False, and the else block runs."
-      },
-      {
-        "type": "outro",
-        "rule": "if → bool(condition) → one branch.",
-        "next": "Tomorrow: elif, and why order matters.",
-        "vo": "That's the why behind if. Follow the Coding Mechanic. See you tomorrow, mechanic."
-      }
+    "sub": "The name finally makes sense.",
+    "vo": "Strings make no sense until you know where the name came from."
+   },
+   {
+    "type": "chars",
+    "kicker": "{o:REAL LIFE}",
+    "title": "BEADS ON A NECKLACE",
+    "chars": "HELLO",
+    "index": false,
+    "item_gap": 0.55,
+    "note": "One bead = one character. {c:Order} is everything.",
+    "vo": "Picture beads on a necklace. Each bead is one character, and the order they're threaded in is everything."
+   },
+   {
+    "type": "chars",
+    "title": "A STRING = {c:CHARACTERS IN ORDER}",
+    "chars": "HELLO",
+    "index": true,
+    "item_gap": 0.45,
+    "note": "Every character has a position. It starts at {o:0}.",
+    "vo": "A string is just text stored as data. A sequence of characters, kept in order. Letters, numbers, spaces, emojis, all of it. And because order matters, every character has a position, starting from zero."
+   },
+   {
+    "type": "code",
+    "label": "strings.py",
+    "lines": [
+     "word = \"HELLO\"",
+     "",
+     "word[0]      # 'H'",
+     "word[::-1]   # 'OLLEH'"
     ],
-    "caption": "You write `if raining:` but Python runs `bool(raining)` first. That's why `if []:` is False.\n\nLearn Python if else at code level:\n→ how if/else picks exactly one branch\n→ truthy vs falsy (0, \"\", [] are False)\n→ indentation IS the block\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
-  },
-  {
-    "id": 16,
-    "slug": "elif",
-    "title": "Elif",
-    "keywords": [
-      "python elif",
-      "learn python"
+    "active": [
+     2,
+     3
     ],
-    "scenes": [
-      {
-        "type": "hook",
-        "title": [
-          "3 {o:ifs} OR 1 {c:elif} CHAIN?",
-          "ONE OF THEM HAS A BUG."
-        ],
-        "sub": "Same conditions. Different result.",
-        "vo": "Write 3 ifs instead of an elif chain and Python checks every single one. Sometimes that's a bug."
-      },
-      {
-        "type": "analogy",
-        "title": "WHAT COLOUR IS THE LIGHT?",
-        "fork_icon": "question",
-        "item_gap": 1.4,
-        "items": [
-          {
-            "icon": "light_red",
-            "label": "Red\nstop"
-          },
-          {
-            "icon": "light_yellow",
-            "label": "Yellow\nslow"
-          },
-          {
-            "icon": "light_green",
-            "label": "Green\ngo"
-          }
-        ],
-        "vo": "A traffic light. Red? Stop. If not, yellow? Slow down. Otherwise, go. Three choices, one action."
-      },
-      {
-        "type": "code",
-        "label": "traffic.py",
-        "lines": [
-          "light = \"yellow\"",
-          "",
-          "if light == \"red\":",
-          "    stop()",
-          "elif light == \"yellow\":",
-          "    slow_down()",
-          "else:",
-          "    go()"
-        ],
-        "active": [
-          4,
-          5
-        ],
-        "note": "Top to bottom. {c:First True wins}, the rest are skipped.",
-        "vo": "Elif means else if. Python tests the conditions from top to bottom. The first one that's True runs its block, and every condition below it is never even evaluated."
-      },
-      {
-        "type": "eval",
-        "steps": [
-          "light == \"red\"     → False",
-          "light == \"yellow\"  → True",
-          "else              → skipped"
-        ],
-        "step_gap": 2.0,
-        "note": "After the first {c:True}, Python {o:exits} the chain.",
-        "vo": "Watch the evaluation. Red is False. Yellow is True, so slow down runs, and Python exits the chain. The else is skipped."
-      },
-      {
-        "type": "code",
-        "label": "bug.py",
-        "lines": [
-          "score = 95",
-          "if score >= 50:",
-          "    grade = \"C\"",
-          "if score >= 70:",
-          "    grade = \"B\"",
-          "if score >= 90:",
-          "    grade = \"A\""
-        ],
-        "active": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "note": "Separate ifs: {o:all 3 run}. grade ends as A by luck.",
-        "vo": "Now the bug. With three separate ifs, each one is checked independently. All three are True, so grade gets overwritten three times. It only works by luck of the order."
-      },
-      {
-        "type": "code",
-        "label": "fixed.py",
-        "lines": [
-          "score = 95",
-          "if score >= 90:",
-          "    grade = \"A\"",
-          "elif score >= 70:",
-          "    grade = \"B\"",
-          "elif score >= 50:",
-          "    grade = \"C\""
-        ],
-        "active": [
-          1,
-          2
-        ],
-        "note": "Most specific {c:first}. Exactly one branch runs.",
-        "vo": "The fix. Use one elif chain, and put the most specific condition first. Exactly one branch runs, and Python does less work."
-      },
-      {
-        "type": "quiz",
-        "label": "quiz.py",
-        "lines": [
-          "score = 95",
-          "if score >= 50:",
-          "    grade = \"C\"",
-          "elif score >= 90:",
-          "    grade = \"A\""
-        ],
-        "active": [
-          1,
-          2
-        ],
-        "question": "score is 95. What is {c:grade}?",
-        "answer": "{o:\"C\"}! 95 >= 50 is True first.",
-        "vo": "Your turn, mechanic. Score is 95. What is grade? Pause, and think.",
-        "vo_answer": "C! Score greater than or equal to 50 is True first, so the chain stops there. Order matters."
-      },
-      {
-        "type": "outro",
-        "rule": "One chain. First True wins. Order matters.",
-        "next": "Tomorrow: = vs ==. One character, big bug.",
-        "vo": "That's the why behind elif. Follow the Coding Mechanic. See you tomorrow, mechanic."
-      }
+    "note": "Position {o:0} is the first letter.",
+    "vo": "That's what lets you grab just the first letter, or flip the whole thing backwards."
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "5 + 5",
+     "body": "10",
+     "color": "c"
+    },
+    "right": {
+     "head": "\"5\"+\"5\"",
+     "body": "\"55\"",
+     "color": "o"
+    },
+    "sub": "Same digits. {o:Different type.}",
+    "vo": "And here's the part that catches people. The moment you wrap a number in quotes, it stops being a number. It's text now. You can't do math with it."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "QUOTES MAKE",
+     "IT {c:TEXT}."
     ],
-    "caption": "3 separate ifs check every condition. An elif chain stops at the first True.\n\nLearn Python elif properly:\n→ how Python evaluates if / elif / else\n→ the overwrite bug with separate ifs\n→ why the most specific condition goes first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
-  },
-  {
-    "id": 17,
-    "slug": "equals-vs-double-equals",
-    "title": "= vs ==",
-    "keywords": [
-      "python operators",
-      "learn python"
-    ],
-    "scenes": [
-      {
-        "type": "hook",
-        "title": [
-          "{o:if x = 5:}",
-          "WON'T EVEN RUN."
-        ],
-        "sub": "One missing = and Python stops you.",
-        "vo": "Write if x = 5 in Python and your code won't even start. Here's why."
-      },
-      {
-        "type": "analogy",
-        "title": "TWO DIFFERENT JOBS",
-        "fork_icon": "question",
-        "items": [
-          {
-            "icon": "box",
-            "label": "{c:=}\nput it in the box"
-          },
-          {
-            "icon": "scale",
-            "label": "{o:==}\nare they equal?"
-          }
-        ],
-        "vo": "One equals means, put this value in the box. Two equals means, are these two values equal?"
-      },
-      {
-        "type": "compare",
-        "left": {
-          "head": "=",
-          "body": "assignment",
-          "color": "c"
-        },
-        "right": {
-          "head": "==",
-          "body": "comparison",
-          "color": "o"
-        },
-        "sub": "{c:=} returns nothing. {o:==} returns a bool.",
-        "vo": "Single equals is assignment. It's a statement, it stores a value and returns nothing. Double equals is a comparison. It's an expression that returns True or False."
-      },
-      {
-        "type": "eval",
-        "steps": [
-          "\"gear42\" == \"gear42\"",
-          "True"
-        ],
-        "note": "== always produces a {c:bool}, so if can use it.",
-        "vo": "That's why comparisons work inside an if. Double equals always produces a boolean, and if needs a boolean."
-      },
-      {
-        "type": "code",
-        "label": "bug.py",
-        "lines": [
-          "password = \"gear42\"",
-          "",
-          "if password = \"gear42\":",
-          "    print(\"Welcome\")",
-          "",
-          "# SyntaxError: invalid syntax.",
-          "# Maybe you meant '==' ...?"
-        ],
-        "active": [
-          2,
-          5,
-          6
-        ],
-        "note": "Python {o:blocks} assignment inside if. Good!",
-        "vo": "Use a single equals in an if, and Python throws a SyntaxError before running anything. It even suggests double equals. In some languages, like C, this compiles and becomes a silent bug."
-      },
-      {
-        "type": "code",
-        "label": "login.py",
-        "lines": [
-          "password = \"gear42\"",
-          "",
-          "if password == \"gear42\":",
-          "    print(\"Welcome\")",
-          "else:",
-          "    print(\"Wrong\")"
-        ],
-        "active": [
-          2,
-          3
-        ],
-        "note": "{c:=} stores it. {o:==} compares it.",
-        "vo": "Correct version. One equals stores the password. Two equals compares it, returns True, and the welcome branch runs."
-      },
-      {
-        "type": "quiz",
-        "label": "quiz.py",
-        "lines": [
-          "x = 5",
-          "print(x == 5)",
-          "print(x == \"5\")"
-        ],
-        "active": [
-          1,
-          2
-        ],
-        "question": "What do the {c:two prints} show?",
-        "answer": "{c:True}, then {o:False}. int ≠ str.",
-        "vo": "Your turn, mechanic. What do the two prints show? Pause, and think.",
-        "vo_answer": "True, then False! The number five and the string five are different types, so they are not equal."
-      },
-      {
-        "type": "outro",
-        "rule": "= stores. == compares and returns a bool.",
-        "next": "Tomorrow: and, or, not. Combining conditions.",
-        "vo": "That's the why behind equals. Follow the Coding Mechanic. See you tomorrow, mechanic."
-      }
-    ],
-    "caption": "`if x = 5:` won't run. `=` stores, `==` compares and returns True or False.\n\nLearn Python operators the right way:\n→ assignment (statement) vs comparison (expression)\n→ why this fails in Python but compiles in C\n→ why 5 == \"5\" is False\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #debugging"
+    "sub": "Even a number. Once it's in quotes, it's a string.",
+    "vo": "A string is characters in order, and quotes are what turn something into text, no matter what's inside them. Next up: booleans. Follow so you don't miss it."
+   }
+  ],
+  "caption": "Why \"5\" and 5 are completely different things. 🧵\n\nPython strings and data types, explained:\n→ a string is characters in order\n→ every character has a position, starting at 0\n→ quotes turn anything into text\n\nWhat does \"5\" + \"5\" give you? Comment your answer.\n\n#LearnToCode #Strings #DataTypes #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-17",
+   "media_id": "18048515012827276"
   }
+ },
+ {
+  "id": 16,
+  "slug": "booleans",
+  "title": "Booleans: True/False as a Type",
+  "keywords": [
+   "python booleans",
+   "data types"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "TWO VALUES.",
+     "IT RUNS {c:EVERYTHING}."
+    ],
+    "sub": "The smallest data type there is.",
+    "vo": "There's a data type with only two possible values, and somehow, it runs everything."
+   },
+   {
+    "type": "analogy",
+    "title": "A LIGHT SWITCH",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "light_green",
+      "label": "{c:ON}\nTrue"
+     },
+     {
+      "icon": "light_red",
+      "label": "{o:OFF}\nFalse"
+     }
+    ],
+    "vo": "Think of a light switch. It's on or off. There's no sort of on, and that's exactly the point."
+   },
+   {
+    "type": "code",
+    "label": "booleans.py",
+    "lines": [
+     "light_on = True",
+     "",
+     "print(10 > 3)     # True",
+     "print(5 == 4)     # False",
+     "print(type(True)) # bool"
+    ],
+    "active": [
+     2,
+     3
+    ],
+    "note": "Every comparison gives back {c:True} or {o:False}.",
+    "vo": "A boolean holds one of two values, true or false. That's the entire type. And these aren't the words true and false as text. They're actual values the computer treats as yes or no. Every comparison you write produces one. Is this bigger than that? Are these equal? The answer's always a boolean."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "if age > 18:",
+     "if 21 > 18:",
+     "if True:"
+    ],
+    "step_gap": 1.6,
+    "note": "The {c:if} only reacts to the answer.",
+    "vo": "So when you write, if age is greater than eighteen, that comparison quietly becomes true or false first, and the if statement just reacts to that answer."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "EVERY DECISION",
+     "= A {c:BOOLEAN}."
+    ],
+    "sub": "Yes or no, as an actual value.",
+    "vo": "A boolean is just yes or no as an actual value, and it's what every decision in your code is really built on. Next up: type conversion. Follow so you don't miss it."
+   }
+  ],
+  "caption": "Two values. That's it. And they run your entire program. 💡\n\nPython booleans and data types, explained:\n→ True and False are values, not text\n→ every comparison produces one\n→ every if reacts to one\n\nTrue or False: 10 > 3? Comment your answer.\n\n#LearnToCode #Booleans #DataTypes #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 17,
+  "slug": "type-conversion",
+  "title": "Type Conversion / Casting",
+  "keywords": [
+   "type conversion",
+   "data types"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "YOU TYPED {c:5}.",
+     "YOU GOT {o:55}."
+    ],
+    "sub": "Here's what went wrong.",
+    "vo": "You typed 5 into a form, added 5, and got 55. Here's why."
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "$100",
+     "body": "dollars",
+     "color": "c"
+    },
+    "right": {
+     "head": "Rs 100",
+     "body": "rupees",
+     "color": "o"
+    },
+    "sub": "Both \"100\". {o:Convert first.}",
+    "vo": "It's like currency exchange. A hundred dollars and a hundred rupees are both a hundred, but you can't just swap them without converting."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "\"5\"",
+     "int(\"5\")",
+     "5"
+    ],
+    "step_gap": 1.6,
+    "note": "{o:Text} in. {c:Number} out.",
+    "vo": "Type conversion, or casting, is telling the computer to treat a value as a different type. Turn text into a number, a number into text, whatever you need. Some languages do this quietly on their own, which is where surprise bugs come from. Doing it yourself, on purpose, is the safer habit."
+   },
+   {
+    "type": "code",
+    "label": "form.py",
+    "lines": [
+     "age = input(\"Age? \")   # \"5\"",
+     "print(age + age)       # 55",
+     "",
+     "age = int(age)",
+     "print(age + age)       # 10"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "note": "Form input is always {o:text}. Convert, then do math.",
+    "vo": "Anything typed into a form comes in as text, even numbers. So you convert it first, then do your math. That's the fix."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "SAME VALUE.",
+     "NEW {c:LABEL}."
+    ],
+    "sub": "Casting changes what the computer thinks it is.",
+    "vo": "Casting doesn't change the value. It changes what the computer thinks that value is. Next up: if and else. Follow so you don't miss it."
+   }
+  ],
+  "caption": "Why your form input keeps giving you \"55\" instead of 10. 🔄\n\nType conversion and data types, explained:\n→ form input always arrives as text\n→ int(\"5\") turns text into a number\n→ convert on purpose, before the math\n\nWhat does int(\"7\") + 3 give you? Comment your answer.\n\n#LearnToCode #TypeConversion #DataTypes #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 18,
+  "slug": "if-else",
+  "title": "If / Else",
+  "keywords": [
+   "python if else",
+   "learn python"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "YOU WRITE {o:if raining:}",
+     "PYTHON RUNS {c:bool()}"
+    ],
+    "sub": "Every condition becomes True or False first.",
+    "vo": "Python's if statement never sees your value. It sees True or False."
+   },
+   {
+    "type": "analogy",
+    "title": "IS IT RAINING?",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "umbrella",
+      "label": "{c:True}\ntake umbrella"
+     },
+     {
+      "icon": "sun",
+      "label": "{o:False}\nwear sunglasses"
+     }
+    ],
+    "vo": "In real life, you ask one question. Is it raining? Yes, umbrella. No, sunglasses. Code makes decisions exactly like this."
+   },
+   {
+    "type": "code",
+    "label": "weather.py",
+    "lines": [
+     "raining = True",
+     "",
+     "if raining:",
+     "    take_umbrella()",
+     "else:",
+     "    wear_sunglasses()"
+    ],
+    "active": [
+     2,
+     3
+    ],
+    "note": "Condition is {c:True}: if block runs, else is skipped.",
+    "vo": "Here's the code. The if line holds a condition. Raining is True, so the indented if block runs, and the else block is skipped entirely."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "if raining:",
+     "if bool(raining):",
+     "if True:"
+    ],
+    "note": "Python needs a {c:bool} before it picks a branch.",
+    "vo": "Under the hood, Python converts the condition into a boolean. Raining becomes bool of raining, which is True. Only then does it jump to a branch."
+   },
+   {
+    "type": "code",
+    "label": "truthiness.py",
+    "lines": [
+     "bool(0)      # False",
+     "bool(42)     # True",
+     "bool(\"\")     # False",
+     "bool(\"hi\")   # True",
+     "bool([])     # False",
+     "bool([1, 2]) # True"
+    ],
+    "active": [],
+    "note": "Zero and empty are {o:falsy}. The rest are {c:truthy}.",
+    "vo": "That's why you can write if on anything, not just True or False. Zero, an empty string, and an empty list all count as False. We call them falsy. Almost everything else is truthy."
+   },
+   {
+    "type": "code",
+    "label": "blocks.py",
+    "lines": [
+     "if raining:",
+     "    take_umbrella()",
+     "    zip_jacket()",
+     "leave_house()"
+    ],
+    "active": [
+     0,
+     1,
+     2
+    ],
+    "note": "{c:Indentation} is the block. leave_house() always runs.",
+    "vo": "One more rule. Python has no curly braces. The indentation is the block. Both indented lines belong to the if. leave house is not indented, so it always runs."
+   },
+   {
+    "type": "quiz",
+    "label": "cart.py",
+    "lines": [
+     "items = []",
+     "",
+     "if items:",
+     "    print(\"checkout\")",
+     "else:",
+     "    print(\"cart is empty\")"
+    ],
+    "active": [
+     4,
+     5
+    ],
+    "question": "{c:items} is an empty list. What prints?",
+    "answer": "{o:cart is empty}. [] is falsy.",
+    "vo": "Your turn. Items is an empty list. What prints? Pause, and think.",
+    "vo_answer": "Cart is empty! An empty list is falsy, so bool of items is False, and the else block runs."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "IF ONLY SEES",
+     "{c:TRUE} OR {o:FALSE}."
+    ],
+    "sub": "Python runs bool() on your condition first.",
+    "vo": "Python turns every condition into True or False first, then picks exactly one branch. Next up: elif. Follow so you don't miss it."
+   }
+  ],
+  "caption": "You write `if raining:` but Python runs `bool(raining)` first. That's why `if []:` is False.\n\nLearn Python if else at code level:\n→ how if/else picks exactly one branch\n→ truthy vs falsy (0, \"\", [] are False)\n→ indentation IS the block\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
+ },
+ {
+  "id": 19,
+  "slug": "elif",
+  "title": "Elif",
+  "keywords": [
+   "python elif",
+   "learn python"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "3 {o:ifs} OR 1 {c:elif} CHAIN?",
+     "ONE OF THEM HAS A BUG."
+    ],
+    "sub": "Same conditions. Different result.",
+    "vo": "Write 3 ifs instead of an elif chain and Python checks every single one. Sometimes that's a bug."
+   },
+   {
+    "type": "analogy",
+    "title": "WHAT COLOUR IS THE LIGHT?",
+    "fork_icon": "question",
+    "item_gap": 1.4,
+    "items": [
+     {
+      "icon": "light_red",
+      "label": "Red\nstop"
+     },
+     {
+      "icon": "light_yellow",
+      "label": "Yellow\nslow"
+     },
+     {
+      "icon": "light_green",
+      "label": "Green\ngo"
+     }
+    ],
+    "vo": "A traffic light. Red? Stop. If not, yellow? Slow down. Otherwise, go. Three choices, one action."
+   },
+   {
+    "type": "code",
+    "label": "traffic.py",
+    "lines": [
+     "light = \"yellow\"",
+     "",
+     "if light == \"red\":",
+     "    stop()",
+     "elif light == \"yellow\":",
+     "    slow_down()",
+     "else:",
+     "    go()"
+    ],
+    "active": [
+     4,
+     5
+    ],
+    "note": "Top to bottom. {c:First True wins}, the rest are skipped.",
+    "vo": "Elif means else if. Python tests the conditions from top to bottom. The first one that's True runs its block, and every condition below it is never even evaluated."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "light == \"red\"     → False",
+     "light == \"yellow\"  → True",
+     "else              → skipped"
+    ],
+    "step_gap": 2.0,
+    "note": "After the first {c:True}, Python {o:exits} the chain.",
+    "vo": "Watch the evaluation. Red is False. Yellow is True, so slow down runs, and Python exits the chain. The else is skipped."
+   },
+   {
+    "type": "code",
+    "label": "bug.py",
+    "lines": [
+     "score = 95",
+     "if score >= 50:",
+     "    grade = \"C\"",
+     "if score >= 70:",
+     "    grade = \"B\"",
+     "if score >= 90:",
+     "    grade = \"A\""
+    ],
+    "active": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "note": "Separate ifs: {o:all 3 run}. grade ends as A by luck.",
+    "vo": "Now the bug. With three separate ifs, each one is checked independently. All three are True, so grade gets overwritten three times. It only works by luck of the order."
+   },
+   {
+    "type": "code",
+    "label": "fixed.py",
+    "lines": [
+     "score = 95",
+     "if score >= 90:",
+     "    grade = \"A\"",
+     "elif score >= 70:",
+     "    grade = \"B\"",
+     "elif score >= 50:",
+     "    grade = \"C\""
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "note": "Most specific {c:first}. Exactly one branch runs.",
+    "vo": "The fix. Use one elif chain, and put the most specific condition first. Exactly one branch runs, and Python does less work."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "score = 95",
+     "if score >= 50:",
+     "    grade = \"C\"",
+     "elif score >= 90:",
+     "    grade = \"A\""
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "question": "score is 95. What is {c:grade}?",
+    "answer": "{o:\"C\"}! 95 >= 50 is True first.",
+    "vo": "Your turn. Score is 95. What is grade? Pause, and think.",
+    "vo_answer": "C! Score greater than or equal to 50 is True first, so the chain stops there. Order matters."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "FIRST {c:TRUE}",
+     "WINS."
+    ],
+    "sub": "One chain. Order matters.",
+    "vo": "In an elif chain, the first True wins, so the order of your conditions matters. Next up: one equals sign versus two. Follow so you don't miss it."
+   }
+  ],
+  "caption": "3 separate ifs check every condition. An elif chain stops at the first True.\n\nLearn Python elif properly:\n→ how Python evaluates if / elif / else\n→ the overwrite bug with separate ifs\n→ why the most specific condition goes first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
+ },
+ {
+  "id": 20,
+  "slug": "equals-vs-double-equals",
+  "title": "= vs ==",
+  "keywords": [
+   "python operators",
+   "learn python"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "{o:if x = 5:}",
+     "WON'T EVEN RUN."
+    ],
+    "sub": "One missing = and Python stops you.",
+    "vo": "Write if x = 5 in Python and your code won't even start. Here's why."
+   },
+   {
+    "type": "analogy",
+    "title": "TWO DIFFERENT JOBS",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "box",
+      "label": "{c:=}\nput it in the box"
+     },
+     {
+      "icon": "scale",
+      "label": "{o:==}\nare they equal?"
+     }
+    ],
+    "vo": "One equals means, put this value in the box. Two equals means, are these two values equal?"
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "=",
+     "body": "assignment",
+     "color": "c"
+    },
+    "right": {
+     "head": "==",
+     "body": "comparison",
+     "color": "o"
+    },
+    "sub": "{c:=} returns nothing. {o:==} returns a bool.",
+    "vo": "Single equals is assignment. It's a statement, it stores a value and returns nothing. Double equals is a comparison. It's an expression that returns True or False."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "\"gear42\" == \"gear42\"",
+     "True"
+    ],
+    "note": "== always produces a {c:bool}, so if can use it.",
+    "vo": "That's why comparisons work inside an if. Double equals always produces a boolean, and if needs a boolean."
+   },
+   {
+    "type": "code",
+    "label": "bug.py",
+    "lines": [
+     "password = \"gear42\"",
+     "",
+     "if password = \"gear42\":",
+     "    print(\"Welcome\")",
+     "",
+     "# SyntaxError: invalid syntax.",
+     "# Maybe you meant '==' ...?"
+    ],
+    "active": [
+     2,
+     5,
+     6
+    ],
+    "note": "Python {o:blocks} assignment inside if. Good!",
+    "vo": "Use a single equals in an if, and Python throws a SyntaxError before running anything. It even suggests double equals. In some languages, like C, this compiles and becomes a silent bug."
+   },
+   {
+    "type": "code",
+    "label": "login.py",
+    "lines": [
+     "password = \"gear42\"",
+     "",
+     "if password == \"gear42\":",
+     "    print(\"Welcome\")",
+     "else:",
+     "    print(\"Wrong\")"
+    ],
+    "active": [
+     2,
+     3
+    ],
+    "note": "{c:=} stores it. {o:==} compares it.",
+    "vo": "Correct version. One equals stores the password. Two equals compares it, returns True, and the welcome branch runs."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "x = 5",
+     "print(x == 5)",
+     "print(x == \"5\")"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "question": "What do the {c:two prints} show?",
+    "answer": "{c:True}, then {o:False}. int ≠ str.",
+    "vo": "Your turn. What do the two prints show? Pause, and think.",
+    "vo_answer": "True, then False! The number five and the string five are different types, so they are not equal."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "{o:=} STORES.",
+     "{c:==} COMPARES."
+    ],
+    "sub": "And == always gives back True or False.",
+    "vo": "One equals sign stores a value. Two equals signs compare, and give you True or False. Next up: and, or, not. Follow so you don't miss it."
+   }
+  ],
+  "caption": "`if x = 5:` won't run. `=` stores, `==` compares and returns True or False.\n\nLearn Python operators the right way:\n→ assignment (statement) vs comparison (expression)\n→ why this fails in Python but compiles in C\n→ why 5 == \"5\" is False\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #debugging"
+ },
+ {
+  "id": 21,
+  "slug": "and-or-not",
+  "title": "and / or / not",
+  "keywords": [
+   "python and, or, not",
+   "condition"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "{o:and} NEEDS BOTH.",
+     "{c:or} NEEDS ONE."
+    ],
+    "sub": "And not flips the answer.",
+    "vo": "Two conditions, one if. Most beginners mix up and with or."
+   },
+   {
+    "type": "analogy",
+    "title": "GETTING INTO A MOVIE",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "check",
+      "label": "{o:and}\nticket + ID"
+     },
+     {
+      "icon": "check",
+      "label": "{c:or}\ncash or card"
+     },
+     {
+      "icon": "cross",
+      "label": "{w:not}\nnot closed"
+     }
+    ],
+    "item_gap": 1.4,
+    "vo": "Getting into a movie. You need a ticket and an ID. You can pay with cash or card. And the cinema must not be closed."
+   },
+   {
+    "type": "code",
+    "label": "movie.py",
+    "lines": [
+     "age = 20",
+     "has_ticket = True",
+     "",
+     "if age >= 18 and has_ticket:",
+     "    print(\"Enjoy the movie\")"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "note": "{o:and}: both sides must be {c:True}.",
+    "vo": "In Python, the and keyword needs both sides to be True. Age is at least eighteen, and there's a ticket, so the message prints."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "age >= 18 and has_ticket",
+     "True and True",
+     "True"
+    ],
+    "step_gap": 1.6,
+    "note": "{c:or} needs just one. {o:not} flips it.",
+    "vo": "Under the hood, each side becomes True or False first. Then the and keyword combines them. True and True gives True. The or keyword only needs one side to be True. And the not keyword flips the answer."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "raining = False",
+     "cold = True",
+     "",
+     "print(raining or cold)",
+     "print(not cold)"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "question": "What do the {c:two prints} show?",
+    "answer": "{c:True}, then {o:False}.",
+    "vo": "Your turn. What do the two prints show? Pause, and think.",
+    "vo_answer": "True, then False! Or needs only one True, and not flips cold from True to False."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "AND NEEDS {o:BOTH}.",
+     "OR NEEDS {c:ONE}."
+    ],
+    "sub": "not flips True and False.",
+    "vo": "And needs both. Or needs one. Not flips the answer. Next up: the while loop. Follow so you don't miss it."
+   }
+  ],
+  "caption": "and needs both sides True. or needs just one. That's the whole difference. ✅\n\nPython and, or, not explained:\n→ and: every condition must be True\n→ or: one True is enough\n→ not: flips True and False\n\nWhat do the two quiz prints show? Comment your answer.\n\n#LearnToCode #Python #CodingConcepts #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 22,
+  "slug": "while-loop",
+  "title": "The while loop",
+  "keywords": [
+   "python while loop",
+   "condition"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "FORGET {o:ONE LINE}.",
+     "IT {o:NEVER} STOPS."
+    ],
+    "sub": "How a while loop decides to stop.",
+    "vo": "Forget one line and your while loop never stops. Here's which one."
+   },
+   {
+    "type": "analogy",
+    "title": "STIRRING SOUP",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "cross",
+      "label": "{o:not ready}\nstir again"
+     },
+     {
+      "icon": "check",
+      "label": "{c:ready}\nstop"
+     }
+    ],
+    "vo": "Think of stirring soup. Is it ready? No. Stir again, and ask again. Yes? Stop. That's a while loop."
+   },
+   {
+    "type": "code",
+    "label": "countdown.py",
+    "lines": [
+     "count = 3",
+     "",
+     "while count > 0:",
+     "    print(count)",
+     "    count = count - 1",
+     "print(\"Go!\")"
+    ],
+    "active": [
+     2,
+     3,
+     4
+    ],
+    "note": "Checks the condition {c:before} every round.",
+    "vo": "While the condition is True, the indented block runs. Then Python jumps back up and checks again. Count goes three, two, one."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "3 > 0  → True",
+     "2 > 0  → True",
+     "1 > 0  → True",
+     "0 > 0  → False"
+    ],
+    "step_gap": 1.3,
+    "note": "{o:False} ends the loop.",
+    "vo": "Under the hood, Python checks count greater than zero before every round. When count reaches zero, the check is False, the loop ends, and Go prints."
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "count - 1",
+     "body": "loop ends",
+     "color": "c"
+    },
+    "right": {
+     "head": "forgot it",
+     "body": "runs forever",
+     "color": "o"
+    },
+    "sub": "Change something, or it {o:never stops}.",
+    "vo": "The classic bug: forget to change count, and the condition stays True forever. That's an infinite loop."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "n = 1",
+     "while n < 10:",
+     "    n = n * 2",
+     "print(n)"
+    ],
+    "active": [
+     3
+    ],
+    "question": "What does {c:print(n)} show?",
+    "answer": "{o:16}. 1, 2, 4, 8, 16.",
+    "vo": "Your turn. What does print n show? Pause, and think.",
+    "vo_answer": "Sixteen! n doubles: one, two, four, eight, sixteen. Sixteen is not less than ten, so the loop stops."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "CHECK. RUN.",
+     "{c:CHECK AGAIN}."
+    ],
+    "sub": "A while loop stops the moment its condition is False.",
+    "vo": "A while loop checks, runs, and checks again, until the condition is False. Next up: the for loop. Follow so you don't miss it."
+   }
+  ],
+  "caption": "A while loop asks the same question every round. Forget to change the answer and it never stops. 🔁\n\nPython while loop explained:\n→ checks the condition before every round\n→ runs the block while it's True\n→ forget to update it and it runs forever\n\nWhat does the quiz print? Comment your answer.\n\n#LearnToCode #Python #Loops #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 23,
+  "slug": "for-loop",
+  "title": "The for loop",
+  "keywords": [
+   "python for loop",
+   "range"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "A {c:for} LOOP",
+     "DOESN'T {o:COUNT}."
+    ],
+    "sub": "It walks through your data.",
+    "vo": "Stop counting in your for loop. Python walks the data for you."
+   },
+   {
+    "type": "chars",
+    "kicker": "{o:REAL LIFE}",
+    "title": "CHECKING TICKETS IN A LINE",
+    "chars": "ABCDE",
+    "index": false,
+    "item_gap": 0.5,
+    "note": "Next person, until {c:no one is left}.",
+    "vo": "Picture checking tickets in a line. You don't count people first. You just go to the next person, until there's no one left."
+   },
+   {
+    "type": "code",
+    "label": "letters.py",
+    "lines": [
+     "for letter in \"HELLO\":",
+     "    print(letter)"
+    ],
+    "active": [
+     0,
+     1
+    ],
+    "note": "{c:letter} becomes each character, in order.",
+    "vo": "Remember, strings are characters in order. A for loop walks through them. Each round, letter becomes the next character. H, E, L, L, O."
+   },
+   {
+    "type": "code",
+    "label": "numbers.py",
+    "lines": [
+     "for i in range(3):",
+     "    print(i)",
+     "",
+     "# 0",
+     "# 1",
+     "# 2"
+    ],
+    "active": [
+     0,
+     1
+    ],
+    "note": "range(3) is {o:0, 1, 2}. Not 3.",
+    "vo": "Need numbers? Range gives you a sequence to walk through. Range of three is zero, one, two. It stops before three."
+   },
+   {
+    "type": "compare",
+    "left": {
+     "head": "for",
+     "body": "known items",
+     "color": "c"
+    },
+    "right": {
+     "head": "while",
+     "body": "until False",
+     "color": "o"
+    },
+    "sub": "Walk a list: {c:for}. Wait for a change: {o:while}.",
+    "vo": "So which one? Walking through items you already have: use for. Repeating until something changes: use while."
+   },
+   {
+    "type": "quiz",
+    "label": "quiz.py",
+    "lines": [
+     "total = 0",
+     "for n in [1, 2, 3]:",
+     "    total = total + n",
+     "print(total)"
+    ],
+    "active": [
+     3
+    ],
+    "question": "What is {c:total}?",
+    "answer": "{c:6}. 0 + 1 + 2 + 3.",
+    "vo": "Your turn. What does print total show? Pause, and think.",
+    "vo_answer": "Six! Total starts at zero, then adds one, two, and three."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "FOR WALKS.",
+     "{c:ONE ITEM} AT A TIME."
+    ],
+    "sub": "No counter needed. Python moves to the next item for you.",
+    "vo": "A for loop walks through your data, one item at a time, and stops when there's nothing left. Next up: break and continue. Follow so you don't miss it."
+   }
+  ],
+  "caption": "range(3) gives 0, 1, 2. Never 3. Here's how a Python for loop really walks. 🚶\n\nPython for loop explained:\n→ works on strings, lists and range()\n→ range(3) gives 0, 1, 2, not 3\n→ for walks items, while waits for a change\n\nWhat does total print in the quiz? Comment your answer.\n\n#LearnToCode #Python #Loops #TechEducation #CodeNewbie"
+ }
 ]
