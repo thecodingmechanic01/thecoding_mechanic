@@ -1,0 +1,18 @@
+# Posting-time test (2 reels a day)
+
+Goal: find the posting times that get the most views in the first 24 hours.
+Instagram gives no "when your followers are online" data below 100 followers, so we test.
+
+| Week | Dates | Slot A | Slot B |
+|---|---|---|---|
+| A | Nov 18 – Nov 24 | 07:17 UTC (12:47 pm IST) | 13:17 UTC (6:47 pm IST) |
+| B | Nov 25 – Dec 1 | 04:57 UTC (10:27 am IST) | 15:57 UTC (9:27 pm IST) |
+
+Week B uses the two windows behind the best old reels (10:34 am and 9:48 pm IST).
+
+**How it's measured:** every post records `posted.time_utc` and `posted.slot` in `content/topics.json`.
+On Dec 2 the evening run pulls `media_views` and `media_reel_avg_watch_time` per reel from Windsor
+(views after ~24 h) and compares the four slots by median views. Topic quality varies, so a slot needs
+to win clearly (about 1.3× the others) to count; otherwise keep the better week and test again.
+
+**Result:** _(filled in on Dec 2)_
