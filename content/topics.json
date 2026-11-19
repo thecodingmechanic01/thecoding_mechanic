@@ -265,8 +265,18 @@
     "slot": "B-1847IST (ran 21:49 IST)",
     "permalink": "https://www.instagram.com/reel/Df46yGMl6dy/",
     "youtube_id": "zrEPxzkobjw",
-    "instagram_missing": "not found on Instagram on 19 Nov 14:24 UTC (deleted in the app?)"
+    "instagram_missing": "not found on Instagram on 19 Nov 14:24 UTC (deleted in the app?)",
+    "youtube_deleted": true,
+    "instagram_deleted": true
    }
+  },
+  "posted": {
+   "date": "2026-11-19",
+   "media_id": "18109309778209663",
+   "time_utc": "2026-11-19T14:29:13Z",
+   "slot": "repost (rebuilt, outside the time test)",
+   "permalink": "https://www.instagram.com/reel/Df7S7cYjoUK/",
+   "youtube_id": "NCbrOIDIQ04"
   }
  },
  {
