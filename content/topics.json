@@ -347,11 +347,11 @@
    {
     "type": "hook",
     "title": [
-     "TWO OPTIONS? {c:IF / ELSE}.",
-     "FIVE OPTIONS?"
+     "IF / ELSE: {c:2} PATHS.",
+     "NEED {o:MORE}?"
     ],
-    "sub": "You need an else-if chain.",
-    "vo": "An if else statement gives you two options. What happens when you need five?"
+    "sub": "Like a grade: A, B, C or F.",
+    "vo": "An if else gives you two paths: yes or no. But what if there are more than two answers, like a grade that can be A, B, C or F?"
    },
    {
     "type": "eval",
@@ -362,7 +362,7 @@
      "below that  → F"
     ],
     "note": "Exam grades: {c:one} answer per score.",
-    "vo": "Think of exam grades. Ninety and up is an A. Eighty and up is a B. Seventy and up is a C. Below that, you're in trouble.",
+    "vo": "Think of exam grades. Ninety and up is an A. Eighty and up is a B. Seventy and up is a C. Below that, it's an F.",
     "kicker": "REAL LIFE"
    },
    {
@@ -374,7 +374,7 @@
      "none True?      → else"
     ],
     "note": "Top to bottom. {c:First True wins}.",
-    "vo": "An else if chain checks conditions one at a time, from top to bottom. The first one that's True wins. Its block runs, and the rest are skipped.",
+    "vo": "An else if chain checks each condition in order, from top to bottom. The first one that's True wins, and every check below it is skipped. If none are True, the else at the bottom runs.",
     "kicker": "HOW IT WORKS"
    },
    {
@@ -397,7 +397,7 @@
      5
     ],
     "note": "85 stops at {c:B}. The rest never run.",
-    "vo": "A score of eighty five. It's not ninety or above, but it is eighty or above. So it's a B, and the checks below never run."
+    "vo": "Take a score of eighty five. Is it ninety or more? No. Is it eighty or more? Yes. So the grade is B, and the checks below never run."
    },
    {
     "type": "code",
@@ -412,8 +412,8 @@
      0,
      1
     ],
-    "note": "Wrong order: 85 gets a {o:C}.",
-    "vo": "Because it stops at the first match, order matters. Check seventy or above first, and that eighty five wrongly gets a C. Put the most specific check first."
+    "note": "Wrong order: 85 gets a {o:C}. Highest check first.",
+    "vo": "That's why the order matters. If you check seventy or more first, eighty five passes that check and gets a C. That's wrong. So put the highest check first."
    },
    {
     "type": "statement",
@@ -421,8 +421,8 @@
      "FIRST {c:TRUE}",
      "WINS."
     ],
-    "sub": "So order your checks carefully.",
-    "vo": "In an else if chain, the first True condition wins. So order your checks carefully."
+    "sub": "So put your checks in the right order.",
+    "vo": "In an else if chain, the first True check wins. So put your checks in the right order."
    }
   ],
   "caption": "Why the order of your if-statements can break your code. 🪜\n\nElse-if chains, explained:\n→ conditions are checked one at a time, top to bottom\n→ the first True one runs, the rest are skipped\n→ so put the most specific check first\n\nQuick check: with score = 85, which grade runs? Comment your answer. I reply to every one.\n\n#LearnToCode #Conditionals #CodingConcepts #TechEducation #CodeNewbie",
@@ -439,13 +439,18 @@
     "instagram_deleted": "pending: Instagram's API can't delete posts; the user deletes https://www.instagram.com/reel/Df7LyyDE3J3/ in the app"
    }
   },
-  "posted": {
-   "date": "2026-11-19",
-   "media_id": "18164026024499320",
-   "time_utc": "2026-11-19T14:07:26Z",
-   "slot": "repost (rebuilt, outside the time test)",
-   "permalink": "https://www.instagram.com/reel/Df7QbKgkol8/",
-   "youtube_id": "DsIVehrC1mU"
+  "replaced_v2": {
+   "why": "opening line 'what if you need five?' was vague; rewritten under Rule 1",
+   "old": {
+    "date": "2026-11-19",
+    "media_id": "18164026024499320",
+    "time_utc": "2026-11-19T14:07:26Z",
+    "slot": "repost (rebuilt, outside the time test)",
+    "permalink": "https://www.instagram.com/reel/Df7QbKgkol8/",
+    "youtube_id": "DsIVehrC1mU",
+    "youtube_deleted": true,
+    "instagram_deleted": "pending: user deletes https://www.instagram.com/reel/Df7QbKgkol8/ in the app"
+   }
   }
  },
  {
