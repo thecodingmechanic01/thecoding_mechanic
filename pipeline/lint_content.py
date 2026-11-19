@@ -33,7 +33,10 @@ def tool(rel, *args, text=None):
 
 SPOKEN_FAIL = [(r"[=<>*%\[\]{}`#_|\\^~]", "code symbol"), (r"\w/\w", "slash"), (r"[()]", "brackets"),
                (r"\b(e\.g|i\.e|etc)\b\.?", "abbreviation"), (r"\bvs\.?\b", "'vs' (say 'versus')")]
-SPOKEN_WARN = [(r"—|--", "em dash (use a comma or a full stop)")]
+SPOKEN_FAIL += [(r"\bPython\b", "names Python (we teach concepts, not a language: say 'code' or 'the computer')")]
+SPOKEN_WARN = [(r"—|--", "em dash (use a comma or a full stop)"),
+               (r"\b(an|the) (if|else|elif)\b(?! (statement|check|block|chain|line|part|keyword|if))",
+                "bare keyword (say 'an if statement', 'the else block')")]
 MAX_WORDS = 25
 
 
@@ -72,6 +75,7 @@ def lint(ep):
     if tags > 5: problems.append(f"{tags} hashtags (Instagram cap is 5)")
     if "FAIL" in cap: problems.append("caption has FAIL lines")
     sp_fail, sp_warn = spoken(ep)
+    if re.search(r"#(learn)?python\b", ep["caption"], re.I): problems.append("caption has a Python hashtag (concepts, not a language)")
     if sp_fail: problems.append(f"{len(sp_fail)} narration line(s) Kokoro would misread")
     report = (f"EP {ep['id']}: hook score {score}\n\n--- CAPTION ---\n{cap}\n--- SCRIPT (humanizer) ---\n{hum}"
               f"\n--- SPOKEN CLARITY (Kokoro) ---\n" + ("\n".join(["FAIL " + x for x in sp_fail] + ["WARN " + x for x in sp_warn]) or "OK"))
@@ -84,4 +88,5 @@ def lint(ep):
 if __name__ == "__main__":
     eps = json.load(open(os.path.join(ROOT, "content", "topics.json"), encoding="utf-8"))
     if len(sys.argv) > 1: eps = [e for e in eps if e["id"] == int(sys.argv[1])]
+    else: eps = [e for e in eps if "posted" not in e]        # posted reels can't change any more
     sys.exit(0 if all([lint(e) for e in eps]) else 1)

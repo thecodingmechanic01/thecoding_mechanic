@@ -9,14 +9,21 @@ moving parts. She's never hyped and never salesy.
 
 ## Who we talk to
 Beginners and early learners (students, self-taught people, career switchers) who can follow
-Python syntax but don't yet know **why** it behaves the way it does.
+simple code but don't yet know **why** it behaves the way it does.
+
+## Scope: concepts, not a language
+We teach the foundational ideas of coding (conditions, loops, functions, data structures),
+not the Python language. Narration talks about "code", "the computer" or "most languages",
+never "Python does X". Code on screen uses Python-style syntax only because it is the easiest to
+read. Mention a specific language only when languages really differ, and say how. Captions and
+hashtags follow the same rule (no #python or #learnpython).
 
 ## Teaching rules
 1. **Real life first, then code, then under the hood.** An everyday picture gets them in; the code-level
    explanation is the actual lesson. Never stop at the analogy.
 2. **Be technical.** Use the real terms (boolean, expression, statement, truthy/falsy,
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
-3. Show what Python actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
+3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
 4. One concept per episode. Include one gotcha or common bug.
 5. Every episode has the "Your turn" quiz, and the comment ask comes in the first 5 seconds
    (in the hook or the line right after it), not at the end.
@@ -36,7 +43,7 @@ Python syntax but don't yet know **why** it behaves the way it does.
 
 ## Captions
 The first line (under 125 chars) states the code-level fact. Then 3 "→" bullets of what's inside, one ask
-(comment your quiz answer before the reveal), and exactly 5 hashtags, the first being #python.
+(comment your quiz answer before the reveal), and exactly 5 hashtags, the first being #LearnToCode. No language hashtags.
 
 ## Writing for the ear (Kokoro)
 Every vo line is read aloud by Kokoro (af_heart, speed 0.9). **Spoken clarity comes first:** the
@@ -52,12 +59,14 @@ for the ear, not for someone reading.
 5. **Pronounceable code names.** Say `leave_house()` as "leave house", `len` as "length",
    `str` as "string". `render.speakable()` already rewrites the common ones (elif, ==, bool(),
    snake_case). Add episode-specific fixes in the episode's `"say"` map in topics.json.
-6. **If Kokoro stumbles on a word, replace it** with a simpler word that keeps the meaning. Don't
+6. **Name keywords as things, not bare words.** Say "an if statement", "an else if chain",
+   "the and keyword". A bare "if" or a possessive like "Python's if" is hard to hear.
+7. **If Kokoro stumbles on a word, replace it** with a simpler word that keeps the meaning. Don't
    keep a hard word just because it reads well on paper. Check a word with:
    `python3 -c "from kokoro_onnx import Kokoro; k = Kokoro('~/.cache/kokoro/kokoro-v1.0.onnx', '~/.cache/kokoro/voices-v1.0.bin'); print(k.tokenizer.phonemize('elif', 'en-us'))"`
    (expand `~` to the real path).
-7. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
-8. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
+8. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
+9. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
 
 `pipeline/lint_content.py` enforces rules 1 to 4: symbols, brackets, slashes and abbreviations
 fail the check, and em dashes or long sentences are flagged as warnings in content_report.txt.

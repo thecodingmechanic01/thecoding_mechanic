@@ -340,8 +340,8 @@
   "slug": "elif",
   "title": "Elif",
   "keywords": [
-   "python elif",
-   "learn python"
+   "else-if chain",
+   "conditionals"
   ],
   "scenes": [
    {
@@ -371,7 +371,7 @@
      5
     ],
     "note": "Top to bottom. {c:First True wins}, the rest are skipped.",
-    "vo": "Comment your guess. Elif means else if. Python checks from top to bottom. The first True wins, and the rest are skipped."
+    "vo": "Comment your guess. An else if chain checks conditions from top to bottom. The first True wins, and the rest are skipped."
    },
    {
     "type": "eval",
@@ -381,7 +381,7 @@
      "else              → skipped"
     ],
     "step_gap": 2.0,
-    "note": "After the first {c:True}, Python {o:exits} the chain.",
+    "note": "After the first {c:True}, the chain {o:ends}.",
     "vo": "Red is False. Yellow is True, so slow down runs, and the chain ends right there."
    },
    {
@@ -410,18 +410,18 @@
      "WINS."
     ],
     "sub": "One chain. Order matters.",
-    "vo": "In an elif chain, the first True wins, so order matters. Next up, one equals sign versus two."
+    "vo": "In an else if chain, the first True wins, so order matters. Next up, one equals sign versus two."
    }
   ],
-  "caption": "3 separate ifs check every condition. An elif chain stops at the first True.\n\nLearn Python elif properly:\n→ how Python evaluates if / elif / else\n→ the overwrite bug with separate ifs\n→ why the most specific condition goes first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
+  "caption": "Three separate if checks run every condition. An else-if chain stops at the first True.\n\nElse-if chains, explained:\n→ conditions are checked top to bottom\n→ the first True wins, the rest are skipped\n→ put the most specific condition first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#LearnToCode #Conditionals #CodingConcepts #TechEducation #CodeNewbie"
  },
  {
   "id": 20,
   "slug": "equals-vs-double-equals",
   "title": "= vs ==",
   "keywords": [
-   "python operators",
-   "learn python"
+   "assignment vs comparison",
+   "operators"
   ],
   "scenes": [
    {
@@ -430,8 +430,8 @@
      "{o:if x = 5:}",
      "WON'T EVEN RUN."
     ],
-    "sub": "One missing = and Python stops you.",
-    "vo": "Write if x, single equals, five, and Python won't even start. Comment why, before I tell you."
+    "sub": "One missing = and your code stops.",
+    "vo": "Use one equals sign where you meant two, and your code won't even start. Comment why."
    },
    {
     "type": "compare",
@@ -465,8 +465,8 @@
      5,
      6
     ],
-    "note": "Python {o:blocks} assignment inside if. Good!",
-    "vo": "An if needs True or False. A single equals gives it nothing, so Python stops with a SyntaxError, and suggests double equals."
+    "note": "The mix-up is {o:rejected} before running. Good!",
+    "vo": "An if statement needs True or False. A single equals stores a value and gives back nothing, so the code is rejected before it runs."
    },
    {
     "type": "quiz",
@@ -482,7 +482,7 @@
     ],
     "question": "What do the {c:two prints} show?",
     "answer": "{c:True}, then {o:False}. int ≠ str.",
-    "vo": "Your turn. What do the two prints show?",
+    "vo": "Your turn. What two answers get printed?",
     "vo_answer": "True, then False! The number five and the string five are different types, so they are not equal."
    },
    {
@@ -495,15 +495,15 @@
     "vo": "One equals stores. Two equals compares. Next up, and, or, not."
    }
   ],
-  "caption": "`if x = 5:` won't run. `=` stores, `==` compares and returns True or False.\n\nLearn Python operators the right way:\n→ assignment (statement) vs comparison (expression)\n→ why this fails in Python but compiles in C\n→ why 5 == \"5\" is False\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #debugging"
+  "caption": "`=` stores a value. `==` compares two values and gives back True or False.\n\nAssignment vs comparison, explained:\n→ one equals sign stores, it never compares\n→ two equals signs ask a True or False question\n→ some languages reject the mix-up, others let it slip through as a bug\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#LearnToCode #Operators #CodingConcepts #TechEducation #CodeNewbie"
  },
  {
   "id": 21,
   "slug": "and-or-not",
   "title": "and / or / not",
   "keywords": [
-   "python and, or, not",
-   "condition"
+   "and, or, not",
+   "conditions"
   ],
   "scenes": [
    {
@@ -530,7 +530,7 @@
      4
     ],
     "note": "{o:and}: both sides must be {c:True}.",
-    "vo": "Comment your guess for the quiz. In Python, the and keyword needs both sides to be True. Age is at least eighteen, and there's a ticket, so the message prints."
+    "vo": "Comment your guess for the quiz. The and keyword needs both sides to be True. Age is at least eighteen, and there's a ticket, so the message prints."
    },
    {
     "type": "eval",
@@ -559,7 +559,7 @@
     ],
     "question": "What do the {c:two prints} show?",
     "answer": "{c:True}, then {o:False}.",
-    "vo": "Your turn. What do the two prints show?",
+    "vo": "Your turn. What two answers get printed?",
     "vo_answer": "True, then False! Or needs only one True, and not flips cold from True to False."
    },
    {
@@ -572,15 +572,15 @@
     "vo": "And needs both. Or needs one. Not flips it. Next up, the while loop."
    }
   ],
-  "caption": "and needs both sides True. or needs just one. That's the whole difference. ✅\n\nPython and, or, not explained:\n→ and: every condition must be True\n→ or: one True is enough\n→ not: flips True and False\n\nWhat do the two quiz prints show? Comment your answer.\n\n#LearnToCode #Python #CodingConcepts #TechEducation #CodeNewbie"
+  "caption": "and needs both sides True. or needs just one. That's the whole difference. ✅\n\nAnd, or, not, explained:\n→ and: every condition must be True\n→ or: one True is enough\n→ not: flips True and False\n\nWhat do the two quiz prints show? Comment your answer.\n\n#LearnToCode #LogicalOperators #CodingConcepts #TechEducation #CodeNewbie"
  },
  {
   "id": 22,
   "slug": "while-loop",
   "title": "The while loop",
   "keywords": [
-   "python while loop",
-   "condition"
+   "while loop",
+   "loops"
   ],
   "scenes": [
    {
@@ -609,7 +609,7 @@
      4
     ],
     "note": "Checks the condition {c:before} every round.",
-    "vo": "While the condition is True, the block runs. Then Python jumps back up and checks again. Three, two, one."
+    "vo": "While the condition is True, the block runs. Then the computer jumps back up and checks again. Three, two, one."
    },
    {
     "type": "compare",
@@ -640,7 +640,7 @@
     ],
     "question": "What does {c:print(n)} show?",
     "answer": "{o:16}. 1, 2, 4, 8, 16.",
-    "vo": "Your turn. What does print n show?",
+    "vo": "Your turn. What number gets printed?",
     "vo_answer": "Sixteen! n doubles: one, two, four, eight, sixteen. Sixteen is not less than ten, so the loop stops."
    },
    {
@@ -653,15 +653,15 @@
     "vo": "A while loop checks, runs, and checks again, until the condition is False. Next up, the for loop."
    }
   ],
-  "caption": "A while loop asks the same question every round. Forget to change the answer and it never stops. 🔁\n\nPython while loop explained:\n→ checks the condition before every round\n→ runs the block while it's True\n→ forget to update it and it runs forever\n\nWhat does the quiz print? Comment your answer.\n\n#LearnToCode #Python #Loops #TechEducation #CodeNewbie"
+  "caption": "A while loop asks the same question every round. Forget to change the answer and it never stops. 🔁\n\nThe while loop, explained:\n→ checks the condition before every round\n→ runs the block while it's True\n→ forget to update it and it runs forever\n\nWhat does the quiz print? Comment your answer.\n\n#LearnToCode #CodingConcepts #Loops #TechEducation #CodeNewbie"
  },
  {
   "id": 23,
   "slug": "for-loop",
   "title": "The for loop",
   "keywords": [
-   "python for loop",
-   "range"
+   "for loop",
+   "loops"
   ],
   "scenes": [
    {
@@ -671,7 +671,7 @@
      "DOESN'T {o:COUNT}."
     ],
     "sub": "It walks through your data.",
-    "vo": "Stop counting in your for loop. Python walks the data for you. Guess the quiz answer in the comments."
+    "vo": "Stop counting in your for loop. It walks the data for you."
    },
    {
     "type": "code",
@@ -685,7 +685,7 @@
      1
     ],
     "note": "{c:letter} becomes each character, in order.",
-    "vo": "A for loop walks through a string, one character at a time. H, E, L, L, O."
+    "vo": "Comment your guess for the quiz. A for loop walks through text, one character at a time. H, E, L, L, O."
    },
    {
     "type": "code",
@@ -703,7 +703,7 @@
      1
     ],
     "note": "range(3) is {o:0, 1, 2}. Not 3.",
-    "vo": "Need numbers? Range of three gives zero, one, two. It stops before three."
+    "vo": "Need numbers? Ask for a range of three, and you get zero, one, two. It stops before three."
    },
    {
     "type": "quiz",
@@ -719,7 +719,7 @@
     ],
     "question": "What is {c:total}?",
     "answer": "{c:6}. 0 + 1 + 2 + 3.",
-    "vo": "Your turn. What does print total show?",
+    "vo": "Your turn. What number gets printed?",
     "vo_answer": "Six! Total starts at zero, then adds one, two, and three."
    },
    {
@@ -728,10 +728,10 @@
      "FOR WALKS.",
      "{c:ONE ITEM} AT A TIME."
     ],
-    "sub": "No counter needed. Python moves to the next item for you.",
+    "sub": "No counter needed. The loop moves to the next item for you.",
     "vo": "A for loop walks your data, one item at a time. Next up, break and continue."
    }
   ],
-  "caption": "range(3) gives 0, 1, 2. Never 3. Here's how a Python for loop really walks. 🚶\n\nPython for loop explained:\n→ works on strings, lists and range()\n→ range(3) gives 0, 1, 2, not 3\n→ for walks items, while waits for a change\n\nWhat does total print in the quiz? Comment your answer.\n\n#LearnToCode #Python #Loops #TechEducation #CodeNewbie"
+  "caption": "range(3) gives 0, 1, 2. Never 3. Here's how a for loop really walks. 🚶\n\nThe for loop, explained:\n→ walks through text, lists and number ranges\n→ range(3) gives 0, 1, 2, not 3\n→ for walks items, while waits for a change\n\nWhat does total print in the quiz? Comment your answer.\n\n#LearnToCode #CodingConcepts #Loops #TechEducation #CodeNewbie"
  }
 ]
