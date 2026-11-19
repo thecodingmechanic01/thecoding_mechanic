@@ -18,8 +18,13 @@ Python syntax but don't yet know **why** it behaves the way it does.
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what Python actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
 4. One concept per episode. Include one gotcha or common bug.
-5. Every episode has the "Your turn, mechanic" quiz.
-6. Length follows the concept. 60–120 s is fine; nothing is padded.
+5. Every episode has the "Your turn" quiz, and the comment ask comes in the first 5 seconds
+   (in the hook or the line right after it), not at the end.
+6. **30 to 45 seconds, 5 scenes:** puzzle hook, the mechanism (one code scene), the why (one
+   scene), the reveal, the recap card. About 80 to 100 spoken words. No analogy scene unless it
+   fits in one sentence. QA fails anything over 50 s. (Decided from the 19 Nov analytics: viewers
+   left after 4 to 10 seconds of 60 to 94 s reels.)
+7. **Open with the bug or the surprise,** not the topic name. Hook score must be 50 or more.
 
 ## Words we use
 "Here's why." "Under the hood." "Your turn." "That's the why behind X."

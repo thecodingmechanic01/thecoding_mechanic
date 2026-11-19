@@ -48,7 +48,7 @@ pulled 19 Nov 03:00 UTC). YouTube was not available: the YouTube Data API quota 
 6. **The September dip (41, 41, 15 views) came during the sharpest topic narrowing** (three reels in
    a row about variables) right before a 2-month gap. Variety across days helps.
 
-## Changes worth making
+## Changes worth making (all applied on 19 Nov, see Decision 1)
 1. **Shorter reels: 30 to 45 s.** EP18 (94 s) and EP20 (89 s) are the longest yet, going the wrong
    way. Cut to one idea, one example, the recap card.
 2. **First 2 seconds: say the problem, show it on screen.** "Your form says 5 plus 5 is 55" beats
@@ -58,3 +58,49 @@ pulled 19 Nov 03:00 UTC). YouTube was not available: the YouTube Data API quota 
 4. **Keep at least 5 to 6 hours between posts** (the current 07:17 / 13:17 UTC slots do).
 5. **Watch saves and shares, not likes.** Those are the signals that unlock the second push. A
    cheat-sheet style recap card is the most saveable thing we make.
+
+---
+
+# Decision 1 (19 Nov): short, puzzle-first reels
+
+**Problem:** viewers leave after a median of 5.9 s, so no reel gets past Instagram's first
+test audience (~100 to 190 views).
+
+**What changed, from EP18 onward:**
+- 30 to 45 s, 5 scenes: puzzle hook, mechanism, why, reveal, recap card (QA fails over 50 s).
+- Hook opens with the bug or the surprise (hook score 50 or more).
+- Comment ask in the first 5 seconds instead of at the end.
+- EP18 to EP23 rewritten this way (EP18: 94 s down to 40 s).
+
+**Baseline (all 17 reels so far)**
+| Metric | Baseline |
+|---|---|
+| Median views | 123 |
+| Median average watch | 5.9 s (about 10% of a 60 s reel) |
+| Comments per reel | 0 |
+| Saves + shares per reel | 0.6 |
+| Best reel | 189 views |
+
+**Targets for the new format** (judged on the first 10 short reels, each measured once it is at
+least 48 hours old)
+| Metric | Target | Why it matters |
+|---|---|---|
+| Average watch as % of length | 35% or more | The main signal for the second push |
+| Median views | 200 or more | Means reels are getting past the test batch |
+| Comments | at least 1 on half the reels | Proves the early ask works |
+| Saves + shares per reel | 2 or more | The strongest share signals |
+
+**Review: 26 Nov 2026** (EP18 to EP27 posted and at least 48 h old by then).
+
+**What we do depending on the result**
+| Result | Next move |
+|---|---|
+| Watch % up, views up | Keep the format. Next test: topic choice (bug-style vs concept-style hooks). |
+| Watch % up, views flat | Retention is fixed; work on shareability: recap card as a saveable cheat sheet, sharper bug-style topics. |
+| Watch % not up | Cut further to 20 to 30 s and test text-first hooks on screen in the first frame. |
+| Comments still 0 | Test a caption question that asks for one word, and a pinned comment with the quiz. |
+
+**Note on the posting-time test:** EP15 to EP17 were long-format, so they are left out of the
+slot comparison; the time test compares short reels only.
+
+Raw numbers: `content/research/metrics.csv` (one row per reel per pull, appended by the Slot B run).
