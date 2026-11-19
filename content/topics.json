@@ -325,7 +325,15 @@
     "vo": "If only sees True or False. Next up, elif."
    }
   ],
-  "caption": "You write `if raining:` but Python runs `bool(raining)` first. That's why `if []:` is False.\n\nLearn Python if else at code level:\n→ how if/else picks exactly one branch\n→ truthy vs falsy (0, \"\", [] are False)\n→ indentation IS the block\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners"
+  "caption": "You write `if raining:` but Python runs `bool(raining)` first. That's why `if []:` is False.\n\nLearn Python if else at code level:\n→ if runs bool() on your condition first\n→ truthy vs falsy (0, \"\", [] are False)\n→ exactly one branch runs\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#python #learnpython #coding #programming #codingforbeginners",
+  "posted": {
+   "date": "2026-11-19",
+   "media_id": "18108745556527787",
+   "time_utc": "2026-11-19T08:12:35Z",
+   "slot": "A-1247IST (late: 13:42 IST, worker restart)",
+   "permalink": "https://www.instagram.com/reel/Df6n3X0jgNs/",
+   "youtube_id": "wjj-FdIk71c"
+  }
  },
  {
   "id": 19,
