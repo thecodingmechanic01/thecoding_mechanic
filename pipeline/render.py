@@ -501,7 +501,12 @@ SAY = [
 ]
 
 
+PRONOUNCE = json.load(open(os.path.join(ROOT, "content", "pronunciations.json"), encoding="utf-8"))
+
+
 def speakable(text, extra=None):
+    for word, rep in PRONOUNCE["respell"].items():        # content/pronunciations.json
+        text = re.sub(r"\b" + re.escape(word) + r"\b", lambda m, r=rep: r[0].upper() + r[1:] if m.group()[0].isupper() and word.islower() else r, text, flags=re.I if word.islower() else 0)
     for pat, rep in SAY: text = re.sub(pat, rep, text)
     for word, rep in (extra or {}).items(): text = re.sub(r"\b" + re.escape(word) + r"\b", rep, text)
     return text.strip()

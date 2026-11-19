@@ -61,10 +61,17 @@ for the ear, not for someone reading.
    snake_case). Add episode-specific fixes in the episode's `"say"` map in topics.json.
 6. **Name keywords as things, not bare words.** Say "an if statement", "an else if chain",
    "the and keyword". A bare "if" or a possessive like "Python's if" is hard to hear.
-7. **If Kokoro stumbles on a word, replace it** with a simpler word that keeps the meaning. Don't
-   keep a hard word just because it reads well on paper. Check a word with:
-   `python3 -c "from kokoro_onnx import Kokoro; k = Kokoro('~/.cache/kokoro/kokoro-v1.0.onnx', '~/.cache/kokoro/voices-v1.0.bin'); print(k.tokenizer.phonemize('elif', 'en-us'))"`
-   (expand `~` to the real path).
+7. **Every word must be one Kokoro knows how to say.** The content check looks up every narration
+   word in a 126,000-word pronunciation dictionary. A word that isn't there (jargon, acronyms, code
+   names, reversed strings like "olleh") fails until it is either respelled or approved in
+   `content/pronunciations.json`:
+   - `respell` swaps the word for a sound-alike before Kokoro reads it (XOR is read as "ex or",
+     dequeue as "dee queue", palindrome as "pal in drome"); the screen keeps the real word.
+   - `approved` is for words that were listened to and sound right (tuple, recursion, sudoku).
+   Listen first: `python3 pipeline/say_check.py WORD` prints the sounds and writes
+   output/say_check.wav. Spell reversed strings out letter by letter ("O, L, L, E, H").
+   Words with two pronunciations (read, live, close, record, object) are flagged so the line can
+   be listened to or reworded.
 8. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
 9. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
 

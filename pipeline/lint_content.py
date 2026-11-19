@@ -40,6 +40,30 @@ SPOKEN_WARN = [(r"—|--", "em dash (use a comma or a full stop)"),
 MAX_WORDS = 25
 
 
+HETERONYMS = {"read", "live", "lead", "close", "record", "object", "present", "content", "minute", "wind",
+              "tear", "row", "bass", "wound", "produce", "refuse", "desert", "invalid", "project", "subject"}
+_DICT = None
+
+
+def unknown_words(said):
+    """Words Kokoro would have to guess at: not in the CMU pronouncing dictionary, not respelled,
+    not approved in content/pronunciations.json."""
+    global _DICT
+    if _DICT is None:
+        import cmudict
+        from render import PRONOUNCE
+        _DICT = set(cmudict.words()) | {w.lower() for w in PRONOUNCE["approved"]}
+    out = []
+    def known(p):                       # the word itself, or a plain -s/-es/-ed/-ing form of a known word
+        return p in _DICT or any(p.endswith(x) and p[:-len(x)] in _DICT for x in ("s", "es", "ed", "d", "ing"))
+    for w in re.findall(r"[A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]", said):
+        lw = w.lower()
+        if lw in _DICT: continue
+        parts = [p for p in re.split(r"[-']", lw) if p and p != "s"]
+        if not all(known(p) for p in parts): out.append(w)
+    return out
+
+
 def spoken(ep):
     """Checks narration the way the listener hears it. Returns (fails, warnings)."""
     sys.path.insert(0, os.path.join(ROOT, "pipeline"))
@@ -54,6 +78,11 @@ def spoken(ep):
                 if re.search(pat, said): fails.append(f"{where}: {what}: {said!r}")
             for pat, what in SPOKEN_WARN:
                 if re.search(pat, said): warns.append(f"{where}: {what}")
+            for w in unknown_words(said):
+                fails.append(f"{where}: '{w}' is not a dictionary word; respell it or add it to "
+                             "content/pronunciations.json after checking it with pipeline/say_check.py")
+            for w in set(re.findall(r"[a-z]+", said.lower())) & HETERONYMS:
+                warns.append(f"{where}: '{w}' has two pronunciations; listen to this line")
             for sent in re.split(r"[.!?]+", said):
                 if len(sent.split()) > MAX_WORDS: warns.append(f"{where}: {len(sent.split())}-word sentence, split it")
     return fails, warns
