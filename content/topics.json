@@ -246,7 +246,8 @@
    "time_utc": "2026-11-18T16:19:46Z",
    "slot": "B-1847IST (ran 21:49 IST)",
    "permalink": "https://www.instagram.com/reel/Df46yGMl6dy/",
-   "youtube_id": "zrEPxzkobjw"
+   "youtube_id": "zrEPxzkobjw",
+   "instagram_missing": "not found on Instagram on 19 Nov 14:24 UTC (deleted in the app?)"
   }
  },
  {
@@ -436,7 +437,7 @@
     "permalink": "https://www.instagram.com/reel/Df7LyyDE3J3/",
     "youtube_id": "ZCO5iIOJxhk",
     "youtube_deleted": true,
-    "instagram_deleted": "pending: Instagram's API can't delete posts; the user deletes https://www.instagram.com/reel/Df7LyyDE3J3/ in the app"
+    "instagram_deleted": true
    }
   },
   "replaced_v2": {
@@ -449,8 +450,16 @@
     "permalink": "https://www.instagram.com/reel/Df7QbKgkol8/",
     "youtube_id": "DsIVehrC1mU",
     "youtube_deleted": true,
-    "instagram_deleted": "pending: user deletes https://www.instagram.com/reel/Df7QbKgkol8/ in the app"
+    "instagram_deleted": true
    }
+  },
+  "posted": {
+   "date": "2026-11-19",
+   "media_id": "18127753078692992",
+   "time_utc": "2026-11-19T14:24:14Z",
+   "slot": "repost v3 (outside the time test)",
+   "permalink": "https://www.instagram.com/reel/Df7SW_0GfiP/",
+   "youtube_id": "71cBur_ifKc"
   }
  },
  {
