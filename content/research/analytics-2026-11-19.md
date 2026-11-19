@@ -1,0 +1,60 @@
+# Analytics review, 19 Nov 2026
+
+Source: Instagram Graph API insights for all 17 reels on @thecoding_mechanic (lifetime numbers,
+pulled 19 Nov 03:00 UTC). YouTube was not available: the YouTube Data API quota was exhausted.
+
+## Account
+- 8 followers after 17 reels. Almost every view comes from non-followers (reach is about 85% of views).
+- Likes 0 to 8 per reel, comments 0 on every reel, saves 0 to 3, shares 0 to 1.
+
+## Every reel
+| Posted (UTC) | Reel | Views | Reach | Avg watch | Likes | Saves |
+|---|---|---|---|---|---|---|
+| 22 Aug | Intro: how code thinks | 128 | 104 | 5.6 s | 1 | 1 |
+| 23 Aug | Stuck before typing (pseudocode hook) | **189** | 155 | 7.4 s | 4 | 1 |
+| 24 Aug | Pseudocode part 1 | 126 | 103 | **9.6 s** | 4 | 1 |
+| 25 Aug | Pseudocode part 2 | 155 | 118 | 6.1 s | **8** | 2 |
+| 26 Aug | Pseudocode part 3 | 123 | 99 | 5.3 s | 1 | 0 |
+| 27 Aug | Flowcharts | 120 | 106 | 4.5 s | 2 | 1 |
+| 28 Aug | Microwave (algorithms) | 120 | 108 | 4.6 s | 2 | 0 |
+| 2 Sep | Variables vs constants | **178** | 162 | 5.6 s | 3 | 1 |
+| 2 Sep (+5 min) | Variable in memory | 107 | 91 | 5.9 s | 2 | 0 |
+| 3 Sep | Reassigning a variable | 41 | 38 | **10.6 s** | 1 | 0 |
+| 4 Sep | Declaration vs assignment | 41 | 37 | 5.9 s | 2 | 0 |
+| 6 Sep | Why constants | 15 | 10 | 9.5 s | 0 | 0 |
+| 9 Sep | Data types | 109 | 95 | 5.4 s | 1 | **3** |
+| 11 Sep | Integer vs float | 154 | 135 | 8.4 s | 2 | 0 |
+| 17 Nov 22:15 | EP15 Strings (59 s) | 133 | 112 | 6.2 s | 2 | 1 |
+| 18 Nov 13:02 | EP16 Booleans (61 s) | 20 | 12 | 7.6 s | 0 | 0 |
+| 18 Nov 16:19 | EP17 Type conversion (58 s) | 98 | 85 | 4.4 s | 0 | 0 |
+
+(The Nov reels are only 1 to 2 days old; Instagram views mostly settle within 2 to 3 days.)
+
+## What the numbers say
+1. **Every reel gets the same ~100 to 190 view test batch, and none has broken out of it.** Instagram
+   shows a new reel to a small group of non-followers, and only pushes it further if they watch
+   and share. No reel has earned that second push yet.
+2. **People leave in the first 5 to 10 seconds.** Average watch time is 4.4 to 10.6 s. On the
+   ~60 s reels that is 7 to 13% of the video. This is the main problem: it's the signal Instagram
+   uses to decide on the second push. The hook and the first scene decide everything.
+3. **The best openers name a pain the viewer already has.** "Stuck before you even start typing?"
+   (189) and "Variables vs constants" (178) top the list; abstract openers ("how code thinks",
+   "flowcharts") sit at the bottom of the batch.
+4. **Two posts too close together hurt one of them.** "Variable in memory" went up 5 minutes after
+   "Variables vs constants" and got 107 against 178. Booleans (20 views) went up about 3 hours
+   before Type conversion; it is also only a day old, so watch it.
+5. **No comments at all, even with a quiz ask on every reel.** The question is at the end, which
+   almost nobody reaches (point 2).
+6. **The September dip (41, 41, 15 views) came during the sharpest topic narrowing** (three reels in
+   a row about variables) right before a 2-month gap. Variety across days helps.
+
+## Changes worth making
+1. **Shorter reels: 30 to 45 s.** EP18 (94 s) and EP20 (89 s) are the longest yet, going the wrong
+   way. Cut to one idea, one example, the recap card.
+2. **First 2 seconds: say the problem, show it on screen.** "Your form says 5 plus 5 is 55" beats
+   "Type conversion explained". Lead with the bug or the pain, not the topic name.
+3. **Ask for the comment early,** right after the hook ("Guess before I show you, comment it"),
+   not at the end.
+4. **Keep at least 5 to 6 hours between posts** (the current 07:17 / 13:17 UTC slots do).
+5. **Watch saves and shares, not likes.** Those are the signals that unlock the second push. A
+   cheat-sheet style recap card is the most saveable thing we make.
