@@ -31,8 +31,11 @@ CYAN, ORANGE, WHITE, MUTED = (46, 197, 255), (255, 138, 31), (240, 246, 255), (1
 GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
 COL = {"c": CYAN, "o": ORANGE, "w": WHITE}
 
+# account-specific values (brand, handle, voice): config/account.json, see SETUP.md
+ACCOUNT = json.load(open(os.path.join(ROOT, "config", "account.json"), encoding="utf-8"))
+
 # pacing: calm, never rushed
-VOICE, SPEED = "af_heart", 0.9
+VOICE, SPEED = ACCOUNT.get("voice", "af_heart"), float(ACCOUNT.get("voice_speed", 0.9))
 SENTENCE_PAUSE, CLAUSE_PAUSE = .45, .15   # seconds of silence after . ? ! and after , ; (kokoro-onnx)
 LEAD, TAIL = .6, 1.3          # silence before / after each spoken line
 APPEAR = .7                   # seconds for one element to settle in
@@ -129,7 +132,7 @@ def base_frame(t, ep, progress, cam):
     # (no header/footer stripes)
     d = ImageDraw.Draw(img, "RGBA")
     d.rounded_rectangle([60, 110, 520, 170], 30, fill=(46, 197, 255, 28), outline=CYAN + (120,), width=2)
-    d.text((88, 124), "THE CODING MECHANIC", font=F_BODY(28), fill=CYAN)
+    d.text((88, 124), ACCOUNT["brand_name"].upper(), font=F_BODY(28), fill=CYAN)
     d.text((W - 60, 124), f"EP {ep:02d}", font=F_CODE(32), fill=ORANGE, anchor="ra")
     d.rounded_rectangle([60, H - 330, W - 60, H - 322], 4, fill=(255, 255, 255, 25))
     d.rounded_rectangle([60, H - 330, 60 + (W - 120) * progress, H - 322], 4, fill=CYAN)
@@ -369,7 +372,7 @@ def scene_outro(L, s, t):
         bw, bh = 640 * sc, 120 * sc
         d.rounded_rectangle([W / 2 - bw / 2, 900 - bh / 2, W / 2 + bw / 2, 900 + bh / 2], 60, fill=ORANGE + (int(255 * p),))
         d.text((W / 2, 900), "FOLLOW  +", font=F_HEAD(int(56 * sc)), fill=NAVY + (int(255 * p),), anchor="mm")
-    a, dy = reveal(t, 2.0); draw_rich_center(L, 1020, "@thecoding_mechanic", F_BODY(46), a, dy)
+    a, dy = reveal(t, 2.0); draw_rich_center(L, 1020, ACCOUNT["handle"], F_BODY(46), a, dy)
     a, dy = reveal(t, 2.6); draw_rich_center(L, 1130, s["next"], F_BODY(40), a * .85, dy)
 
 
