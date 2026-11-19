@@ -337,71 +337,83 @@
  },
  {
   "id": 19,
-  "slug": "elif",
-  "title": "Elif",
+  "slug": "else-if",
+  "title": "Else-if chains",
   "keywords": [
    "else-if chain",
-   "conditionals"
+   "conditions"
   ],
   "scenes": [
    {
     "type": "hook",
     "title": [
-     "SCORE {c:95}",
-     "GRADE {o:C}?!"
+     "TWO OPTIONS? {c:IF / ELSE}.",
+     "FIVE OPTIONS?"
     ],
-    "sub": "Spot the bug. Comment your guess.",
-    "vo": "This code gives a ninety five score a C. Can you spot the bug?"
+    "sub": "You need an else-if chain.",
+    "vo": "An if else statement gives you two options. What happens when you need five?"
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "90 and up   → A",
+     "80 and up   → B",
+     "70 and up   → C",
+     "below that  → F"
+    ],
+    "note": "Exam grades: {c:one} answer per score.",
+    "vo": "Think of exam grades. Ninety and up is an A. Eighty and up is a B. Seventy and up is a C. Below that, you're in trouble.",
+    "kicker": "REAL LIFE"
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "check 1: True?  → run it, stop",
+     "check 2: True?  → run it, stop",
+     "check 3: True?  → run it, stop",
+     "none True?      → else"
+    ],
+    "note": "Top to bottom. {c:First True wins}.",
+    "vo": "An else if chain checks conditions one at a time, from top to bottom. The first one that's True wins. Its block runs, and the rest are skipped.",
+    "kicker": "HOW IT WORKS"
    },
    {
     "type": "code",
-    "label": "traffic.py",
+    "label": "grade.py",
     "lines": [
-     "light = \"yellow\"",
+     "score = 85",
      "",
-     "if light == \"red\":",
-     "    stop()",
-     "elif light == \"yellow\":",
-     "    slow_down()",
+     "if score >= 90:",
+     "    grade = \"A\"",
+     "elif score >= 80:",
+     "    grade = \"B\"",
+     "elif score >= 70:",
+     "    grade = \"C\"",
      "else:",
-     "    go()"
+     "    grade = \"F\""
     ],
     "active": [
      4,
      5
     ],
-    "note": "Top to bottom. {c:First True wins}, the rest are skipped.",
-    "vo": "Comment your guess. An else if chain checks conditions from top to bottom. The first True wins, and the rest are skipped."
+    "note": "85 stops at {c:B}. The rest never run.",
+    "vo": "A score of eighty five. It's not ninety or above, but it is eighty or above. So it's a B, and the checks below never run."
    },
    {
-    "type": "eval",
-    "steps": [
-     "light == \"red\"     → False",
-     "light == \"yellow\"  → True",
-     "else              → skipped"
-    ],
-    "step_gap": 2.0,
-    "note": "After the first {c:True}, the chain {o:ends}.",
-    "vo": "Red is False. Yellow is True, so slow down runs, and the chain ends right there."
-   },
-   {
-    "type": "quiz",
-    "label": "quiz.py",
+    "type": "code",
+    "label": "wrong_order.py",
     "lines": [
-     "score = 95",
-     "if score >= 50:",
+     "if score >= 70:",
      "    grade = \"C\"",
-     "elif score >= 90:",
-     "    grade = \"A\""
+     "elif score >= 80:",
+     "    grade = \"B\"  # skipped"
     ],
     "active": [
-     1,
-     2
+     0,
+     1
     ],
-    "question": "score is 95. Why {c:grade} C?",
-    "answer": "{o:\"C\"}! 95 >= 50 is True first.",
-    "vo": "Now back to the grade. Why is it C?",
-    "vo_answer": "Ninety five is at least fifty, so that check is True first, and the chain stops. Put the most specific condition first."
+    "note": "Wrong order: 85 gets a {o:C}.",
+    "vo": "Because it stops at the first match, order matters. Check seventy or above first, and that eighty five wrongly gets a C. Put the most specific check first."
    },
    {
     "type": "statement",
@@ -409,18 +421,21 @@
      "FIRST {c:TRUE}",
      "WINS."
     ],
-    "sub": "One chain. Order matters.",
-    "vo": "In an else if chain, the first True wins, so order matters. Next up, one equals sign versus two."
+    "sub": "So order your checks carefully.",
+    "vo": "In an else if chain, the first True condition wins. So order your checks carefully."
    }
   ],
-  "caption": "Three separate if checks run every condition. An else-if chain stops at the first True.\n\nElse-if chains, explained:\n→ conditions are checked top to bottom\n→ the first True wins, the rest are skipped\n→ put the most specific condition first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#LearnToCode #Conditionals #CodingConcepts #TechEducation #CodeNewbie",
-  "posted": {
-   "date": "2026-11-19",
-   "media_id": "18189809539413157",
-   "time_utc": "2026-11-19T13:26:54Z",
-   "slot": "B-1847IST (ran 18:56 IST)",
-   "permalink": "https://www.instagram.com/reel/Df7LyyDE3J3/",
-   "youtube_id": "ZCO5iIOJxhk"
+  "caption": "Why the order of your if-statements can break your code. 🪜\n\nElse-if chains, explained:\n→ conditions are checked one at a time, top to bottom\n→ the first True one runs, the rest are skipped\n→ so put the most specific check first\n\nQuick check: with score = 85, which grade runs? Comment your answer. I reply to every one.\n\n#LearnToCode #Conditionals #CodingConcepts #TechEducation #CodeNewbie",
+  "replaced": {
+   "why": "puzzle-first version was confusing; deleted 19 Nov and rebuilt from script 9.2",
+   "old": {
+    "date": "2026-11-19",
+    "media_id": "18189809539413157",
+    "time_utc": "2026-11-19T13:26:54Z",
+    "slot": "B-1847IST (ran 18:56 IST)",
+    "permalink": "https://www.instagram.com/reel/Df7LyyDE3J3/",
+    "youtube_id": "ZCO5iIOJxhk"
+   }
   }
  },
  {
@@ -465,7 +480,8 @@
      "5 != 4  → True"
     ],
     "note": "A comparison always answers {c:True} or {o:False}.",
-    "vo": "Comparison operators compare two values, and they always answer True or False. Greater than. Less than. Equal. Not equal."
+    "vo": "Comparison operators compare two values, and they always answer True or False. Greater than. Less than. Equal. Not equal.",
+    "kicker": "HOW IT WORKS"
    },
    {
     "type": "code",
@@ -551,7 +567,8 @@
      "not True         → False"
     ],
     "note": "{c:AND} needs both. {o:OR} needs one. NOT flips.",
-    "vo": "Logical operators combine True and False. And is True only when both sides are True. Or is True when at least one side is. Not flips the value."
+    "vo": "Logical operators combine True and False. And is True only when both sides are True. Or is True when at least one side is. Not flips the value.",
+    "kicker": "HOW IT WORKS"
    },
    {
     "type": "code",
@@ -697,7 +714,8 @@
      "False → stop"
     ],
     "note": "It checks {c:before} every round.",
-    "vo": "A while loop checks a condition before every round. If it's True, the body runs, and then it checks again. The moment it's False, the loop stops."
+    "vo": "A while loop checks a condition before every round. If it's True, the body runs, and then it checks again. The moment it's False, the loop stops.",
+    "kicker": "HOW IT WORKS"
    },
    {
     "type": "code",

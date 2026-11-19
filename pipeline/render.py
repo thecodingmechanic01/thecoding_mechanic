@@ -280,11 +280,11 @@ def scene_code(L, s, t):
 
 
 def scene_eval(L, s, t):
-    """UNDER THE HOOD: show how Python rewrites an expression step by step."""
+    """Steps shown one by one under a pill label (\"kicker\", default UNDER THE HOOD)."""
     d = ImageDraw.Draw(L, "RGBA")
     a, dy = reveal(t, .1)
     bw = 520; d.rounded_rectangle([W / 2 - bw / 2, 330 + dy, W / 2 + bw / 2, 410 + dy], 40, outline=CYAN + (int(255 * a),), width=3, fill=(46, 197, 255, int(30 * a)))
-    d.text((W / 2, 370 + dy), "UNDER THE HOOD", font=F_HEAD(40), fill=CYAN + (int(255 * a),), anchor="mm")
+    d.text((W / 2, 370 + dy), s.get("kicker", "UNDER THE HOOD"), font=F_HEAD(40), fill=CYAN + (int(255 * a),), anchor="mm")
     n = len(s["steps"]); gap = float(s.get("step_gap", 1.8)); y = 520
     fc = F_CODE(fit_size(d, s["steps"], F_CODE, 60, W - 200))
     for i, st in enumerate(s["steps"]):
