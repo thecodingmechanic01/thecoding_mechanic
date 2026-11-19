@@ -434,8 +434,18 @@
     "time_utc": "2026-11-19T13:26:54Z",
     "slot": "B-1847IST (ran 18:56 IST)",
     "permalink": "https://www.instagram.com/reel/Df7LyyDE3J3/",
-    "youtube_id": "ZCO5iIOJxhk"
+    "youtube_id": "ZCO5iIOJxhk",
+    "youtube_deleted": true,
+    "instagram_deleted": "pending: Instagram's API can't delete posts; the user deletes https://www.instagram.com/reel/Df7LyyDE3J3/ in the app"
    }
+  },
+  "posted": {
+   "date": "2026-11-19",
+   "media_id": "18164026024499320",
+   "time_utc": "2026-11-19T14:07:26Z",
+   "slot": "repost (rebuilt, outside the time test)",
+   "permalink": "https://www.instagram.com/reel/Df7QbKgkol8/",
+   "youtube_id": "DsIVehrC1mU"
   }
  },
  {

@@ -21,3 +21,5 @@ to win clearly (about 1.3× the others) to count; otherwise keep the better week
 Decision 1). Compare slots using short-format reels only; EP15 to EP17 (long format) are excluded.
 
 **19 Nov:** EP18 (Slot A) went out at 08:12 UTC instead of 07:17 because the session worker restarted mid-run. Count it as Slot A, but treat its 24 h number with care.
+
+**19 Nov:** EP19 was rebuilt and reposted at 14:07 UTC (old version deleted). Leave it out of the slot comparison.
