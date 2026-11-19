@@ -180,74 +180,93 @@
    {
     "type": "hook",
     "title": [
-     "YOU TYPED {c:5}.",
-     "YOU GOT {o:55}."
+     "{c:5} + {c:5} = {o:55}?"
     ],
-    "sub": "Here's what went wrong.",
-    "vo": "You typed 5 into a form, added 5, and got 55. Here's why."
+    "sub": "It happens when numbers are stored as text.",
+    "vo": "Sometimes a computer adds five and five and gives you fifty five. That happens when the numbers are stored as text."
+   },
+   {
+    "type": "compare",
+    "kicker": "REAL LIFE",
+    "left": {
+     "head": "5",
+     "body": "a number",
+     "color": "c"
+    },
+    "right": {
+     "head": "\"5\"",
+     "body": "text",
+     "color": "o"
+    },
+    "sub": "They look the same. They act {o:different}.",
+    "vo": "Think of the number five, and the word five written on a sticky note. They look the same, but you can only do math with the number."
    },
    {
     "type": "compare",
     "left": {
-     "head": "$100",
-     "body": "dollars",
+     "head": "5 + 5",
+     "body": "10",
      "color": "c"
     },
     "right": {
-     "head": "Rs 100",
-     "body": "rupees",
+     "head": "\"5\"+\"5\"",
+     "body": "\"55\"",
      "color": "o"
     },
-    "sub": "Both \"100\". {o:Convert first.}",
-    "vo": "It's like currency exchange. A hundred dollars and a hundred rupees are both a hundred, but you can't just swap them without converting."
+    "sub": "Text just gets {o:joined together}.",
+    "vo": "Add two numbers, and you get ten. Add two pieces of text, and the computer just sticks them together. Five and five becomes fifty five."
    },
    {
     "type": "eval",
+    "kicker": "HOW IT WORKS",
     "steps": [
-     "\"5\"",
+     "\"5\"       text",
      "int(\"5\")",
-     "5"
+     "5         number"
     ],
     "step_gap": 1.6,
-    "note": "{o:Text} in. {c:Number} out.",
-    "vo": "Type conversion, or casting, is telling the computer to treat a value as a different type. Turn text into a number, a number into text, whatever you need. Some languages do this quietly on their own, which is where surprise bugs come from. Doing it yourself, on purpose, is the safer habit."
+    "note": "Type conversion turns {o:text} into a {c:number}.",
+    "vo": "Type conversion changes a value from one type to another. Here we convert the text five into the whole number five. Now you can do math with it."
    },
    {
     "type": "code",
     "label": "form.py",
     "lines": [
-     "age = input(\"Age? \")   # \"5\"",
-     "print(age + age)       # 55",
+     "age = input()   # \"5\"",
+     "age + age       # \"55\"",
      "",
      "age = int(age)",
-     "print(age + age)       # 10"
+     "age + age       # 10"
     ],
     "active": [
      3,
      4
     ],
-    "note": "Form input is always {o:text}. Convert, then do math.",
-    "vo": "Anything typed into a form comes in as text, even numbers. So you convert it first, then do your math. That's the fix."
+    "note": "Typed input is {o:text}. Convert it first.",
+    "vo": "This matters because anything a user types into a form arrives as text, even a number. So convert it first, then do your math."
    },
    {
     "type": "statement",
     "title": [
-     "SAME VALUE.",
-     "NEW {c:LABEL}."
+     "CONVERT FIRST,",
+     "THEN DO {c:MATH}."
     ],
-    "sub": "Casting changes what the computer thinks it is.",
-    "vo": "Casting doesn't change the value. It changes what the computer thinks that value is. Next up: if and else. Follow so you don't miss it."
+    "sub": "Typed input always arrives as text.",
+    "vo": "If you want to do math, make sure your values are numbers. Convert first, then do the math."
    }
   ],
-  "caption": "Why your form input keeps giving you \"55\" instead of 10. 🔄\n\nType conversion and data types, explained:\n→ form input always arrives as text\n→ int(\"5\") turns text into a number\n→ convert on purpose, before the math\n\nWhat does int(\"7\") + 3 give you? Comment your answer.\n\n#LearnToCode #TypeConversion #DataTypes #TechEducation #CodeNewbie",
-  "posted": {
-   "date": "2026-11-18",
-   "media_id": "18038353841667904",
-   "time_utc": "2026-11-18T16:19:46Z",
-   "slot": "B-1847IST (ran 21:49 IST)",
-   "permalink": "https://www.instagram.com/reel/Df46yGMl6dy/",
-   "youtube_id": "zrEPxzkobjw",
-   "instagram_missing": "not found on Instagram on 19 Nov 14:24 UTC (deleted in the app?)"
+  "caption": "Why your form input keeps giving you \"55\" instead of 10. 🔄\n\nType conversion and data types, explained:\n→ form input always arrives as text\n→ int(\"5\") turns text into a number\n→ convert on purpose, before the math\n\nQuick check: what does int(\"7\") + 3 give you? Comment your answer. I reply to every one.\n\n#LearnToCode #TypeConversion #DataTypes #TechEducation #CodeNewbie",
+  "replaced": {
+   "why": "rebuilt clear under Rule 1; the old Instagram reel was deleted",
+   "old": {
+    "date": "2026-11-18",
+    "media_id": "18038353841667904",
+    "time_utc": "2026-11-18T16:19:46Z",
+    "slot": "B-1847IST (ran 21:49 IST)",
+    "permalink": "https://www.instagram.com/reel/Df46yGMl6dy/",
+    "youtube_id": "zrEPxzkobjw",
+    "instagram_missing": "not found on Instagram on 19 Nov 14:24 UTC (deleted in the app?)"
+   }
   }
  },
  {

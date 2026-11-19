@@ -320,6 +320,7 @@ def scene_statement(L, s, t):
 
 def scene_compare(L, s, t):
     d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): a, dy = reveal(t, .1); draw_rich_center(L, 470, "{o:" + s["kicker"] + "}", F_HEAD(44), a, dy)
     for k, (side, x0) in enumerate([(s["left"], 80), (s["right"], 560)]):
         p = ease_out((t - .2 - k * 1.2) / APPEAR)
         if p <= 0: continue
