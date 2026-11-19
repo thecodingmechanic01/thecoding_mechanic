@@ -3,6 +3,11 @@
 Read by the instagram-agent-skill tools (`/ig-reel`, `/ig-caption`, `/ig-human`…).
 Copy to `~/.claude/instagram/voice.md` to make it global.
 
+## Rule 1: understandable, in simple words
+Every line must make sense to a beginner the first time they hear it. Simple, everyday words;
+no vague lines ("what if you need five?" fails: five what?); numbers and examples match the
+screen. If a line needs a second listen, rewrite it. See CLAUDE.md.
+
 ## Who is talking
 A calm, friendly female narrator: a mechanic who opens up the engine of code and shows the
 moving parts. She's never hyped and never salesy.
