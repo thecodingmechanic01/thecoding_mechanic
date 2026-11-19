@@ -413,7 +413,15 @@
     "vo": "In an else if chain, the first True wins, so order matters. Next up, one equals sign versus two."
    }
   ],
-  "caption": "Three separate if checks run every condition. An else-if chain stops at the first True.\n\nElse-if chains, explained:\n→ conditions are checked top to bottom\n→ the first True wins, the rest are skipped\n→ put the most specific condition first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#LearnToCode #Conditionals #CodingConcepts #TechEducation #CodeNewbie"
+  "caption": "Three separate if checks run every condition. An else-if chain stops at the first True.\n\nElse-if chains, explained:\n→ conditions are checked top to bottom\n→ the first True wins, the rest are skipped\n→ put the most specific condition first\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#LearnToCode #Conditionals #CodingConcepts #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-19",
+   "media_id": "18189809539413157",
+   "time_utc": "2026-11-19T13:26:54Z",
+   "slot": "B-1847IST (ran 18:56 IST)",
+   "permalink": "https://www.instagram.com/reel/Df7LyyDE3J3/",
+   "youtube_id": "ZCO5iIOJxhk"
+  }
  },
  {
   "id": 20,
