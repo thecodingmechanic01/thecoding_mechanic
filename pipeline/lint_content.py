@@ -4,7 +4,7 @@
   python pipeline/lint_content.py           # all episodes
 
 Per episode:
-  hook     ig-reel/hookscore.py on the first spoken line    (fail if < 50)
+  hook     ig-reel/hookscore.py on the first spoken line    (advisory only: clarity comes first)
   caption  ig-caption/caption.py: feed preview, length, max 5 hashtags, one ask
   script   ig-human/detect.py on the full voiceover          (flags AI-sounding wording)
   spoken   every vo line as Kokoro will read it (after render.speakable): fail on symbols,
@@ -100,7 +100,8 @@ def lint(ep):
     hum = tool("ig-human/detect.py", text=script)
     tags = len(re.findall(r"#\w+", ep["caption"]))
     problems = []
-    if score < 50: problems.append(f"hook score {score} < 50")
+    # Hook score is advisory: it rewards curiosity-bait openers, and on 19 Nov the user found those
+    # confusing. A clear opener that says what the concept is and why it matters comes first.
     if tags > 5: problems.append(f"{tags} hashtags (Instagram cap is 5)")
     if "FAIL" in cap: problems.append("caption has FAIL lines")
     sp_fail, sp_warn = spoken(ep)

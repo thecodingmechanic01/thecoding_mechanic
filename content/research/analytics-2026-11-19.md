@@ -104,3 +104,19 @@ least 48 hours old)
 slot comparison; the time test compares short reels only.
 
 Raw numbers: `content/research/metrics.csv` (one row per reel per pull, appended by the Slot B run).
+
+---
+
+# Decision 1 amended (19 Nov, evening): clarity first
+
+The user watched the puzzle-first reels (EP18, EP19) and found them impossible to follow: they
+opened on a bug before saying what the concept was, dropped the analogy, and explained code that
+wasn't the code from the opening. Watch time rose a little (EP18: 19% vs about 10%), but a reel
+nobody understands teaches nothing and won't earn follows.
+
+**New format from EP20:** the five beats of the user's script (hook with the concept and why it
+matters, analogy, breakdown, example, recap), 45 to 60 s, comment question in the caption.
+EP20 to EP23 were rebuilt from content/scripts/programming-fundamentals-7-55.md.
+
+**The 26 Nov review** keeps the same targets, judged on the clear-format reels (EP20 onward), and
+also reports EP18/EP19 separately as the puzzle-first comparison.

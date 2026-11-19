@@ -425,246 +425,165 @@
  },
  {
   "id": 20,
-  "slug": "equals-vs-double-equals",
+  "slug": "assign-vs-compare",
   "title": "= vs ==",
   "keywords": [
-   "assignment vs comparison",
-   "operators"
+   "comparison operators",
+   "assignment"
   ],
   "scenes": [
    {
     "type": "hook",
     "title": [
-     "{o:if x = 5:}",
-     "WON'T EVEN RUN."
+     "{c:=} AND {o:==}",
+     "ARE NOT THE SAME"
     ],
-    "sub": "One missing = and your code stops.",
-    "vo": "Use one equals sign where you meant two, and your code won't even start. Comment why."
+    "sub": "One stores. One asks.",
+    "vo": "One equals sign and two equals signs mean completely different things in code."
    },
    {
     "type": "compare",
     "left": {
      "head": "=",
-     "body": "assignment",
+     "body": "put it in a box",
      "color": "c"
     },
     "right": {
      "head": "==",
-     "body": "comparison",
+     "body": "are these the same?",
      "color": "o"
     },
-    "sub": "{c:=} returns nothing. {o:==} returns a bool.",
-    "vo": "Single equals stores a value. Double equals compares two values, and gives back True or False."
-   },
-   {
-    "type": "code",
-    "label": "bug.py",
-    "lines": [
-     "password = \"gear42\"",
-     "",
-     "if password = \"gear42\":",
-     "    print(\"Welcome\")",
-     "",
-     "# SyntaxError: invalid syntax.",
-     "# Maybe you meant '==' ...?"
-    ],
-    "active": [
-     2,
-     5,
-     6
-    ],
-    "note": "The mix-up is {o:rejected} before running. Good!",
-    "vo": "An if statement needs True or False. A single equals stores a value and gives back nothing, so the code is rejected before it runs."
-   },
-   {
-    "type": "quiz",
-    "label": "quiz.py",
-    "lines": [
-     "x = 5",
-     "print(x == 5)",
-     "print(x == \"5\")"
-    ],
-    "active": [
-     1,
-     2
-    ],
-    "question": "What do the {c:two prints} show?",
-    "answer": "{c:True}, then {o:False}. int ≠ str.",
-    "vo": "Your turn. What two answers get printed?",
-    "vo_answer": "True, then False! The number five and the string five are different types, so they are not equal."
-   },
-   {
-    "type": "statement",
-    "title": [
-     "{o:=} STORES.",
-     "{c:==} COMPARES."
-    ],
-    "sub": "And == always gives back True or False.",
-    "vo": "One equals stores. Two equals compares. Next up, and, or, not."
-   }
-  ],
-  "caption": "`=` stores a value. `==` compares two values and gives back True or False.\n\nAssignment vs comparison, explained:\n→ one equals sign stores, it never compares\n→ two equals signs ask a True or False question\n→ some languages reject the mix-up, others let it slip through as a bug\n\nComment your quiz answer BEFORE you watch the reveal. I reply to every one.\n\n#LearnToCode #Operators #CodingConcepts #TechEducation #CodeNewbie"
- },
- {
-  "id": 21,
-  "slug": "and-or-not",
-  "title": "and / or / not",
-  "keywords": [
-   "and, or, not",
-   "conditions"
-  ],
-  "scenes": [
-   {
-    "type": "hook",
-    "title": [
-     "{o:and} NEEDS BOTH.",
-     "{c:or} NEEDS ONE."
-    ],
-    "sub": "And not flips the answer.",
-    "vo": "Two conditions, one if. Most beginners mix up and with or."
-   },
-   {
-    "type": "code",
-    "label": "movie.py",
-    "lines": [
-     "age = 20",
-     "has_ticket = True",
-     "",
-     "if age >= 18 and has_ticket:",
-     "    print(\"Enjoy the movie\")"
-    ],
-    "active": [
-     3,
-     4
-    ],
-    "note": "{o:and}: both sides must be {c:True}.",
-    "vo": "Comment your guess for the quiz. The and keyword needs both sides to be True. Age is at least eighteen, and there's a ticket, so the message prints."
+    "sub": "{c:Store} or {o:ask}.",
+    "vo": "One equals sign is like putting something into a box. Two equals signs is like holding up two things and asking, are these the same?"
    },
    {
     "type": "eval",
     "steps": [
-     "age >= 18 and has_ticket",
-     "True and True",
-     "True"
+     "5 > 3   → True",
+     "5 < 3   → False",
+     "5 == 5  → True",
+     "5 != 4  → True"
     ],
-    "step_gap": 1.6,
-    "note": "{c:or} needs just one. {o:not} flips it.",
-    "vo": "Each side becomes True or False first. And needs both to be True. Or needs just one. Not flips the answer."
+    "note": "A comparison always answers {c:True} or {o:False}.",
+    "vo": "Comparison operators compare two values, and they always answer True or False. Greater than. Less than. Equal. Not equal."
    },
    {
-    "type": "quiz",
-    "label": "quiz.py",
+    "type": "code",
+    "label": "box.py",
     "lines": [
-     "raining = False",
-     "cold = True",
+     "x = 5      # stores 5 in x",
      "",
-     "print(raining or cold)",
-     "print(not cold)"
+     "x == 5     # asks: is x 5?",
+     "           # True"
     ],
     "active": [
-     3,
-     4
+     0,
+     2
     ],
-    "question": "What do the {c:two prints} show?",
-    "answer": "{c:True}, then {o:False}.",
-    "vo": "Your turn. What two answers get printed?",
-    "vo_answer": "True, then False! Or needs only one True, and not flips cold from True to False."
+    "note": "{c:=} stores. {o:==} asks.",
+    "vo": "The single equals sign is not a comparison at all. It stores a value. x, single equals, five, puts five into x. x, double equals, five, asks if x is five. The answer is True."
+   },
+   {
+    "type": "code",
+    "label": "check.py",
+    "lines": [
+     "if x = 5:     # wrong",
+     "if x == 5:    # right"
+    ],
+    "active": [
+     1
+    ],
+    "note": "Inside an if, you want to {o:ask}.",
+    "vo": "Inside an if statement you want to ask a question, so you need two equals signs. Mix them up, and your code does something you didn't mean."
    },
    {
     "type": "statement",
     "title": [
-     "AND NEEDS {o:BOTH}.",
-     "OR NEEDS {c:ONE}."
+     "{c:=} STORES.",
+     "{o:==} ASKS."
     ],
-    "sub": "not flips True and False.",
-    "vo": "And needs both. Or needs one. Not flips it. Next up, the while loop."
+    "sub": "Comparisons always answer True or False.",
+    "vo": "Comparisons ask questions, and the answer is always True or False."
    }
   ],
-  "caption": "and needs both sides True. or needs just one. That's the whole difference. ✅\n\nAnd, or, not, explained:\n→ and: every condition must be True\n→ or: one True is enough\n→ not: flips True and False\n\nWhat do the two quiz prints show? Comment your answer.\n\n#LearnToCode #LogicalOperators #CodingConcepts #TechEducation #CodeNewbie"
+  "caption": "= and == are NOT the same thing. 👀\n\nComparison operators, explained:\n→ one equals sign stores a value\n→ two equals signs ask: are these the same?\n→ every comparison answers True or False\n\nQuick check: does x == 5 store or ask? Comment your answer. I reply to every one.\n\n#LearnToCode #Operators #CodingTips #TechEducation #CodeNewbie"
  },
  {
-  "id": 22,
-  "slug": "while-loop",
-  "title": "The while loop",
+  "id": 21,
+  "slug": "and-or-not",
+  "title": "And / Or / Not",
   "keywords": [
-   "while loop",
-   "loops"
+   "logical operators",
+   "boolean logic"
   ],
   "scenes": [
    {
     "type": "hook",
     "title": [
-     "FORGET {o:ONE LINE}.",
-     "IT {o:NEVER} STOPS."
+     "ONE DECISION.",
+     "{c:TWO} QUESTIONS."
     ],
-    "sub": "How a while loop decides to stop.",
-    "vo": "Forget one line and your while loop never stops. Comment which line you think it is."
+    "sub": "Got a ticket? And is the show tonight?",
+    "vo": "Real decisions are rarely one question. Do I have a ticket, and is the show tonight?"
+   },
+   {
+    "type": "analogy",
+    "title": "THE CLUB DOOR",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "check",
+      "label": "{c:AND}\nID and on the list"
+     },
+     {
+      "icon": "check",
+      "label": "{o:OR}\nmember or birthday"
+     }
+    ],
+    "vo": "Think of a club bouncer. To get in, you need ID and your name on the list. For free entry, you need to be a member, or it's your birthday."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "True  and True   → True",
+     "True  and False  → False",
+     "True  or  False  → True",
+     "not True         → False"
+    ],
+    "note": "{c:AND} needs both. {o:OR} needs one. NOT flips.",
+    "vo": "Logical operators combine True and False. And is True only when both sides are True. Or is True when at least one side is. Not flips the value."
    },
    {
     "type": "code",
-    "label": "countdown.py",
+    "label": "club.py",
     "lines": [
-     "count = 3",
+     "has_id and on_list",
+     "# one is False → no entry",
      "",
-     "while count > 0:",
-     "    print(count)",
-     "    count = count - 1",
-     "print(\"Go!\")"
+     "is_member or is_birthday",
+     "# one is True → free entry"
     ],
     "active": [
-     2,
-     3,
-     4
-    ],
-    "note": "Checks the condition {c:before} every round.",
-    "vo": "While the condition is True, the block runs. Then the computer jumps back up and checks again. Three, two, one."
-   },
-   {
-    "type": "compare",
-    "left": {
-     "head": "count - 1",
-     "body": "loop ends",
-     "color": "c"
-    },
-    "right": {
-     "head": "forgot it",
-     "body": "runs forever",
-     "color": "o"
-    },
-    "sub": "Change something, or it {o:never stops}.",
-    "vo": "The missing line: change count inside the loop. Forget it, and the condition stays True forever. That's an infinite loop."
-   },
-   {
-    "type": "quiz",
-    "label": "quiz.py",
-    "lines": [
-     "n = 1",
-     "while n < 10:",
-     "    n = n * 2",
-     "print(n)"
-    ],
-    "active": [
+     0,
      3
     ],
-    "question": "What does {c:print(n)} show?",
-    "answer": "{o:16}. 1, 2, 4, 8, 16.",
-    "vo": "Your turn. What number gets printed?",
-    "vo_answer": "Sixteen! n doubles: one, two, four, eight, sixteen. Sixteen is not less than ten, so the loop stops."
+    "note": "Some languages write {c:&&} and {o:||} instead.",
+    "vo": "Has ID, and on the list. If either one is False, you're not getting in. Is a member, or it's your birthday. Just one has to be True."
    },
    {
     "type": "statement",
     "title": [
-     "CHECK. RUN.",
-     "{c:CHECK AGAIN}."
+     "{c:AND} NEEDS BOTH.",
+     "{o:OR} NEEDS ONE."
     ],
-    "sub": "A while loop stops the moment its condition is False.",
-    "vo": "A while loop checks, runs, and checks again, until the condition is False. Next up, the for loop."
+    "sub": "NOT flips the answer.",
+    "vo": "And needs both. Or needs one. Not flips it."
    }
   ],
-  "caption": "A while loop asks the same question every round. Forget to change the answer and it never stops. 🔁\n\nThe while loop, explained:\n→ checks the condition before every round\n→ runs the block while it's True\n→ forget to update it and it runs forever\n\nWhat does the quiz print? Comment your answer.\n\n#LearnToCode #CodingConcepts #Loops #TechEducation #CodeNewbie"
+  "caption": "How code makes decisions with more than one condition. 🚪\n\nLogical operators, explained:\n→ AND is True only when both sides are True\n→ OR is True when at least one side is\n→ NOT flips True and False\n\nQuick check: True and False gives what? Comment your answer. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
  },
  {
-  "id": 23,
+  "id": 22,
   "slug": "for-loop",
   "title": "The for loop",
   "keywords": [
@@ -675,71 +594,137 @@
    {
     "type": "hook",
     "title": [
-     "A {c:for} LOOP",
-     "DOESN'T {o:COUNT}."
+     "KNOW HOW MANY TIMES?",
+     "USE A {c:FOR LOOP}."
     ],
-    "sub": "It walks through your data.",
-    "vo": "Stop counting in your for loop. It walks the data for you."
+    "sub": "Once for every item.",
+    "vo": "When you know exactly how many times something should happen, use a for loop."
+   },
+   {
+    "type": "chars",
+    "kicker": "{o:REAL LIFE}",
+    "title": "DEALING CARDS",
+    "chars": "ABCD",
+    "index": false,
+    "note": "One card to {c:each} player.",
+    "vo": "It's like dealing cards. One card to each player at the table. You know exactly how many players there are."
    },
    {
     "type": "code",
-    "label": "letters.py",
+    "label": "loop.py",
     "lines": [
-     "for letter in \"HELLO\":",
-     "    print(letter)"
-    ],
-    "active": [
-     0,
-     1
-    ],
-    "note": "{c:letter} becomes each character, in order.",
-    "vo": "Comment your guess for the quiz. A for loop walks through text, one character at a time. H, E, L, L, O."
-   },
-   {
-    "type": "code",
-    "label": "numbers.py",
-    "lines": [
-     "for i in range(3):",
+     "for i in range(5):",
      "    print(i)",
      "",
-     "# 0",
-     "# 1",
-     "# 2"
+     "# 0 1 2 3 4"
     ],
     "active": [
      0,
      1
     ],
-    "note": "range(3) is {o:0, 1, 2}. Not 3.",
-    "vo": "Need numbers? Ask for a range of three, and you get zero, one, two. It stops before three."
+    "note": "Range starts at {c:0} and stops {o:before} 5.",
+    "vo": "A for loop runs once for each item in a sequence. Here the sequence is a range of five numbers. It prints zero, one, two, three, four. It starts at zero and stops before five."
    },
    {
-    "type": "quiz",
-    "label": "quiz.py",
+    "type": "code",
+    "label": "names.py",
     "lines": [
-     "total = 0",
-     "for n in [1, 2, 3]:",
-     "    total = total + n",
-     "print(total)"
+     "names = [\"Ana\", \"Ben\", \"Sam\"]",
+     "",
+     "for name in names:",
+     "    print(\"Hi\", name)",
+     "",
+     "# Hi Ana  Hi Ben  Hi Sam"
     ],
     "active": [
+     2,
      3
     ],
-    "question": "What is {c:total}?",
-    "answer": "{c:6}. 0 + 1 + 2 + 3.",
-    "vo": "Your turn. What number gets printed?",
-    "vo_answer": "Six! Total starts at zero, then adds one, two, and three."
+    "note": "The loop variable is the {c:current item}.",
+    "vo": "The sequence can also be a list, like a list of names. Each time round, name holds the next one, so you can say hi to each person. When the list runs out, the loop ends."
    },
    {
     "type": "statement",
     "title": [
-     "FOR WALKS.",
-     "{c:ONE ITEM} AT A TIME."
+     "FOR EACH ITEM,",
+     "{c:DO THIS}."
     ],
-    "sub": "No counter needed. The loop moves to the next item for you.",
-    "vo": "A for loop walks your data, one item at a time. Next up, break and continue."
+    "sub": "Then it stops on its own.",
+    "vo": "A for loop walks through a sequence, one item at a time, and stops when it runs out."
    }
   ],
-  "caption": "range(3) gives 0, 1, 2. Never 3. Here's how a for loop really walks. 🚶\n\nThe for loop, explained:\n→ walks through text, lists and number ranges\n→ range(3) gives 0, 1, 2, not 3\n→ for walks items, while waits for a change\n\nWhat does total print in the quiz? Comment your answer.\n\n#LearnToCode #CodingConcepts #Loops #TechEducation #CodeNewbie"
+  "caption": "Why range(5) gives you 0 to 4, not 1 to 5. 🃏\n\nThe for loop, explained:\n→ runs once for each item in a sequence\n→ the sequence can be a range of numbers or a list\n→ it stops on its own when the items run out\n\nQuick check: what does range(3) give you? Comment your answer. I reply to every one.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 23,
+  "slug": "while-loop",
+  "title": "The while loop",
+  "keywords": [
+   "while loop",
+   "loops"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "DON'T KNOW HOW MANY TIMES?",
+     "USE A {c:WHILE LOOP}."
+    ],
+    "sub": "Repeat while it's True.",
+    "vo": "Sometimes you have no idea how many times something needs to repeat."
+   },
+   {
+    "type": "analogy",
+    "title": "STIRRING SOUP",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "cross",
+      "label": "{o:Not boiling}\nkeep stirring"
+     },
+     {
+      "icon": "check",
+      "label": "{c:Boiling}\nstop"
+     }
+    ],
+    "vo": "Like stirring soup until it boils. You don't count your stirs. You just keep checking the pot."
+   },
+   {
+    "type": "eval",
+    "steps": [
+     "check the condition",
+     "True  → run the body, check again",
+     "False → stop"
+    ],
+    "note": "It checks {c:before} every round.",
+    "vo": "A while loop checks a condition before every round. If it's True, the body runs, and then it checks again. The moment it's False, the loop stops."
+   },
+   {
+    "type": "code",
+    "label": "login.py",
+    "lines": [
+     "password = \"\"",
+     "while password != \"secret\":",
+     "    password = input()",
+     "print(\"Welcome!\")"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "note": "Something inside must {o:change} the condition.",
+    "vo": "While the password isn't secret, keep asking. It might take one try, or twenty. The loop doesn't care. It ends when the answer is right."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "REPEAT WHILE",
+     "IT'S {c:TRUE}."
+    ],
+    "sub": "Something inside must make it False.",
+    "vo": "A while loop keeps going as long as its condition stays True."
+   }
+  ],
+  "caption": "For when you don't know how many times. 🍲\n\nThe while loop, explained:\n→ it checks a condition before every round\n→ the body runs while the condition is True\n→ something inside must make it False, or it never stops\n\nQuick check: what makes a while loop stop? Comment your answer. I reply to every one.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie"
  }
 ]
