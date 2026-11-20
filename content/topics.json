@@ -717,7 +717,7 @@
      "CHECK TWO THINGS AT ONCE"
     ],
     "sub": "Are you 18, and do you have a ticket?",
-    "vo": "In programming, and and or let your code check two things at once before it decides."
+    "vo": "In programming, you often need to check two things before your code decides. Two words do this job: the word and, plus the word or."
    },
    {
     "type": "analogy",
@@ -733,7 +733,7 @@
       "label": "{o:OR}\nID or a pass"
      }
     ],
-    "vo": "Think of a club door. With and, you need your I D and your ticket. With or, either one is enough."
+    "vo": "Think of a club door. The word and means you need your I D, and also your ticket. The word or means either one is enough."
    },
    {
     "type": "code",
@@ -752,7 +752,7 @@
      6
     ],
     "note": "{c:and} needs {o:both} to be True.",
-    "vo": "Here, the person is eighteen, but has no ticket. And needs both to be True, so the code prints Sorry."
+    "vo": "Here, the person is eighteen, but has no ticket. The word and needs both checks to be True. One is False, so the code prints Sorry."
    },
    {
     "type": "statement",
@@ -760,11 +760,11 @@
      "{c:AND} NEEDS BOTH.",
      "{o:OR} NEEDS ONE."
     ],
-    "sub": "Change and to or. What prints?",
-    "vo": "And needs both. Or needs just one. Your turn: change and to or. What prints now? Comment your answer."
+    "sub": "Swap {c:and} for {o:or}. What prints?",
+    "vo": "The word and needs both. The word or needs just one. Your turn: swap the word and for the word or. What prints now? Comment your answer."
    }
   ],
-  "caption": "How code checks two things at once before it decides. 🚪\n\nLogical operators and boolean logic, explained:\n→ and is True only when both sides are True\n→ or is True when at least one side is True\n→ one False side makes the whole and False\n\nYour turn: change and to or. What prints now? Comment your answer. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
+  "caption": "How code checks two things at once before it decides. 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both sides are True\n→ OR is True when at least one side is True\n→ one False side makes the whole AND False\n\nYour turn: swap AND for OR. What prints now? Comment your answer. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
  },
  {
   "id": 23,
