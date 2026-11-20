@@ -20,6 +20,13 @@ More detail: content/voice.md (teaching rules, writing for the ear, pronunciatio
 - The user decides the order. When they insert a topic, renumber the unposted episodes after it
   and re-render them (the EP number is drawn into every video).
 
+## Reel format (from EP22, 20 Nov 2026)
+Code challenge first: the code and a question are on screen in the first frame (no intro), then a
+3-2-1 countdown, the reveal, why it works on the same code, and a recap card that ends on a comment
+question. 20 to 30 seconds, one concept. Details: content/voice.md rules 5 to 7.
+- Render once, publish once, then evaluate. Never delete and repost to fix low reach.
+- At least 5 hours between posts.
+
 ## Future plan (not active): weekly long stickman video
 - Idea: a 6 to 10 minute stickman story on YouTube every Sunday that uses every concept covered so
   far in the reels. On hold since 20 Nov 2026: do not schedule or build it until the user says to

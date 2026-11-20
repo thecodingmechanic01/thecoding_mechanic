@@ -704,65 +704,46 @@
  {
   "id": 22,
   "slug": "and-or-not",
-  "title": "And / Or / Not",
+  "title": "And / Or",
   "keywords": [
    "logical operators",
    "boolean logic"
   ],
   "scenes": [
    {
-    "type": "hook",
-    "title": [
-     "ONE DECISION.",
-     "{c:TWO} QUESTIONS."
+    "type": "quiz",
+    "open": true,
+    "badge": "AND: WHAT PRINTS?",
+    "label": "door.py",
+    "lines": [
+     "age = 18",
+     "ticket = False",
+     "",
+     "if age >= 18 and ticket:",
+     "    print(\"Come in\")",
+     "else:",
+     "    print(\"Sorry\")"
     ],
-    "sub": "Got a ticket? And is the show tonight?",
-    "vo": "Real decisions are rarely one question. Do I have a ticket, and is the show tonight?"
-   },
-   {
-    "type": "analogy",
-    "title": "THE CLUB DOOR",
-    "fork_icon": "question",
-    "items": [
-     {
-      "icon": "check",
-      "label": "{c:AND}\nID and on the list"
-     },
-     {
-      "icon": "check",
-      "label": "{o:OR}\nmember or birthday"
-     }
+    "active": [
+     5,
+     6
     ],
-    "vo": "Think of a club bouncer. To get in, you need ID and your name on the list. For free entry, you need to be a member, or it's your birthday."
+    "question": "They're 18. Do they get in?",
+    "answer": "{o:Sorry}. {c:and} needs both sides True.",
+    "vo": "They're eighteen. Do they get in?",
+    "vo_answer": "Sorry! Old enough, but no ticket."
    },
    {
     "type": "eval",
+    "kicker": "UNDER THE HOOD",
+    "step_gap": 1.0,
     "steps": [
-     "True  and True   → True",
-     "True  and False  → False",
-     "True  or  False  → True",
-     "not True         → False"
+     "age >= 18 and ticket",
+     "True and False",
+     "False"
     ],
-    "note": "{c:AND} needs both. {o:OR} needs one. NOT flips.",
-    "vo": "Logical operators combine True and False. And is True only when both sides are True. Or is True when at least one side is. Not flips the value.",
-    "kicker": "HOW IT WORKS"
-   },
-   {
-    "type": "code",
-    "label": "club.py",
-    "lines": [
-     "has_id and on_list",
-     "# one is False → no entry",
-     "",
-     "is_member or is_birthday",
-     "# one is True → free entry"
-    ],
-    "active": [
-     0,
-     3
-    ],
-    "note": "Some languages write {c:&&} and {o:||} instead.",
-    "vo": "Has ID, and on the list. If either one is False, you're not getting in. Is a member, or it's your birthday. Just one has to be True."
+    "note": "{c:and} needs both. One False makes it {o:False}.",
+    "vo": "True and False gives False. And needs both sides True, like a door that checks your age and your ticket."
    },
    {
     "type": "statement",
@@ -770,11 +751,11 @@
      "{c:AND} NEEDS BOTH.",
      "{o:OR} NEEDS ONE."
     ],
-    "sub": "NOT flips the answer.",
-    "vo": "And needs both. Or needs one. Not flips it."
+    "sub": "Change and to or. What prints now?",
+    "vo": "And needs both. Or needs one. Your turn: change and to or. What prints? Comment below."
    }
   ],
-  "caption": "How code makes decisions with more than one condition. 🚪\n\nLogical operators, explained:\n→ AND is True only when both sides are True\n→ OR is True when at least one side is\n→ NOT flips True and False\n\nQuick check: True and False gives what? Comment your answer. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
+  "caption": "They're 18 and still can't get in. One word in the if decides it. 🚪\n\nLogical operators and boolean logic, explained:\n→ and is True only when both sides are True\n→ or is True when at least one side is True\n→ one False side makes the whole and False\n\nYour turn: change and to or. What prints now? Comment your answer. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
  },
  {
   "id": 23,
@@ -786,68 +767,47 @@
   ],
   "scenes": [
    {
-    "type": "hook",
-    "title": [
-     "KNOW HOW MANY TIMES?",
-     "USE A {c:FOR LOOP}."
-    ],
-    "sub": "Once for every item.",
-    "vo": "When you know exactly how many times something should happen, use a for loop."
-   },
-   {
-    "type": "chars",
-    "kicker": "{o:REAL LIFE}",
-    "title": "DEALING CARDS",
-    "chars": "ABCD",
-    "index": false,
-    "note": "One card to {c:each} player.",
-    "vo": "It's like dealing cards. One card to each player at the table. You know exactly how many players there are."
-   },
-   {
-    "type": "code",
+    "type": "quiz",
+    "open": true,
+    "badge": "FOR LOOP: WHAT PRINTS?",
     "label": "loop.py",
     "lines": [
-     "for i in range(5):",
-     "    print(i)",
-     "",
-     "# 0 1 2 3 4"
+     "for i in range(3):",
+     "    print(i)"
     ],
     "active": [
      0,
      1
     ],
-    "note": "Range starts at {c:0} and stops {o:before} 5.",
-    "vo": "A for loop runs once for each item in a sequence. Here the sequence is a range of five numbers. It prints zero, one, two, three, four. It starts at zero and stops before five."
+    "question": "What's the last number: 2 or 3?",
+    "answer": "{o:2}. It prints 0, 1, 2.",
+    "vo": "Range three. What's the last number this prints? Two, or three?",
+    "vo_answer": "Two! Zero, one, two. Never three."
    },
    {
-    "type": "code",
-    "label": "names.py",
-    "lines": [
-     "names = [\"Ana\", \"Ben\", \"Sam\"]",
-     "",
-     "for name in names:",
-     "    print(\"Hi\", name)",
-     "",
-     "# Hi Ana  Hi Ben  Hi Sam"
+    "type": "eval",
+    "kicker": "UNDER THE HOOD",
+    "step_gap": 0.9,
+    "steps": [
+     "range(3) → 0, 1, 2",
+     "i = 0 → print 0",
+     "i = 1 → print 1",
+     "i = 2 → print 2"
     ],
-    "active": [
-     2,
-     3
-    ],
-    "note": "The loop variable is the {c:current item}.",
-    "vo": "The sequence can also be a list, like a list of names. Each time round, name holds the next one, so you can say hi to each person. When the list runs out, the loop ends."
+    "note": "Starts at {c:0}. Stops {o:before} 3.",
+    "vo": "Range three gives three numbers, starting at zero. One print for each, like dealing a card to each of three players."
    },
    {
     "type": "statement",
     "title": [
-     "FOR EACH ITEM,",
-     "{c:DO THIS}."
+     "{c:RANGE(3)}",
+     "IS 0, 1, 2."
     ],
-    "sub": "Then it stops on its own.",
-    "vo": "A for loop walks through a sequence, one item at a time, and stops when it runs out."
+    "sub": "What's the last number range(5) prints?",
+    "vo": "Your turn: what's the last number range five prints? Comment below."
    }
   ],
-  "caption": "Why range(5) gives you 0 to 4, not 1 to 5. 🃏\n\nThe for loop, explained:\n→ runs once for each item in a sequence\n→ the sequence can be a range of numbers or a list\n→ it stops on its own when the items run out\n\nQuick check: what does range(3) give you? Comment your answer. I reply to every one.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie"
+  "caption": "range(3) never prints 3. Here's how a for loop really counts. 🃏\n\nThe for loop, explained:\n→ it runs once for each item in a sequence\n→ range(3) gives three numbers: 0, 1, 2\n→ it starts at 0 and stops before the number you give it\n\nYour turn: what's the last number range(5) prints? Comment your answer. I reply to every one.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie"
  },
  {
   "id": 24,
@@ -859,56 +819,38 @@
   ],
   "scenes": [
    {
-    "type": "hook",
-    "title": [
-     "DON'T KNOW HOW MANY TIMES?",
-     "USE A {c:WHILE LOOP}."
-    ],
-    "sub": "Repeat while it's True.",
-    "vo": "Sometimes you have no idea how many times something needs to repeat."
-   },
-   {
-    "type": "analogy",
-    "title": "STIRRING SOUP",
-    "fork_icon": "question",
-    "items": [
-     {
-      "icon": "cross",
-      "label": "{o:Not boiling}\nkeep stirring"
-     },
-     {
-      "icon": "check",
-      "label": "{c:Boiling}\nstop"
-     }
-    ],
-    "vo": "Like stirring soup until it boils. You don't count your stirs. You just keep checking the pot."
-   },
-   {
-    "type": "eval",
-    "steps": [
-     "check the condition",
-     "True  → run the body, check again",
-     "False → stop"
-    ],
-    "note": "It checks {c:before} every round.",
-    "vo": "A while loop checks a condition before every round. If it's True, the body runs, and then it checks again. The moment it's False, the loop stops.",
-    "kicker": "HOW IT WORKS"
-   },
-   {
-    "type": "code",
-    "label": "login.py",
+    "type": "quiz",
+    "open": true,
+    "badge": "WHILE LOOP: WHAT PRINTS?",
+    "label": "countdown.py",
     "lines": [
-     "password = \"\"",
-     "while password != \"secret\":",
-     "    password = input()",
-     "print(\"Welcome!\")"
+     "x = 3",
+     "while x > 0:",
+     "    print(x)",
+     "    x = x - 1"
     ],
     "active": [
      1,
-     2
+     2,
+     3
     ],
-    "note": "Something inside must {o:change} the condition.",
-    "vo": "While the password isn't secret, keep asking. It might take one try, or twenty. The loop doesn't care. It ends when the answer is right."
+    "question": "Before I run it: what prints?",
+    "answer": "{o:3 2 1}. At 0 it stops.",
+    "vo": "X starts at three. Before I run this, what prints?",
+    "vo_answer": "Three, two, one! At zero, it stops."
+   },
+   {
+    "type": "eval",
+    "kicker": "UNDER THE HOOD",
+    "step_gap": 0.9,
+    "steps": [
+     "3 > 0 → True → print 3",
+     "2 > 0 → True → print 2",
+     "1 > 0 → True → print 1",
+     "0 > 0 → False → stop"
+    ],
+    "note": "It checks {c:before} every round.",
+    "vo": "Before every round, it checks: is x greater than zero? True, it runs. False, it stops."
    },
    {
     "type": "statement",
@@ -916,10 +858,10 @@
      "REPEAT WHILE",
      "IT'S {c:TRUE}."
     ],
-    "sub": "Something inside must make it False.",
-    "vo": "A while loop keeps going as long as its condition stays True."
+    "sub": "Delete x = x - 1. What happens?",
+    "vo": "Your turn: delete the last line. What happens? Comment below."
    }
   ],
-  "caption": "For when you don't know how many times. 🍲\n\nThe while loop, explained:\n→ it checks a condition before every round\n→ the body runs while the condition is True\n→ something inside must make it False, or it never stops\n\nQuick check: what makes a while loop stop? Comment your answer. I reply to every one.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie"
+  "caption": "This loop prints 3 2 1 and then stops on its own. Here's why. 🍲\n\nThe while loop, explained:\n→ it checks a condition before every round\n→ the body runs while the condition is True\n→ something inside must make it False, or it never stops\n\nYour turn: delete the last line. What happens now? Comment your answer. I reply to every one.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie"
  }
 ]

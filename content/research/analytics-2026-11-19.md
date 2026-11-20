@@ -154,3 +154,22 @@ Likes 0 and comments 0 on all five; one save (EP18).
 - No more same-day delete-and-repost; if a posted reel has to be replaced, the replacement takes the
   next normal posting slot.
 - The 26 Nov review compares clear-format reels that were posted in a normal slot.
+
+---
+
+# Decision 2 (20 Nov, evening): code challenge first, 20 to 30 s
+
+**Data (20 Nov 17:05 UTC, metrics.csv):** viewers leave in the first 4 to 8 s on every reel
+(Instagram skip rate 61 to 78%). Watch is 6 to 22% of length against a 35% target; Switch
+(opened on a statement) was worst at 6%. Median Instagram views for EP16 to EP20: 30. YouTube
+Shorts is ahead of Instagram (714 vs 399 views for EP15 to EP21) and has the only comments.
+
+**User's decision:** the problem is the opening and the pacing, not the topics. From EP22:
+- the code and a question are on screen from frame 0, with no intro;
+- a countdown, the reveal, then why, on the same code;
+- 20 to 30 s, one concept, a comment question at the end;
+- render once, publish once, evaluate; at least 5 hours between posts.
+EP22 (and/or, 25.9 s), EP23 (for loop, 27.1 s) and EP24 (while loop, 24.6 s) were rewritten this way.
+
+**26 Nov review:** compare EP22 onward (challenge format) with EP20 and EP21 (clear 60 s format)
+on watch %, views and comments, using reels posted in a normal slot and at least 48 h old.

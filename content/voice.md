@@ -30,14 +30,22 @@ hashtags follow the same rule (no #python or #learnpython).
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
 4. One concept per episode. Include one gotcha or common bug.
-5. **Clarity beats retention tricks.** A beginner must know what the concept is and why it exists
-   before any detail. Never open with a puzzle about something not yet taught. (19 Nov: the
-   puzzle-first reels were "not at all understandable".)
-6. **Follow the script's five beats, 45 to 60 seconds:** hook (the concept and why it matters) →
-   real-life analogy → breakdown (one or two scenes) → one concrete example, explained line by line,
-   using the same code that's on screen → recap card. QA fails anything over 65 s.
-7. **The question for comments goes in the caption** ("Quick check: ...? Comment your answer."),
-   not as a quiz scene. The hook score in content_report.txt is advisory only.
+5. **Clarity beats retention tricks.** A beginner must know what the concept is and why it exists.
+   An opening puzzle is allowed only if a beginner can guess it from plain English (`and`, `range(3)`,
+   a countdown) and the badge names the concept on frame 1 ("AND: WHAT PRINTS?"). The explanation
+   must use the same code as the puzzle. (19 Nov: puzzles about things not yet taught were
+   "not at all understandable".)
+6. **Format from EP22 (20 Nov): code challenge first, 20 to 30 seconds, three scenes.**
+   | Time | Scene | Job |
+   |---|---|---|
+   | 0 to 2 s | `quiz` with `"open": true` and a `badge` | code and question on screen from frame 0, no intro |
+   | 2 to 15 s | (same scene) | 3-2-1 countdown, then the reveal (`vo_answer`) |
+   | 15 to 25 s | `eval` ("UNDER THE HOOD") | why, on the same code, with a one-line real-life comparison |
+   | 25 to 30 s | `statement` | recap rule + a "your turn" question that asks for a comment |
+   Hard limit 30 s: if a render runs over, cut words, not the explanation. Code lines 24 characters
+   or fewer so they fit the card. EP15 to EP21 used the older 45 to 60 s five-beat format.
+7. **The comment question goes on the recap card, in the narration, and in the caption** (the same
+   question in all three). It must be answerable from what the reel just taught.
 
 ## Words we use
 "Here's why." "Under the hood." "Your turn." "That's the why behind X."
