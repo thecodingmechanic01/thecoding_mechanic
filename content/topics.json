@@ -493,6 +493,114 @@
  },
  {
   "id": 20,
+  "slug": "switch",
+  "title": "Switch statements",
+  "keywords": [
+   "switch statement",
+   "conditionals"
+  ],
+  "scenes": [
+   {
+    "type": "hook",
+    "title": [
+     "SAME VARIABLE,",
+     "{o:CHECKED AGAIN AND AGAIN}?"
+    ],
+    "sub": "There's a cleaner tool: switch.",
+    "vo": "Is your code checking the same variable again and again? There's a cleaner tool. It's called a switch."
+   },
+   {
+    "type": "code",
+    "label": "days.py",
+    "lines": [
+     "if day == \"Mon\":",
+     "    plan = \"work\"",
+     "elif day == \"Tue\":",
+     "    plan = \"work\"",
+     "elif day == \"Wed\":",
+     "    plan = \"work\"",
+     "# ...and on and on"
+    ],
+    "active": [
+     0,
+     2,
+     4
+    ],
+    "note": "One variable, {o:checked over and over}.",
+    "vo": "Here's the problem. The same variable, day, is checked over and over. Is it Monday? Is it Tuesday? It gets long and hard to read."
+   },
+   {
+    "type": "eval",
+    "kicker": "REAL LIFE",
+    "steps": [
+     "Floor 1  → Reception",
+     "Floor 2  → Accounts",
+     "Floor 3  → HR"
+    ],
+    "note": "Look up {c:one} value. Go straight to the match.",
+    "vo": "Think of a building directory. You look up one floor number, and go straight to the right office."
+   },
+   {
+    "type": "eval",
+    "kicker": "HOW IT WORKS",
+    "steps": [
+     "one value comes in",
+     "compare it with each case",
+     "a match → run that code",
+     "no match → default"
+    ],
+    "note": "The {c:default} case catches everything else.",
+    "vo": "A switch takes one value and compares it with a list of cases. When a case matches, its code runs. If nothing matches, the default case runs."
+   },
+   {
+    "type": "code",
+    "label": "week.py",
+    "lines": [
+     "match day:",
+     "    case \"Sat\" | \"Sun\":",
+     "        print(\"Weekend\")",
+     "    case _:",
+     "        print(\"Weekday\")"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "note": "{c:case _} is the default.",
+    "vo": "Here's an example. If the day is Saturday or Sunday, it prints weekend. For any other day, the default case runs and prints weekday."
+   },
+   {
+    "type": "code",
+    "label": "week.js",
+    "lines": [
+     "switch (day) {",
+     "  case \"Sat\":",
+     "    msg = \"Weekend\";",
+     "    break;",
+     "  default:",
+     "    msg = \"Weekday\";",
+     "}"
+    ],
+    "active": [
+     3
+    ],
+    "note": "Forget {o:break}, and the next case runs too.",
+    "vo": "Some languages, like C and JavaScript, need a break after each case. Without it, the next case runs too."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "ONE VALUE.",
+     "{c:EXACT} MATCHES."
+    ],
+    "sub": "Use switch instead of a long if chain.",
+    "vo": "Use a switch when you're matching one value against a list of exact options."
+   }
+  ],
+  "caption": "Stop writing 10 elifs in a row. 🛗\n\nSwitch statements, explained:\n→ one value is compared with a list of cases\n→ the matching case runs, and default catches the rest\n→ some languages need a break after each case\n\nQuick check: with day = \"Sun\", what prints? Comment your answer. I reply to every one.\n\n#LearnToCode #SwitchCase #Conditionals #TechEducation #CodeNewbie"
+ },
+ {
+  "id": 21,
   "slug": "assign-vs-compare",
   "title": "= vs ==",
   "keywords": [
@@ -578,7 +686,7 @@
   "caption": "= and == are NOT the same thing. 👀\n\nComparison operators, explained:\n→ one equals sign stores a value\n→ two equals signs ask: are these the same?\n→ every comparison answers True or False\n\nQuick check: does x == 5 store or ask? Comment your answer. I reply to every one.\n\n#LearnToCode #Operators #CodingTips #TechEducation #CodeNewbie"
  },
  {
-  "id": 21,
+  "id": 22,
   "slug": "and-or-not",
   "title": "And / Or / Not",
   "keywords": [
@@ -653,7 +761,7 @@
   "caption": "How code makes decisions with more than one condition. 🚪\n\nLogical operators, explained:\n→ AND is True only when both sides are True\n→ OR is True when at least one side is\n→ NOT flips True and False\n\nQuick check: True and False gives what? Comment your answer. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
  },
  {
-  "id": 22,
+  "id": 23,
   "slug": "for-loop",
   "title": "The for loop",
   "keywords": [
@@ -726,7 +834,7 @@
   "caption": "Why range(5) gives you 0 to 4, not 1 to 5. 🃏\n\nThe for loop, explained:\n→ runs once for each item in a sequence\n→ the sequence can be a range of numbers or a list\n→ it stops on its own when the items run out\n\nQuick check: what does range(3) give you? Comment your answer. I reply to every one.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie"
  },
  {
-  "id": 23,
+  "id": 24,
   "slug": "while-loop",
   "title": "The while loop",
   "keywords": [
