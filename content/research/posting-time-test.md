@@ -23,3 +23,5 @@ Decision 1). Compare slots using short-format reels only; EP15 to EP17 (long for
 **19 Nov:** EP18 (Slot A) went out at 08:12 UTC instead of 07:17 because the session worker restarted mid-run. Count it as Slot A, but treat its 24 h number with care.
 
 **19 Nov:** EP19 was rebuilt and reposted at 14:07 UTC (old version deleted). Leave it out of the slot comparison.
+
+**20 Nov:** EP20 (Slot A) went out at 08:31 UTC (worker restart); Slot B moved to 13:35 UTC to keep 5 h spacing.
