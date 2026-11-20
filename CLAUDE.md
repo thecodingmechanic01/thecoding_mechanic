@@ -20,8 +20,7 @@ More detail: content/voice.md (teaching rules, writing for the ear, pronunciatio
 - The user decides the order. When they insert a topic, renumber the unposted episodes after it
   and re-render them (the EP number is drawn into every video).
 
-## Weekly long video: every Sunday on YouTube (decided 20 Nov 2026)
-- One 6 to 10 minute stickman video, 16:9, posted every Sunday on YouTube.
-- It tells one story that flows from start to end and uses every concept covered so far in the
-  reels, so viewers see how the ideas connect. Rule 1 applies to every line.
-- Built on Saturdays. Engine notes and plan: docs/LONGFORM.md.
+## Future plan (not active): weekly long stickman video
+- Idea: a 6 to 10 minute stickman story on YouTube every Sunday that uses every concept covered so
+  far in the reels. On hold since 20 Nov 2026: do not schedule or build it until the user says to
+  start. Notes and engine study: docs/LONGFORM.md.

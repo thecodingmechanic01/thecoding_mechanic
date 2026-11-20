@@ -1,4 +1,6 @@
-# Sunday long-form stickman video
+# Sunday long-form stickman video (future plan, on hold)
+
+**Status (20 Nov 2026):** the user put this on hold as a future plan. Nothing is scheduled; start only when they ask.
 
 Every Sunday: one 6 to 10 minute YouTube video (16:9) where stick figures act out a story that uses
 every coding concept covered so far in the reels. Built on Saturday. Rule 1 (CLAUDE.md) applies.
