@@ -263,9 +263,9 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
                 d.rounded_rectangle([x0 + 14, ly - 10, x1 - 14, ly + lh - 18], 12, fill=CYAN + (int(40 * run_p),))
                 d.polygon([(x0 + 26, ly + 10), (x0 + 26, ly + 46), (x0 + 54, ly + 28)], fill=ORANGE + (int(255 * run_p),))
         x = x0 + 70
-        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\bTrue\b|\bFalse\b|==|\(\))", show):
+        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", show):
             if not tok: continue
-            c = ORANGE if tok in ("if", "elif", "else", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            c = ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
             d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
         if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
             d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
@@ -297,9 +297,9 @@ def scene_eval(L, s, t):
         box = [100, y - 20 + ddy, W - 100, y + 90 + ddy]
         d.rounded_rectangle(box, 20, fill=(4, 10, 22, int(230 * p)), outline=(ORANGE if last else CYAN) + (int((230 if last else 90) * p),), width=4 if last else 2)
         x = W / 2 - d.textlength(st, font=fc) / 2
-        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\bTrue\b|\bFalse\b|==|bool)", st):
+        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|bool)", st):
             if not tok: continue
-            c = ORANGE if tok in ("if", "elif", "else", "==") else CYAN if tok in ("True", "False", "bool") else WHITE
+            c = ORANGE if tok in ("if", "elif", "else", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "bool") else WHITE
             d.text((x, y + ddy), tok, font=fc, fill=c + (int(255 * p),)); x += d.textlength(tok, font=fc)
         if not last:
             q = ease_out((t - t0 - gap * .6) / .5)
@@ -338,10 +338,13 @@ def scene_compare(L, s, t):
 def scene_quiz(L, s, t):
     """Signature segment: 'YOUR TURN, MECHANIC'. Show code, count down, reveal what runs."""
     d = ImageDraw.Draw(L, "RGBA")
-    a, dy = reveal(t, 0)
-    # badge
-    bw = 560; d.rounded_rectangle([W / 2 - bw / 2, 330 + dy, W / 2 + bw / 2, 410 + dy], 40, fill=ORANGE + (int(255 * a),))
-    d.text((W / 2, 370 + dy), "YOUR TURN, MECHANIC", font=F_HEAD(40), fill=NAVY + (int(255 * a),), anchor="mm")
+    # "open": the reel starts on this puzzle, so the code is fully visible on frame 0 (no fade-in)
+    opening = s.get("open", False)
+    a, dy = (1.0, 0) if opening else reveal(t, 0)
+    # badge (an opening puzzle names the concept here, e.g. "AND: WHAT PRINTS?")
+    badge = s.get("badge", "YOUR TURN, MECHANIC")
+    bw = max(560, d.textlength(badge, font=F_HEAD(40)) + 90); d.rounded_rectangle([W / 2 - bw / 2, 330 + dy, W / 2 + bw / 2, 410 + dy], 40, fill=ORANGE + (int(255 * a),))
+    d.text((W / 2, 370 + dy), badge, font=F_HEAD(40), fill=NAVY + (int(255 * a),), anchor="mm")
     rev = s["_reveal_at"]
     run_p = ease_out((t - rev) / APPEAR)
     y1 = draw_code_card(L, s, t, a, dy, None, s["active"], run_p)
@@ -355,7 +358,8 @@ def scene_quiz(L, s, t):
         d.arc([W / 2 - 90, cy - 90, W / 2 + 90, cy + 90], -90, -90 + 360 * ring, fill=ORANGE, width=10)
         d.text((W / 2, cy), str(num), font=F_HEAD(int(110 * sc)), fill=WHITE, anchor="mm")
     elif t < cd_start:
-        aa, ddy = reveal(t, .8); draw_rich_center(L, y1 + 70, s["question"], F_BODY(48), aa, ddy)
+        aa, ddy = (1.0, 0) if opening else reveal(t, .8)
+        draw_rich_center(L, y1 + 70, s["question"], F_BODY(48), aa, ddy)
     else:
         aa, ddy = reveal(t, rev + .5); draw_rich_center(L, y1 + 70, s["answer"], F_BODY(48), aa, ddy)
         icon(d, "check", W / 2, y1 + 220, 60 * back_out((t - rev - .3) / APPEAR), ease_out((t - rev - .3) / APPEAR))

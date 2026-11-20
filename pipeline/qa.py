@@ -30,6 +30,9 @@ def contact_sheet(path, dur, dest):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", filt, "-frames:v", "1", dest], check=True)
 
 
+def MAX_LEN(ep_id): return 30 if int(ep_id) >= 22 else 65
+
+
 def run(ep_id):
     d = os.path.join(ROOT, "output", f"ep{ep_id}"); mp4 = os.path.join(d, f"ep{ep_id}.mp4")
     if not os.path.exists(mp4): print("FAIL missing", mp4); return False
@@ -42,7 +45,8 @@ def run(ep_id):
         ("30 fps", abs(fps - 30) < .01),
         ("h264 video", v["codec_name"] == "h264"),
         ("aac audio present", a is not None and a["codec_name"] == "aac"),
-        (f"duration 15-65s ({dur:.1f}s)", 15 <= dur <= 65),
+        # from EP22 the format is a 20-30 s code challenge (content/voice.md rule 6)
+        (f"duration 15-{MAX_LEN(ep_id)}s ({dur:.1f}s)", 15 <= dur <= MAX_LEN(ep_id)),
         (f"loudness about -14 LUFS ({i:.1f})", -16.5 <= i <= -11.5),
         (f"true peak <= -1 dBTP ({tp:.1f})", tp <= -0.5),
         ("caption.txt present", os.path.exists(os.path.join(d, "caption.txt"))),
