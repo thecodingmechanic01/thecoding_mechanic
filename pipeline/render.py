@@ -263,9 +263,15 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
                 d.rounded_rectangle([x0 + 14, ly - 10, x1 - 14, ly + lh - 18], 12, fill=CYAN + (int(40 * run_p),))
                 d.polygon([(x0 + 26, ly + 10), (x0 + 26, ly + 46), (x0 + 54, ly + 28)], fill=ORANGE + (int(255 * run_p),))
         x = x0 + 70
-        for tok in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", show):
+        # keywords are coloured only in code: never inside "strings" or after a # comment
+        code_part, hsh, comment = show.partition("#")
+        toks = []
+        for k, part in enumerate(re.split(r'("[^"]*"?)', code_part)):
+            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
+        if hsh: toks.append((hsh + comment, True))
+        for tok, plain in toks:
             if not tok: continue
-            c = ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            c = WHITE if plain else ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
             d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
         if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
             d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
@@ -410,8 +416,46 @@ def scene_chars(L, s, t):
         a, dy = reveal(t, 1.6 + n * gap + .4); draw_rich_center(L, 1120, s["note"], F_BODY(46), a, dy)
 
 
+def scene_ask(L, s, t):
+    """Opening question anyone can answer (real life, same numbers as the code that follows).
+    Frame 0 already shows the concept label, the question and both choices; then a 3-2-1 countdown
+    with "Comment A or B", then the reveal. fields: kicker, question [lines], options [A, B],
+    correct (0 or 1), answer, vo, vo_answer."""
+    d = ImageDraw.Draw(L, "RGBA")
+    rev = s["_reveal_at"]; cd_start = rev - COUNTDOWN
+    draw_rich_center(L, 300, s["kicker"], F_HEAD(64))
+    sz = fit_size(d, s["question"], F_HEAD, 80, W - 160)
+    y = 450
+    for line in s["question"]:
+        draw_rich_center(L, y, line, F_HEAD(sz)); y += sz + 20
+    y += 50
+    done = ease_out((t - rev) / APPEAR)
+    for i, opt in enumerate(s["options"]):
+        top = y + i * 170; ok = i == s["correct"]
+        dim = 1 - .6 * done if not ok else 1.0
+        edge = (GREEN if ok else MUTED) if done > 0 else CYAN
+        d.rounded_rectangle([110, top, W - 110, top + 135], 30, fill=(4, 10, 22, 230),
+                            outline=edge + (int(255 * dim),), width=5 if (ok and done > 0) else 3)
+        d.ellipse([140, top + 22, 230, top + 112], fill=(ORANGE if i == 0 else CYAN) + (int(255 * dim),))
+        d.text((185, top + 67), "AB"[i], font=F_HEAD(54), fill=NAVY + (int(255 * dim),), anchor="mm")
+        d.text((270, top + 67), opt, font=F_BODY(54), fill=WHITE + (int(255 * dim),), anchor="lm")
+        if ok and done > 0: icon(d, "check", W - 190, top + 67, 40 * back_out((t - rev) / APPEAR), done)
+    yb = y + 2 * 170 + 60
+    if cd_start <= t < rev:
+        k = t - cd_start; num = 3 - int(k); frac = k - int(k)
+        sc = 1.25 - .25 * ease_out(frac / .4); cy = yb + 90
+        d.ellipse([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], outline=(255, 255, 255, 40), width=10)
+        d.arc([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], -90, -90 + 360 * ease_io(frac), fill=ORANGE, width=10)
+        d.text((W / 2, cy), str(num), font=F_HEAD(int(100 * sc)), fill=WHITE, anchor="mm")
+        draw_rich_center(L, cy + 150, "Comment {o:A} or {c:B}", F_BODY(48))
+    elif t < cd_start:
+        draw_rich_center(L, yb + 40, "Comment {o:A} or {c:B}", F_BODY(48))
+    else:
+        a, dy = reveal(t, rev + .3); draw_rich_center(L, yb + 40, s["answer"], F_BODY(50), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask}
 
 
 # ---------- voiceover (Kokoro, female) ----------
@@ -550,7 +594,7 @@ def make_vo(ep):
             dur = max(dur, 4.0)
         if s["type"] == "analogy":
             dur = max(dur, 2.2 + len(s["items"]) * float(s.get("item_gap", 1.6)) + 2.0)
-        if s["type"] == "quiz":
+        if s["type"] in ("quiz", "ask"):
             s["_reveal_at"] = LEAD + spoken + .4 + COUNTDOWN
             b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((s["_reveal_at"] + .3, b))
             dur = s["_reveal_at"] + .3 + len(b) / 24000 + TAIL

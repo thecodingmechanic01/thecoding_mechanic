@@ -180,3 +180,8 @@ it didn't feel like a programming-foundations channel. EP22 to EP24 were rebuilt
 "In programming, ..." as the first line, the concept name on frame 0, real-life picture, one code
 example, recap card with a comment question. 32 to 35 s (EP22 32.0 s, EP23 34.5 s, EP24 35.0 s).
 The 26 Nov review compares these with EP20 and EP21 (same teaching order, 60 s).
+
+**Amended again (20 Nov, night):** the user wants to open on a question, as long as anyone can
+understand it and wants to answer it. EP22 to EP24 now open on a real-life A/B question (ticket,
+dealing cards, stirring soup) with a countdown, then show the same situation in code, then end on an
+A/B question about the code. 40 to 43 s. Ideas and sources: attention-ideas-2026-11-20.md.

@@ -36,9 +36,9 @@ python3 scripts/setup_account.py --check.
 2) PREPARE the next unposted episode: render it, check the contact sheet, run its code examples in
    Python to confirm what the narration says they print.
 3) ADD new episodes if fewer than 4 unposted remain: convert the next videos from
-   content/scripts/programming-fundamentals-7-55.md in the concept-first format (content/voice.md
-   rule 6: "In programming, ..." hook, real-life picture, one code example, recap card with a
-   comment question), 30-45 s, every line in simple words (CLAUDE.md). Code lines 24 characters or
+   content/scripts/programming-fundamentals-7-55.md in the question-first format (content/voice.md
+   rules 5-7: real-life A/B question + countdown, the same situation in code, recap card with an
+   A/B question), 30-45 s, every line in simple words (CLAUDE.md). Code lines 26 characters or
    fewer. pipeline/lint_content.py and QA must pass.
 4) Schedule the next run of this same message for the next posting time (posting_times_utc in
    config/account.json) with send_later.
