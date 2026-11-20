@@ -30,20 +30,20 @@ hashtags follow the same rule (no #python or #learnpython).
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
 4. One concept per episode. Include one gotcha or common bug.
-5. **Clarity beats retention tricks.** A beginner must know what the concept is and why it exists.
-   An opening puzzle is allowed only if a beginner can guess it from plain English (`and`, `range(3)`,
-   a countdown) and the badge names the concept on frame 1 ("AND: WHAT PRINTS?"). The explanation
-   must use the same code as the puzzle. (19 Nov: puzzles about things not yet taught were
-   "not at all understandable".)
-6. **Format from EP22 (20 Nov): code challenge first, 20 to 30 seconds, three scenes.**
-   | Time | Scene | Job |
-   |---|---|---|
-   | 0 to 2 s | `quiz` with `"open": true` and a `badge` | code and question on screen from frame 0, no intro |
-   | 2 to 15 s | (same scene) | 3-2-1 countdown, then the reveal (`vo_answer`) |
-   | 15 to 25 s | `eval` ("UNDER THE HOOD") | why, on the same code, with a one-line real-life comparison |
-   | 25 to 30 s | `statement` | recap rule + a "your turn" question that asks for a comment |
-   Hard limit 30 s: if a render runs over, cut words, not the explanation. Code lines 24 characters
-   or fewer so they fit the card. EP15 to EP21 used the older 45 to 60 s five-beat format.
+5. **Clarity beats retention tricks.** The first sentence says, in plain words, what the concept is
+   and what it's for ("In programming, a for loop repeats the same code once for each item...").
+   The concept name is on screen from frame 0. No puzzles, countdowns or "do they get in?" openings:
+   a viewer must know what the reel is teaching from the first line. (19 and 20 Nov: puzzle-first
+   openings were "not at all understandable" / "no one will understand what we are up to".)
+6. **Format from EP22 (20 Nov): four scenes, 30 to 45 s.**
+   | Scene | Job |
+   |---|---|
+   | `hook` | concept name + what it does, in one plain sentence starting "In programming, ..." |
+   | `analogy` or `chars` | the real-life picture (club door, dealing cards, stirring soup) |
+   | `code` | one short example, explained line by line, numbers matching the screen |
+   | `statement` | recap rule + a "your turn" question that asks for a comment |
+   QA fails EP22 onward over 45 s. Code lines 24 characters or fewer so they fit the card.
+   EP15 to EP21 used the older 45 to 60 s five-beat format.
 7. **The comment question goes on the recap card, in the narration, and in the caption** (the same
    question in all three). It must be answerable from what the reel just taught.
 

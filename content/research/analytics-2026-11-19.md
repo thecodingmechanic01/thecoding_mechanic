@@ -173,3 +173,10 @@ EP22 (and/or, 25.9 s), EP23 (for loop, 27.1 s) and EP24 (while loop, 24.6 s) wer
 
 **26 Nov review:** compare EP22 onward (challenge format) with EP20 and EP21 (clear 60 s format)
 on watch %, views and comments, using reels posted in a normal slot and at least 48 h old.
+
+**Amended (20 Nov, later):** the user watched the code-challenge versions and rejected them: the
+opening ("They're eighteen. Do they get in?" + countdown) didn't say what the reel was teaching, and
+it didn't feel like a programming-foundations channel. EP22 to EP24 were rebuilt concept-first:
+"In programming, ..." as the first line, the concept name on frame 0, real-life picture, one code
+example, recap card with a comment question. 32 to 35 s (EP22 32.0 s, EP23 34.5 s, EP24 35.0 s).
+The 26 Nov review compares these with EP20 and EP21 (same teaching order, 60 s).

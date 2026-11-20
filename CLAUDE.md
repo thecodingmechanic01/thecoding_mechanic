@@ -21,9 +21,11 @@ More detail: content/voice.md (teaching rules, writing for the ear, pronunciatio
   and re-render them (the EP number is drawn into every video).
 
 ## Reel format (from EP22, 20 Nov 2026)
-Code challenge first: the code and a question are on screen in the first frame (no intro), then a
-3-2-1 countdown, the reveal, why it works on the same code, and a recap card that ends on a comment
-question. 20 to 30 seconds, one concept. Details: content/voice.md rules 5 to 7.
+Clear and concept-first, 30 to 45 seconds: the first sentence says what the concept is and what
+it's for ("In programming, ..."), with its name on screen from frame 0. Then a real-life picture,
+one code example explained line by line, and a recap card that ends on a comment question.
+No puzzle or countdown openings: the user tried them and found them confusing. Details:
+content/voice.md rules 5 to 7.
 - Render once, publish once, then evaluate. Never delete and repost to fix low reach.
 - At least 5 hours between posts.
 
