@@ -1,7 +1,7 @@
 """Quality gate for a rendered reel. Exit code 0 = pass, 1 = fail.
 
   python pipeline/qa.py 15
-Checks: 1080x1920, 30fps, H.264 + AAC, 15-180 s, loudness about -14 LUFS, true peak <= -1 dBTP.
+Checks: 1080x1920, 30fps, H.264 + AAC, 15-65 s (target 45-60 s, see content/voice.md rule 6), loudness about -14 LUFS, true peak <= -1 dBTP.
 Writes output/ep<id>/contact_sheet.png (6 frames) for a visual check.
 """
 import json, os, re, subprocess, sys
@@ -42,7 +42,7 @@ def run(ep_id):
         ("30 fps", abs(fps - 30) < .01),
         ("h264 video", v["codec_name"] == "h264"),
         ("aac audio present", a is not None and a["codec_name"] == "aac"),
-        (f"duration 15-180s ({dur:.1f}s)", 15 <= dur <= 180),
+        (f"duration 15-65s ({dur:.1f}s)", 15 <= dur <= 65),
         (f"loudness about -14 LUFS ({i:.1f})", -16.5 <= i <= -11.5),
         (f"true peak <= -1 dBTP ({tp:.1f})", tp <= -0.5),
         ("caption.txt present", os.path.exists(os.path.join(d, "caption.txt"))),

@@ -31,8 +31,11 @@ CYAN, ORANGE, WHITE, MUTED = (46, 197, 255), (255, 138, 31), (240, 246, 255), (1
 GREEN, RED, YELLOW = (60, 220, 120), (255, 80, 80), (255, 205, 60)
 COL = {"c": CYAN, "o": ORANGE, "w": WHITE}
 
+# account-specific values (brand, handle, voice): config/account.json, see SETUP.md
+ACCOUNT = json.load(open(os.path.join(ROOT, "config", "account.json"), encoding="utf-8"))
+
 # pacing: calm, never rushed
-VOICE, SPEED = "af_heart", 0.9
+VOICE, SPEED = ACCOUNT.get("voice", "af_heart"), float(ACCOUNT.get("voice_speed", 0.9))
 SENTENCE_PAUSE, CLAUSE_PAUSE = .45, .15   # seconds of silence after . ? ! and after , ; (kokoro-onnx)
 LEAD, TAIL = .6, 1.3          # silence before / after each spoken line
 APPEAR = .7                   # seconds for one element to settle in
@@ -129,7 +132,7 @@ def base_frame(t, ep, progress, cam):
     # (no header/footer stripes)
     d = ImageDraw.Draw(img, "RGBA")
     d.rounded_rectangle([60, 110, 520, 170], 30, fill=(46, 197, 255, 28), outline=CYAN + (120,), width=2)
-    d.text((88, 124), "THE CODING MECHANIC", font=F_BODY(28), fill=CYAN)
+    d.text((88, 124), ACCOUNT["brand_name"].upper(), font=F_BODY(28), fill=CYAN)
     d.text((W - 60, 124), f"EP {ep:02d}", font=F_CODE(32), fill=ORANGE, anchor="ra")
     d.rounded_rectangle([60, H - 330, W - 60, H - 322], 4, fill=(255, 255, 255, 25))
     d.rounded_rectangle([60, H - 330, 60 + (W - 120) * progress, H - 322], 4, fill=CYAN)
@@ -280,11 +283,11 @@ def scene_code(L, s, t):
 
 
 def scene_eval(L, s, t):
-    """UNDER THE HOOD: show how Python rewrites an expression step by step."""
+    """Steps shown one by one under a pill label (\"kicker\", default UNDER THE HOOD)."""
     d = ImageDraw.Draw(L, "RGBA")
     a, dy = reveal(t, .1)
     bw = 520; d.rounded_rectangle([W / 2 - bw / 2, 330 + dy, W / 2 + bw / 2, 410 + dy], 40, outline=CYAN + (int(255 * a),), width=3, fill=(46, 197, 255, int(30 * a)))
-    d.text((W / 2, 370 + dy), "UNDER THE HOOD", font=F_HEAD(40), fill=CYAN + (int(255 * a),), anchor="mm")
+    d.text((W / 2, 370 + dy), s.get("kicker", "UNDER THE HOOD"), font=F_HEAD(40), fill=CYAN + (int(255 * a),), anchor="mm")
     n = len(s["steps"]); gap = float(s.get("step_gap", 1.8)); y = 520
     fc = F_CODE(fit_size(d, s["steps"], F_CODE, 60, W - 200))
     for i, st in enumerate(s["steps"]):
@@ -320,6 +323,7 @@ def scene_statement(L, s, t):
 
 def scene_compare(L, s, t):
     d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): a, dy = reveal(t, .1); draw_rich_center(L, 470, "{o:" + s["kicker"] + "}", F_HEAD(44), a, dy)
     for k, (side, x0) in enumerate([(s["left"], 80), (s["right"], 560)]):
         p = ease_out((t - .2 - k * 1.2) / APPEAR)
         if p <= 0: continue
@@ -368,7 +372,7 @@ def scene_outro(L, s, t):
         bw, bh = 640 * sc, 120 * sc
         d.rounded_rectangle([W / 2 - bw / 2, 900 - bh / 2, W / 2 + bw / 2, 900 + bh / 2], 60, fill=ORANGE + (int(255 * p),))
         d.text((W / 2, 900), "FOLLOW  +", font=F_HEAD(int(56 * sc)), fill=NAVY + (int(255 * p),), anchor="mm")
-    a, dy = reveal(t, 2.0); draw_rich_center(L, 1020, "@thecoding_mechanic", F_BODY(46), a, dy)
+    a, dy = reveal(t, 2.0); draw_rich_center(L, 1020, ACCOUNT["handle"], F_BODY(46), a, dy)
     a, dy = reveal(t, 2.6); draw_rich_center(L, 1130, s["next"], F_BODY(40), a * .85, dy)
 
 
@@ -414,8 +418,58 @@ SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "sta
 ONNX_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 
 
+# Gemini TTS (voice Autonoe): used when TTS_ENGINE=gemini. The API key is attached by the cloud
+# environment's network secret (x-goog-api-key for generativelanguage.googleapis.com), or read from
+# $GEMINI_API_KEY on a PC. Clips are cached in ~/.cache/gemini_tts so re-renders cost no quota.
+GEMINI_MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+GEMINI_VOICE = os.environ.get("GEMINI_VOICE", "Autonoe")
+# Only the script itself is sent: the TTS model speaks every word of the prompt, so a delivery note
+# placed in front of the line ("Read this aloud like...") gets read out on every line.
+GEMINI_STYLE = os.environ.get("GEMINI_STYLE", "")
+
+
+def gemini_engine():
+    import base64, hashlib, json, urllib.request
+    cache = os.path.expanduser("~/.cache/gemini_tts"); os.makedirs(cache, exist_ok=True)
+    print("voice: gemini", GEMINI_MODEL, GEMINI_VOICE)
+    def say(text):
+        f = os.path.join(cache, hashlib.sha1(f"{GEMINI_MODEL}|{GEMINI_VOICE}|{GEMINI_STYLE}|{text}".encode()).hexdigest() + ".npy")
+        if os.path.exists(f): return tidy(np.load(f))
+        body = {"contents": [{"parts": [{"text": GEMINI_STYLE + text}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                    "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}}}
+        headers = {"Content-Type": "application/json"}
+        if os.environ.get("GEMINI_API_KEY"): headers["x-goog-api-key"] = os.environ["GEMINI_API_KEY"]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+        r = json.load(urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), headers), timeout=120))
+        raw = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        if raw[:4] == b"RIFF": raw = raw[44:]                       # plain PCM header
+        a = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768
+        np.save(f, a); return tidy(a)
+    return say
+
+
+def tidy(a, max_gap=.35, sr=24000):
+    """Gemini clips come back at full scale with long pauses: shorten every pause to max_gap and
+    trim the ends, then bring the peak down to -3 dBFS like the Kokoro clips."""
+    win = sr // 100                                                    # 10 ms windows
+    n = len(a) // win
+    rms = np.sqrt((a[:n * win].reshape(n, win) ** 2).mean(1))
+    quiet = rms < .012
+    keep, run, limit = [], 0, int(max_gap * 100)
+    for i in range(n):
+        run = run + 1 if quiet[i] else 0
+        if run <= limit: keep.append(i)
+    loud = np.nonzero(~quiet)[0]
+    if len(loud): keep = [i for i in keep if loud[0] - 5 <= i <= loud[-1] + 15]
+    out = a[:n * win].reshape(n, win)[keep].ravel() if keep else a
+    return (out / max(1e-6, np.abs(out).max()) * .7).astype(np.float32)
+
+
 def voice_engine():
     """Returns a function text -> float32 numpy array at 24 kHz."""
+    if os.environ.get("TTS_ENGINE", "").lower() == "gemini":
+        return gemini_engine()
     for d in [os.environ.get("KOKORO_DIR", ""), os.path.expanduser("~/.cache/kokoro")]:
         if d and all(os.path.exists(os.path.join(d, f)) for f in ONNX_FILES):
             from kokoro_onnx import Kokoro
@@ -451,7 +505,12 @@ SAY = [
 ]
 
 
+PRONOUNCE = json.load(open(os.path.join(ROOT, "content", "pronunciations.json"), encoding="utf-8"))
+
+
 def speakable(text, extra=None):
+    for word, rep in PRONOUNCE["respell"].items():        # content/pronunciations.json
+        text = re.sub(r"\b" + re.escape(word) + r"\b", lambda m, r=rep: r[0].upper() + r[1:] if m.group()[0].isupper() and word.islower() else r, text, flags=re.I if word.islower() else 0)
     for pat, rep in SAY: text = re.sub(pat, rep, text)
     for word, rep in (extra or {}).items(): text = re.sub(r"\b" + re.escape(word) + r"\b", rep, text)
     return text.strip()
@@ -463,6 +522,14 @@ def tts(say, text, extra=None): return say(speakable(text, extra))
 def make_vo(ep):
     """Returns [(start_time_in_scene, clip), ...] per scene and sets each scene's duration."""
     pipe = voice_engine()
+    if os.environ.get("TTS_ENGINE", "").lower() == "gemini":   # any Gemini failure -> whole reel in Kokoro
+        try:
+            for s in ep["scenes"]:
+                for k in ("vo", "vo_answer"):
+                    if s.get(k): tts(pipe, s[k], ep.get("say"))
+        except Exception as e:
+            print("gemini failed, falling back to kokoro:", e)
+            os.environ["TTS_ENGINE"] = "kokoro"; pipe = voice_engine()
     plan = []
     for s in ep["scenes"]:
         a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]

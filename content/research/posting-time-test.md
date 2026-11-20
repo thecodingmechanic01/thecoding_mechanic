@@ -16,3 +16,12 @@ On Dec 2 the evening run pulls `media_views` and `media_reel_avg_watch_time` per
 to win clearly (about 1.3× the others) to count; otherwise keep the better week and test again.
 
 **Result:** _(filled in on Dec 2)_
+
+**19 Nov:** the reel format changed to 30 to 45 s from EP18 (see analytics-2026-11-19.md,
+Decision 1). Compare slots using short-format reels only; EP15 to EP17 (long format) are excluded.
+
+**19 Nov:** EP18 (Slot A) went out at 08:12 UTC instead of 07:17 because the session worker restarted mid-run. Count it as Slot A, but treat its 24 h number with care.
+
+**19 Nov:** EP19 was rebuilt and reposted at 14:07 UTC (old version deleted). Leave it out of the slot comparison.
+
+**20 Nov:** EP20 (Slot A) went out at 08:31 UTC (worker restart); Slot B moved to 13:35 UTC to keep 5 h spacing.
