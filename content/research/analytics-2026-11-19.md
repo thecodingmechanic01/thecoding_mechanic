@@ -120,3 +120,37 @@ EP20 to EP23 were rebuilt from content/scripts/programming-fundamentals-7-55.md.
 
 **The 26 Nov review** keeps the same targets, judged on the clear-format reels (EP20 onward), and
 also reports EP18/EP19 separately as the puzzle-first comparison.
+
+---
+
+# Update, 20 Nov 01:20 UTC
+
+Instagram (19 reels live, 9 followers, up 1). YouTube numbers unavailable: the daily API quota was
+used up by yesterday's five uploads (the rebuilds), resets 08:00 UTC.
+
+| Reel | Format | Age | Views | Avg watch | Watch % |
+|---|---|---|---|---|---|
+| EP15 Strings | old 59 s | 51 h | 134 | 6.1 s | 10% |
+| EP16 Booleans | old 61 s | 36 h | 28 | 6.3 s | 10% |
+| EP18 if/else | puzzle 40 s | 17 h | 124 | 7.3 s | 18% |
+| EP19 else-if (v3) | clear 64 s | 11 h | 13 | 12.6 s | 20% |
+| EP17 type conversion (rebuilt) | clear 58 s | 11 h | 22 | 6.3 s | 11% |
+
+Likes 0 and comments 0 on all five; one save (EP18).
+
+**What this shows**
+1. **Reels posted close together get almost no reach.** EP16 (3 h before EP17) got 28 views;
+   the EP19 and EP17 reposts went up 5 minutes apart and have 13 and 22. In September, a reel posted
+   5 minutes after another got 107 against 178. Every reel that stood alone reached 100 to 190.
+2. **Delete-and-repost costs reach.** The reposts went out on the same day as the deleted versions
+   and next to each other; Instagram showed them to very few people. It also used up the YouTube
+   quota. Getting a reel right before it posts matters more than fixing it after.
+3. **The clear format holds attention better, early sign only.** EP19 v3 has the longest average
+   watch of any reel so far (12.6 s), but from 13 views; EP17 v2 is at 6.3 s from 22 views.
+   Not enough data yet; the 26 Nov review will judge it.
+
+**Decisions**
+- At least 5 hours between posts, never two in the same hour (the scheduled slots already do this).
+- No more same-day delete-and-repost; if a posted reel has to be replaced, the replacement takes the
+  next normal posting slot.
+- The 26 Nov review compares clear-format reels that were posted in a normal slot.
