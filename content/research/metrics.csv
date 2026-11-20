@@ -1,0 +1,18 @@
+date_utc,episode,title,format,length_s,views,reach,avg_watch_s,watch_pct,likes,comments,saves,shares,pulled_utc
+2026-08-22,,Intro: how code thinks,old,,128,104,5.6,,1,0,1,1,2026-11-19T03:00
+2026-08-23,,Stuck before typing,old,,189,155,7.4,,4,0,1,0,2026-11-19T03:00
+2026-08-24,,Pseudocode part 1,old,,126,103,9.6,,4,0,1,0,2026-11-19T03:00
+2026-08-25,,Pseudocode part 2,old,,155,118,6.1,,8,0,2,0,2026-11-19T03:00
+2026-08-26,,Pseudocode part 3,old,,123,99,5.3,,1,0,0,0,2026-11-19T03:00
+2026-08-27,,Flowcharts,old,,120,106,4.5,,2,0,1,0,2026-11-19T03:00
+2026-08-28,,Microwave (algorithms),old,,120,108,4.6,,2,0,0,1,2026-11-19T03:00
+2026-09-02,,Variables vs constants,old,,178,162,5.6,,3,0,1,0,2026-11-19T03:00
+2026-09-02,,Variable in memory,old,,107,91,5.9,,2,0,0,0,2026-11-19T03:00
+2026-09-03,,Reassigning a variable,old,,41,38,10.6,,1,0,0,0,2026-11-19T03:00
+2026-09-04,,Declaration vs assignment,old,,41,37,5.9,,2,0,0,0,2026-11-19T03:00
+2026-09-06,,Why constants,old,,15,10,9.5,,0,0,0,0,2026-11-19T03:00
+2026-09-09,,Data types,old,,109,95,5.4,,1,0,0,3,2026-11-19T03:00
+2026-09-11,,Integer vs float,old,,154,135,8.4,,2,0,0,0,2026-11-19T03:00
+2026-11-17,15,Strings,long-60s,58.9,133,112,6.2,10.5,2,0,1,0,2026-11-19T03:00
+2026-11-18,16,Booleans,long-60s,60.6,20,12,7.6,12.6,0,0,0,0,2026-11-19T03:00
+2026-11-18,17,Type conversion,long-60s,58.4,98,85,4.4,7.5,0,0,0,0,2026-11-19T03:00

@@ -86,6 +86,8 @@ your yes**, then:
    `media_type REELS`, caption, `thumb_offset`, `share_to_feed`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
 4. YouTube: `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with the same `videoFile`, title, description (+ `#Shorts`),
    tags, `categoryId 27` (Education), `privacyStatus public`. Upload once; re-running creates a duplicate.
+   Titles and tags name the concept, not a language ("Else-if chains: why order matters #Shorts",
+   not "... in Python"); see content/voice.md "Scope".
 
 ## Posting (step 7)
 Tell Claude **"post ep16"**. Claude shows you the video and caption and **waits for your yes**. Then, in

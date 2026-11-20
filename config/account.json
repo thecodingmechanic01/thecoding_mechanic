@@ -1,0 +1,12 @@
+{
+  "_about": "Everything that is specific to one account. Edit this file (or run python3 scripts/setup_account.py) to use the setup with a different brand, Instagram account or YouTube channel. See SETUP.md.",
+  "brand_name": "The Coding Mechanic",
+  "handle": "@thecoding_mechanic",
+  "instagram_user_id": "29563887436564302",
+  "youtube_channel_id": "UCxLPf6W1aBGqw3diTy59SeA",
+  "youtube_category_id": "27",
+  "timezone": "Asia/Kolkata",
+  "posting_times_utc": ["07:17", "13:17"],
+  "voice": "af_heart",
+  "voice_speed": 0.9
+}

@@ -1,5 +1,7 @@
 # The Coding Mechanic 🛠️
 
+**Setting this up for another account? Start with [SETUP.md](SETUP.md).**
+
 Content engine for [@thecoding_mechanic](https://www.instagram.com/thecoding_mechanic/):
 *the "why" behind how code works: real life → code → under the hood → your turn. One idea, every day.*
 
