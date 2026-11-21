@@ -24,6 +24,7 @@ Last cleaned up: 21 Nov 2026.
 | Endings | Part of the lesson (takeaway, contrast, challenge, application, series). No "follow for more", no forced call to action. | `PRODUCTION_STANDARD.md` §7 |
 | Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
+| Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
 | Posting | Two slots a day (07:17 and 13:17 UTC), **at least 5 h apart**. Render once, publish once. **Never delete and repost** to fix reach. Instagram + YouTube Shorts via Composio. | `docs/SCHEDULE_PROMPTS.md`, `docs/WORKFLOW.md` |
 | Series order | The user decides it. Queue and analogies: `docs/PLAN_NEXT_10.md`. If a topic is inserted, renumber the unposted episodes after it and re-render them. | `CLAUDE.md`, `PLAN_NEXT_10.md` |
 | Long-form | Weekly stickman video: **on hold**, don't build or schedule it until the user says so. | `docs/LONGFORM.md` |
@@ -66,6 +67,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 21 Nov | Reply to every comment, warmly; a wrong answer gets praise for trying, the answer and reason, and what was right about it | **current** | First Instagram comment ("Yes?" on EP22) was a wrong answer; we want commenters to feel good and come back |
 | 21 Nov | Ask viewers to guess only what they can work out without the new concept (everyday logic, earlier episodes). For a new concept, show the result first and ask how or why, with no countdown. `brief.guessable_because` required when the opening has a countdown | **current** | EP23 asked beginners to predict a for loop's output before teaching what a for loop is |
 | 21 Nov | About a minute of real teaching (55 to 90 s); every reel adds where you'd use it and a common mistake or second layer; 5-second countdown; spoken hook gives a reason to care, never announces the countdown | **current** | Reels had shrunk to 42 to 46 s and felt thin; "3 seconds, yes or no?" wasn't attractive |
 | 21 Nov | Every episode has a real-world analogy, right after the reveal | **current** | We're building foundations; it has to be easy |

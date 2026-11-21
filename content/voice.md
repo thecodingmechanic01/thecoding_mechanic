@@ -47,6 +47,22 @@ hashtags follow the same rule (no #python or #learnpython).
 "Stop scrolling", "game-changer", "in today's video", "mind-blowing", "hack", "follow for more",
 "you won't believe". No em dashes in captions.
 
+## Replying to comments
+Every comment gets a reply, and every reply is warm. People who comment are the ones we most want
+to keep, so a wrong answer is never just "wrong".
+1. **Thank or praise the attempt first** ("Love that you had a go!", "Great guess!").
+2. **Give the right answer and the one-line reason**, in the reel's own words.
+3. **Find what was right about their answer** when there is something: a wrong YES on an AND
+   question is the right answer for OR ("swap AND for OR and your YES becomes right!").
+4. Under 300 characters, one or two emojis, no em dashes, never all capitals, no links, no
+   "follow for more". Write code words that are everyday words in capitals (AND, OR).
+5. A right answer gets praise plus one extra fact or a follow-up question to keep the thread going.
+6. Check the existing replies first, so a comment never gets two answers from us.
+
+Example (EP22, comment "Yes?"): "Love that you had a go! 🙌 This one is actually NO: age 18 is True,
+but the ticket is False, and AND needs both to be True. Here's the fun part: swap AND for OR and your
+YES becomes right! 😄"
+
 ## Captions
 The first line (under 125 chars) is the reel's hook, so the caption and the video open the same way.
 Then 3 "→" bullets of what's inside, one quick-check question the viewer can answer from the reel

@@ -33,6 +33,9 @@ python3 scripts/setup_account.py --check.
       "youtube_id": null and schedule a YouTube-only retry after 08:20 UTC.
    e. Add "posted": {date, media_id, time_utc, permalink, youtube_id} to the episode; write
       topics.json with json.dumps(indent=1, ensure_ascii=False); commit, push.
+1b) REPLY to new comments on our last 7 reels (Instagram and YouTube) following content/voice.md
+   "Replying to comments": warm, praise the attempt, the answer and the reason, what was right
+   about a wrong answer. Check existing replies first so nothing gets two replies.
 2) PREPARE the next unposted episode: render it, check the contact sheet, run its code examples in
    Python to confirm what the narration says they print.
 3) ADD new episodes if fewer than 4 unposted remain: take the next topics from docs/PLAN_NEXT_10.md

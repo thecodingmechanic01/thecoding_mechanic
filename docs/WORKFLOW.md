@@ -78,6 +78,9 @@ runs (SCHEDULE_PROMPTS.md).
 - **Every 3 reels:** compare against our own baseline using the review rules in
   PRODUCTION_STANDARD.md §9, record what changed in `docs/DECISIONS.md`, and roll
   `docs/PLAN_NEXT_10.md` forward so it always holds 10 episodes.
-- `/ig-reply` for comment threads; `/ig-audit`, `/ig-viral`, `/ig-plan` for the weekly look at the
+- **Comments:** reply to every new comment following content/voice.md "Replying to comments"
+  (Composio: `INSTAGRAM_GET_IG_MEDIA_COMMENTS`, check `INSTAGRAM_GET_IG_COMMENT_REPLIES` so nothing
+  gets two replies, then `INSTAGRAM_POST_IG_COMMENT_REPLIES`; YouTube comments too).
+- `/ig-reply` for drafting tricky replies; `/ig-audit`, `/ig-viral`, `/ig-plan` for the weekly look at the
   niche. `pipeline/analyze.py` reads the older `analytics/posts.csv` (the 17 Nov snapshot of the
   text-only reels); new numbers go to metrics.csv.
