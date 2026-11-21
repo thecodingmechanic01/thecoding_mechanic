@@ -711,21 +711,44 @@
   ],
   "scenes": [
    {
-    "type": "ask",
-    "kicker": "{c:AND} / {o:OR}",
-    "question": [
-     "You're 18, but you",
-     "forgot your ticket.",
-     "Can you get in?"
+    "type": "run",
+    "open": true,
+    "kicker": "3 SECONDS. {c:YES} OR {o:NO}?",
+    "label": "door.py",
+    "countdown": true,
+    "out_gap": 0.8,
+    "rows": 1,
+    "lines": [
+     "age = 18",
+     "ticket = False",
+     "",
+     "if age >= 18 and ticket:",
+     "    print(\"YES\")",
+     "else:",
+     "    print(\"NO\")"
     ],
-    "options": [
-     "Yes, I get in",
-     "No, I can't"
+    "active": [
+     5,
+     6
     ],
-    "correct": 1,
-    "answer": "{c:B}. You need {o:both}: age and ticket.",
-    "vo": "You're eighteen, but you forgot your concert ticket. Can you get in? A, yes. Or B, no.",
-    "vo_answer": "B! You need both: the right age, and a ticket. Code checks this with the word and."
+    "output": [
+     "NO"
+    ],
+    "stamp": "{o:NO.}",
+    "vo": "Three seconds. Yes, or no?",
+    "vo_answer": "No!"
+   },
+   {
+    "type": "eval",
+    "kicker": "WHY NO?",
+    "step_gap": 2.6,
+    "steps": [
+     "age >= 18  → True",
+     "ticket     → False",
+     "True and False → False"
+    ],
+    "note": "{c:and} needs {o:both} to be True.",
+    "vo": "Age is eighteen, so the first check is True. Ticket is False. And the word and needs both checks to be True. True and False gives False."
    },
    {
     "type": "code",
@@ -735,16 +758,17 @@
      "ticket = False",
      "",
      "if age >= 18 and ticket:",
-     "    print(\"Come in\")",
+     "    print(\"YES\")",
      "else:",
-     "    print(\"Sorry\")"
+     "    print(\"NO\")"
     ],
     "active": [
      5,
      6
     ],
-    "note": "One check is {o:False}, so the else runs.",
-    "vo": "Here's the same check in code. Age is eighteen, so that part is True. Ticket is False. The word and needs both to be True, so the code prints Sorry."
+    "note": "The if is {o:False}, so the else runs.",
+    "vo": "The if check is False, so the code skips it and runs the else block. That's why it prints No.",
+    "instant": true
    },
    {
     "type": "compare",
@@ -759,8 +783,8 @@
      "body": "one is enough",
      "color": "o"
     },
-    "sub": "With {o:or}, the 18-year-old gets in.",
-    "vo": "Now swap it for the word or. Or needs just one check to be True. Age is True, so with or, they get in."
+    "sub": "With {o:or}, it prints {c:YES}.",
+    "vo": "Swap it for the word or, and the answer flips to Yes. The word or needs just one check to be True."
    },
    {
     "type": "statement",
@@ -768,59 +792,82 @@
      "{c:AND} NEEDS BOTH.",
      "{o:OR} NEEDS ONE."
     ],
-    "sub": "One word changes the decision.",
+    "sub": "One word changes the answer.",
     "vo": "The word and needs both. The word or needs just one."
    }
   ],
-  "caption": "You're 18 but you forgot your ticket. Can you get in? Code makes this exact decision with one word. 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both checks are True\n→ OR is True when at least one check is True\n→ swapping one word changes who gets in\n\nQuick check: age 15, has a ticket, using AND. In or out? Comment your answer.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie",
+  "caption": "3 seconds. Will this code print YES or NO? 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both checks are True\n→ OR is True when at least one check is True\n→ swap one word and the answer flips\n\nQuick check: age = 15, ticket = True, using AND. YES or NO? Comment your answer.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie",
   "brief": {
    "cluster": "Logic",
    "objective": "The word and needs both checks to be True; the word or needs only one.",
    "payoff": "AND needs both. OR needs one.",
-   "archetype": "real-world",
+   "archetype": "challenge",
    "ending": "contrast",
-   "curiosity_gap": "You're old enough, so why can't you get in?",
-   "viewer_wants": "Whether the answer is yes or no, and why.",
-   "answered_in_video": "Yes: the reveal at about 10 s, then the code at 12 to 22 s.",
-   "works_standalone": "Yes: it only needs everyday knowledge of tickets.",
-   "silent_first_frame": "Yes: the question and both choices are on screen as text.",
+   "curiosity_gap": "Age is fine. Will the code still say NO?",
+   "viewer_wants": "To check their YES or NO before the countdown ends.",
+   "answered_in_video": "Yes: the code prints NO at about 5 s, then each check is explained.",
+   "works_standalone": "Yes: age, ticket and the word and read like plain English.",
+   "silent_first_frame": "Yes: the code and '3 SECONDS. YES OR NO?' are on screen as text.",
    "hooks": [
     {
-     "line": "You're 18, but you forgot your ticket. Can you get in?",
-     "archetype": "real-world",
+     "line": "3 seconds. Will this code print YES or NO?",
+     "archetype": "challenge",
      "scores": {
-      "stop": 4,
+      "stop": 5,
       "curiosity": 4,
-      "clarity": 5,
-      "visual": 4,
+      "clarity": 4,
+      "visual": 5,
       "relevance": 5
      },
      "chosen": true
     },
     {
-     "line": "One condition is True. So why does the code still say no?",
+     "line": "Two conditions. One is true. So why is the answer FALSE?",
      "archetype": "mystery",
      "scores": {
       "stop": 4,
       "curiosity": 5,
-      "clarity": 3,
+      "clarity": 4,
       "visual": 3,
       "relevance": 5
      }
     },
     {
-     "line": "3 seconds. Will this code print YES or NO?",
-     "archetype": "challenge",
+     "line": "This code looks right… but would YOU let this person in?",
+     "archetype": "code-trap",
      "scores": {
       "stop": 4,
       "curiosity": 4,
-      "clarity": 2,
+      "clarity": 3,
       "visual": 4,
+      "relevance": 5
+     }
+    },
+    {
+     "line": "Being 18 isn't enough. Python thinks so too.",
+     "archetype": "mistake",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 4,
+      "visual": 3,
       "relevance": 4
+     }
+    },
+    {
+     "line": "You're 18, but you forgot your ticket. Can you get in?",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 3,
+      "relevance": 5
      }
     }
    ],
-   "scenes_plan": "ask (A/B + countdown) → code typed, the else lines light up → compare AND vs OR cards → contrast card"
+   "scenes_plan": "run (code + '3 SECONDS. YES OR NO?' + countdown, prints NO) → eval: True, False, True and False = False → code: the else block runs → compare AND vs OR → contrast card",
+   "user_note": "21 Nov: the user found the ticket question too much like a classroom question and chose the 3-second challenge: challenge first, teach after the prediction."
   }
  },
  {

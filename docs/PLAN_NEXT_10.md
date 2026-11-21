@@ -10,7 +10,7 @@ Order follows the series order in `CLAUDE.md` (the user decides it). Topics afte
 
 | EP | Cluster | Topic | Viewer should leave knowing | Hook archetype | Hook idea | Opening scene | Ending |
 |---|---|---|---|---|---|---|---|
-| 22 | Logic | and / or | AND needs both checks, OR needs one | real-world | "You're 18, but you forgot your ticket. Can you get in?" | `ask` | contrast |
+| 22 | Logic | and / or | AND needs both checks, OR needs one | challenge | "3 seconds. Will this code print YES or NO?" | `run` + countdown | contrast |
 | 23 | Loops | for loop | It runs once for each item | prediction | "Two lines of code. How many lines will this print?" | `quiz` | series |
 | 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge the battery. Where does it stop?" | `run` + meter | takeaway |
 | 25 | Loops | break and continue | break leaves the loop, continue skips one round | comparison | "These two loops differ by one word. One stops, one skips." | `compare` | challenge |
@@ -18,7 +18,7 @@ Order follows the series order in `CLAUDE.md` (the user decides it). Topics afte
 | 27 | Functions | why functions exist | Write it once, call it many times; fix a bug in one place | mistake | "Most beginners copy the same code 5 times. Then they find a bug." | `code` | contrast |
 | 28 | Functions | parameters vs arguments | The parameter is the name in the function; the argument is the value you pass | myth-busting | "Parameters and arguments are NOT the same thing." | `hook` | takeaway |
 | 29 | Functions | return values | return hands the answer back; print only shows it | surprise | "This function did the math. So why is the answer None?" | `run` | application |
-| 30 | Functions | functions with no return | Some functions do a job instead of giving an answer | challenge | "3 seconds: which of these two gives you a value back?" | `quiz` | challenge |
+| 30 | Functions | functions with no return | Some functions do a job instead of giving an answer | real-world | "You ask a friend to post a letter. Do you get anything back?" | `ask` | challenge |
 | 31 | Scope | local scope | A variable made inside a function disappears when it ends | mystery | "The variable is right there. So why does the code say it doesn't exist?" | `run` (error) | series |
 
 **Rotation check:** no archetype repeats within the 10; no two neighbouring episodes open on the
@@ -30,6 +30,7 @@ conditions). EP22 covers and/or only. If added, renumber the unposted episodes a
 ## What we're testing over these 10
 - Which archetypes stop the scroll best: compare skip rate and 3-second hold per archetype.
 - Whether a countdown (EP22 to EP24) holds viewers longer than an instant reveal (EP25 onward).
+- Challenge-first vs real-life-first openings (EP22 vs EP30).
 - Whether challenge endings (EP25, EP30) get more comments than takeaway or contrast endings.
 - Whether a series ending (EP23, EP31) brings more follows.
 
