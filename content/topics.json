@@ -839,9 +839,9 @@
    "ending": "contrast",
    "curiosity_gap": "Age is fine. Will the code still say NO?",
    "viewer_wants": "To check their YES or NO before the countdown ends.",
-   "answered_in_video": "Yes: the code prints NO at about 5 s, then each check is explained.",
+   "answered_in_video": "Yes: after a 5-second countdown the code prints NO (about 12 s), then the concert door and each check explain why.",
    "works_standalone": "Yes: age, ticket and the word and read like plain English.",
-   "silent_first_frame": "Yes: the code and '3 SECONDS. YES OR NO?' are on screen as text.",
+   "silent_first_frame": "Yes: the code and 'YES OR NO?' are on screen as text.",
    "hooks": [
     {
      "line": "One small word decides who gets in. Will this code print YES or NO?",
@@ -900,8 +900,8 @@
      }
     }
    ],
-   "scenes_plan": "run (YES or NO? + 5 s countdown, prints NO) → concert door → why no → AND vs OR → login and discount code → the 'x > 5 and < 10' mistake → contrast card",
-   "user_note": "21 Nov: the user found the ticket question too much like a classroom question and chose the 3-second challenge: challenge first, teach after the prediction.",
+   "scenes_plan": "run (YES OR NO? + 5 s countdown, prints NO) → concert door analogy → why no → AND vs OR → login and discount code → the 'x > 5 and < 10' mistake → contrast card",
+   "user_note": "21 Nov: the user chose a code challenge over the real-life ticket question (no tension), asked for a 5-second countdown and an inviting first line instead of '3 seconds, yes or no?'.",
    "analogy": "A guard at a concert door checks your age and your ticket; miss either one and you're turned away.",
    "analogy_maps": "guard = the if; age check = age >= 18; ticket check = ticket; needs both = and; turned away = the else prints NO",
    "application": "Login (password and phone code) uses and; a discount (member or coupon) uses or.",

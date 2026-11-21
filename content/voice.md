@@ -26,30 +26,32 @@ hashtags follow the same rule (no #python or #learnpython).
 ## Teaching rules
 1. **Every episode has a real-world analogy, then code, then under the hood.** The hook challenges;
    the everyday picture makes it easy; the code-level explanation is the actual lesson. Never stop at
-   the analogy, and never leave it out (21 Nov: we're building foundations).
+   the analogy, and never leave it out.
 2. **Be technical.** Use the real terms (boolean, expression, statement, truthy/falsy,
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
-4. One concept per episode. Include one gotcha or common bug.
-5. **Hooks, structure, pacing and endings follow docs/PRODUCTION_STANDARD.md** (from EP22). The
-   rules here cover the words: what is said and how it sounds.
-6. **A hook a beginner understands in 2 seconds.** Real-life questions, plain-English code, a
-   visible result. Never ask about code the viewer hasn't been taught (19 and 20 Nov: "not
-   understandable", "no one will understand what we are up to").
+4. One concept per episode. Include where you'd use it and one common mistake or second layer.
+5. **Hooks, structure, length and endings follow docs/PRODUCTION_STANDARD.md.** The rules here
+   cover the words: what is said and how it sounds.
+6. **A hook a beginner understands in 2 seconds,** and one that gives a reason to care: stakes, a
+   twist or a promise, then the question. Plain-English code or a visible result. Never ask about
+   code the viewer hasn't been taught, and never open by announcing the countdown.
 7. **No forced calls to action.** A comment question goes in the caption; in the video only when
    the ending type is `challenge` or `cta`, and it must be answerable from the reel.
 
 ## Words we use
 "Here's why." "Under the hood." "Your turn." "That's the why behind X."
-(No "See you tomorrow, mechanic": it sounded unnatural. Every reel ends on the recap title card.)
+(No "See you tomorrow, mechanic": it sounded unnatural. Every reel ends on the payoff card.)
 
 ## Words we never use
 "Stop scrolling", "game-changer", "in today's video", "mind-blowing", "hack", "follow for more",
 "you won't believe". No em dashes in captions.
 
 ## Captions
-The first line (under 125 chars) states the code-level fact. Then 3 "→" bullets of what's inside, one ask
-(comment your quiz answer before the reveal), and exactly 5 hashtags, the first being #LearnToCode. No language hashtags.
+The first line (under 125 chars) is the reel's hook, so the caption and the video open the same way.
+Then 3 "→" bullets of what's inside, one quick-check question the viewer can answer from the reel
+("Quick check: ...? Comment your answer."), and exactly 5 hashtags, the first being #LearnToCode.
+No language hashtags. Write code words that are everyday words in capitals (AND, OR, NOT).
 
 ## Writing for the ear (Kokoro)
 Every vo line is read aloud by Kokoro (af_heart, speed 0.9). **Spoken clarity comes first:** the
@@ -60,8 +62,7 @@ for the ear, not for someone reading.
    "times", "percent", "an empty list". Code belongs on screen, not in the vo line.
 2. **Code words that are also everyday words** (and, or, not, if, in, is, for, while): say "the word
    and", "the word or", never "and and or" or a sentence that starts with a bare "And". Heard aloud,
-   those sound like a stumble or a half sentence (EP22, 20 Nov). In captions, write them in capitals:
-   AND, OR, NOT.
+   those sound like a stumble or a half sentence. In captions, write them in capitals: AND, OR, NOT.
 3. **No abbreviations.** "for example", not "e.g."; "versus", not "vs"; "input and output", not
    "I/O"; "and so on", not "etc."
 4. **No brackets, slashes or em dashes.** Use a comma or a new sentence instead of a dash.
@@ -70,7 +71,7 @@ for the ear, not for someone reading.
    `str` as "string". `render.speakable()` already rewrites the common ones (elif, ==, bool(),
    snake_case). Add episode-specific fixes in the episode's `"say"` map in topics.json.
 7. **Name keywords as things, not bare words.** Say "an if statement", "an else if chain",
-   "the and keyword". A bare "if" or a possessive like "Python's if" is hard to hear.
+   "the word and". A bare "if" or a possessive like "Python's if" is hard to hear.
 8. **Every word must be one Kokoro knows how to say.** The content check looks up every narration
    word in a 126,000-word pronunciation dictionary. A word that isn't there (jargon, acronyms, code
    names, reversed strings like "olleh") fails until it is either respelled or approved in

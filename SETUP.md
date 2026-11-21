@@ -1,6 +1,6 @@
 # Setup: use this project with any account
 
-This repo turns scripts into narrated 45-60 second reels (Kokoro voice, Python renderer) and posts
+This repo turns scripts into narrated reels of about a minute (Kokoro voice, Python renderer) and posts
 them to Instagram Reels and YouTube Shorts. Everything account-specific lives in one file,
 `config/account.json`. Follow these steps to run it for your own brand.
 

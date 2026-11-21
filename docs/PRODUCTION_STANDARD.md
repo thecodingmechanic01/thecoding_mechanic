@@ -23,8 +23,7 @@ The standard works together with `CLAUDE.md` (Rule 1: every line understandable 
 
 Length: **at least a minute of valuable content**, 55 to 90 s (QA fails outside that from EP22 on).
 Every second has to teach: length comes from more value (application, a mistake, a second example),
-never from padding. (21 Nov: the user found the 42 to 46 s reels too thin. Reels had shrunk from
-about 60 s through the 19 Nov cut to 30 to 45 s and the 20 to 30 s plan.)
+never from padding. Why this replaced the shorter formats: docs/DECISIONS.md.
 
 ### The real-world analogy is required (21 Nov)
 We are teaching the foundations of coding to beginners, so **every episode has a real-world
@@ -64,11 +63,11 @@ uses up the first seconds. The content check rejects these openers.
 **Default preference (21 Nov):** challenge, code trap, surprising output and prediction hooks come
 first. Don't begin by teaching: challenge the viewer, and teach only after they've made a
 prediction. A real-life question that the viewer answers instantly has no tension: it reads like a
-classroom question (EP22's first "18 but no ticket" hook was dropped for this reason). Score
-hooks on what makes people stop scrolling, not only on whether the lesson is correct.
+classroom question. Real-life situations belong in the analogy, not the hook. Score hooks on what
+makes people stop scrolling, not only on whether the lesson is correct.
 
 **The spoken hook line must sound inviting, not like an instruction.** "3 seconds. Yes or no?"
-felt flat (21 Nov). Give the viewer a reason to care first: stakes ("One small word decides
+felt flat. Give the viewer a reason to care first: stakes ("One small word decides
 this."), a twist ("Most people get this wrong."), or a promise ("This loop has a secret."). Then the
 question. The thinking countdown is 5 seconds, shown on screen; don't announce it as the hook.
 
@@ -82,7 +81,7 @@ its opening scene type must differ from the previous episode's (so the template 
 4. Does it work for someone who hasn't seen earlier episodes?
 5. Is the first frame interesting with the sound off?
 
-**And it passes our clarity rule** (19 to 20 Nov): a beginner must understand the question the first
+**And it passes our clarity rule:** a beginner must understand the question the first
 time they see it. A code question is fine only when the code reads like plain English
 (`for kid in kids:`) or the reel teaches it before asking. Never ask about something not yet taught.
 

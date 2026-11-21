@@ -1,119 +1,83 @@
 # The workflow
 
+How an episode goes from idea to a posted reel. **What a reel must contain** (structure, hooks,
+analogy, length, endings) is in `docs/PRODUCTION_STANDARD.md`; **which rules are current** is in
+`docs/DECISIONS.md`. This file covers the steps and the tools.
+
 ```
- 1 RESEARCH ─► 2 WRITE ─► 3 CHECK ─► 4 VOICE ─► 5 RENDER ─► 6 QA ─► 7 POST ─► 8 MEASURE ─┐
-     ▲                    └────────── automatic: pipeline/run_daily.py ──────┘              │
-     └──────────────────────────── weekly: insights feed the next topics ◄─────────────────┘
+ 1 PLAN ─► 2 BRIEF ─► 3 WRITE ─► 4 CHECK ─► 5 VOICE + RENDER ─► 6 QA ─► 7 POST ─► 8 MEASURE ─┐
+    ▲                                       └──── pipeline/run_daily.py ────┘                  │
+    └───────────────────────── review every 3 reels / weekly ◄──────────────────────────────┘
 ```
 
-| Step | Tool | Input → Output |
+| Step | Tool | Input → output |
 |---|---|---|
-| 1 Research | `/ig-viral`, `/ig-audit`, Claude in Chrome (Insights) | niche + own stats → `analytics/*.csv`, `content/research/` |
-| 2 Write | `/ig-reel` + [`content/voice.md`](../content/voice.md) | topic → episode in `content/topics.json` |
-| 3 Check | `pipeline/lint_content.py` (runs ig-reel `hookscore`, ig-caption `caption.py`, ig-human `detect.py`) | hook ≥ 50, caption rules, script not AI-sounding → `content_report.txt` |
-| 4 Voice | Kokoro `af_heart` (female), speed 0.9, 0.45 s between sentences | each `vo` line → narration; **scene length = speech length + pause** |
-| 5 Render | `pipeline/render.py` | → `output/ep<id>/ep<id>.mp4` (1080×1920, 30 fps) |
-| 6 QA | `pipeline/qa.py` | format, 15–180 s, −14 LUFS, `contact_sheet.png` |
-| 7 Post | Claude in Chrome, **your approval every time** | `READY_TO_POST.md` → Instagram |
-| 8 Measure | `/ig-audit` + Insights | weekly CSV; the target metric is **follows per 1,000 views** |
-
-Steps 3–6 run unattended through `scripts/schedule_daily.ps1` (a Windows Task Scheduler job at 07:00).
-
----
-
-## The episode formula (our signature)
-
-Every episode follows the same path, and this is what makes it recognisably ours:
-
-| # | Scene `type` | Job |
-|---|---|---|
-| 1 | `hook` | a code-level claim in under 3 s (scored by hookscore, must be ≥ 50) |
-| 2 | `analogy` | **REAL LIFE**: a drawn road that splits into the choices (icons: umbrella, sun, box, scale, light_red/yellow/green, check, cross, question) |
-| 3 | `code` | the real code, typed live, then the lines that execute light up with ▶ |
-| 4 | `eval` | **UNDER THE HOOD**: what Python actually evaluates, step by step |
-| 5 | `code` / `compare` | the gotcha / common bug and its fix |
-| 6 | `quiz` | **YOUR TURN, MECHANIC**: predict the output, 3-2-1 countdown, reveal + explanation |
-| 7 | `outro` | "That's the WHY." + one-line rule + FOLLOW + tomorrow's topic + sign-off |
-
-Length follows the concept (typically 70–120 s). We don't rush to fit 60 s.
-
-### Scene fields
-| type | fields |
-|---|---|
-| `hook` | `title` [1–2 lines], `sub`, `vo` |
-| `analogy` | `title`, `fork_icon`, `items` [{`icon`, `label` (use `\n`)}], `item_gap`, `vo` |
-| `code` | `label`, `lines`, `active` (indexes that execute), `note`, `vo` |
-| `eval` | `steps` [expression rewrites], `step_gap`, `note`, `vo` |
-| `compare` | `left`/`right` {`head`,`body`,`color` c\|o}, `sub`, `vo` |
-| `statement` | `title`, `sub`, `vo` |
-| `quiz` | `label`, `lines`, `active` (answer lines), `question`, `answer`, `vo`, `vo_answer` |
-| `outro` | `rule`, `next`, `vo` |
-Episode-level: `id`, `slug`, `title`, `keywords` (2 search phrases that must appear in the caption), `caption`.
-Colour words with `{c:cyan}` / `{o:orange}`.
+| 1 Plan | `docs/PLAN_NEXT_10.md` | the next topic, its hook archetype, analogy, opening scene and ending |
+| 2 Brief | `content/topics.json` → `brief` | objective, payoff, five hook-readiness answers, 3 scored hooks, analogy and what maps to what, application, mistake or second layer, ending |
+| 3 Write | `content/topics.json` → `scenes`, `caption` | narration per `content/voice.md`; scenes per the standard |
+| 4 Check | `pipeline/lint_content.py` | brief complete, banned openers, rotation, analogy, on-screen text length, pronunciation, caption rules → `output/ep<id>/content_report.txt` |
+| 5 Voice + render | `pipeline/render.py` (Kokoro `af_heart`, speed 0.9) | `output/ep<id>/ep<id>.mp4`, 1080×1920, 30 fps; scene length follows the narration |
+| 6 QA | `pipeline/qa.py` + a frame grid by eye | format, 55 to 90 s from EP22, about −14 LUFS, `contact_sheet.png`; nothing runs off a card; run every code example and check it prints what the narration says |
+| 7 Post | Composio (see below) | Instagram Reel + YouTube Short; record `posted` in `topics.json` |
+| 8 Measure | Composio insights → `content/research/metrics.csv` | per reel: views, reach, skip rate, average watch, % watched, likes, comments, saves, shares |
 
 ## Commands
-```powershell
-.venv\Scripts\python pipeline\lint_content.py          # check all episodes (fast, no render)
-.venv\Scripts\python pipeline\run_daily.py             # check → voice → render → QA next episode
-.venv\Scripts\python pipeline\run_daily.py --id 16     # a specific one
-```
-A 90–110 s episode takes about 10–15 min to render on this PC.
-
-## Rendering in a Claude cloud session
-The cloud container can't reach Hugging Face, so the renderer uses **kokoro-onnx** (the same Kokoro
-`af_heart` voice, ONNX model files from GitHub releases) when it finds them in `$KOKORO_DIR` or
-`~/.cache/kokoro`, and Linux stand-in fonts when the Windows fonts are missing.
 ```bash
-bash scripts/setup_cloud.sh                 # once per container: kokoro-onnx + model files (~350 MB)
-python3 pipeline/run_daily.py --id 16       # check → voice → render → QA, same as on the PC
+python3 pipeline/lint_content.py            # check every unposted episode (fast, no render)
+python3 pipeline/lint_content.py 22         # one episode
+python3 pipeline/run_daily.py               # check → voice → render → QA the next unposted episode
+python3 pipeline/run_daily.py --id 22       # a specific episode
+python3 pipeline/qa.py 22                   # QA an existing render again
 ```
+On Windows use `.venv\Scripts\python` instead of `python3` (set up with `scripts/setup.ps1`).
+In a Claude cloud session run `bash scripts/setup_cloud.sh` once per container first: it installs
+kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked there), and the
+renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
 
-## Posting from the cloud (Windsor.ai)
-Tell Claude **"post ep16"** in a cloud session. Claude shows you the video and caption and **waits for
-your yes**, then:
-1. pushes `output/ep16/ep16.mp4` to the session branch (`git add -f`, since `output/` is ignored) so it
-   has a public `raw.githubusercontent.com` link (the repo is public);
-2. publishes it with Windsor.ai's Instagram action `create_video_post` (`video_url` = that link,
-   `caption` = `caption.txt`). Instagram publishes it as a Reel;
-3. checks the post appears, and marks `READY_TO_POST.md` as posted.
+## Scenes (`content/topics.json`)
+Episode fields: `id`, `slug`, `title`, `keywords` (2 search phrases that must appear in the caption),
+`brief`, `scenes`, `caption`, and `posted` once it's live. Colour words with `{c:cyan}` / `{o:orange}`.
 
-## Posting with Composio (Instagram + YouTube Shorts, repo can stay private)
-1. In the Composio workbench, request a presigned upload URL (`/api/v3/tool_router/internal/presigned_url`,
-   `{"operation": "upload"}`); keep its `key` (the s3key) and `upload_url`.
-2. `bash scripts/upload_to_composio.sh <upload_url> output/ep<id>/ep<id>.mp4` (allowed in
-   `.claude/settings.json`; the script only accepts Composio's storage host and `.mp4` files).
-3. Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` with `video_file = {name, mimetype: video/mp4, s3key}`,
-   `media_type REELS`, caption, `thumb_offset`, `share_to_feed`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
-4. YouTube: `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with the same `videoFile`, title, description (+ `#Shorts`),
-   tags, `categoryId 27` (Education), `privacyStatus public`. Upload once; re-running creates a duplicate.
-   Titles and tags name the concept, not a language ("Else-if chains: why order matters #Shorts",
-   not "... in Python"); see content/voice.md "Scope".
+| type | What it shows | Fields |
+|---|---|---|
+| `run` | code card + live OUTPUT panel; optional battery-style meter, stamp, countdown | `label`, `lines`, `active`, `output`, `out_gap`, `rows`, `run_at` or `countdown`, `question`, `kicker`, `meter` {min, max, unit, start}, `forever`, `stamp`, `note`, `open`, `vo`, `vo_answer` |
+| `quiz` | code + question + 5 s countdown + reveal | `label`, `lines`, `active`, `question`, `answer`, `badge`, `open`, `vo`, `vo_answer` |
+| `ask` | real-life question with A/B choices + countdown + reveal | `kicker`, `question` [lines], `options` [A, B], `correct`, `answer`, `vo`, `vo_answer` |
+| `analogy` | REAL LIFE: a road splitting into choices with icons | `title`, `fork_icon`, `items` [{`icon`, `label`}], `item_gap`, `vo` |
+| `chars` | REAL LIFE: beads on a string (cards, letters) | `kicker`, `title`, `chars`, `index`, `item_gap`, `note`, `vo` |
+| `code` | code typed live, executing lines light up | `label`, `lines`, `active`, `note`, `instant` (no retyping), `vo` |
+| `eval` | step-by-step evaluation | `kicker`, `steps`, `step_gap` (time steps to the narration), `note`, `vo` |
+| `compare` | two cards side by side | `kicker`, `left`/`right` {`head`, `body`, `color` c or o}, `sub`, `vo` |
+| `statement` | the payoff card | `title` [lines], `sub`, `vo` |
+| `hook` | big title card | `title`, `sub`, `vo` |
 
-## Posting (step 7)
-Tell Claude **"post ep16"**. Claude shows you the video and caption and **waits for your yes**. Then, in
-Chrome, it goes to Instagram → Create (+) → Post → upload `output/ep16/ep16.mp4` → crop *Original
-9:16* → paste `caption.txt` → Share. It checks the profile afterwards and marks `READY_TO_POST.md`
-as posted.
+`"open": true` makes a scene fully visible on frame 0 (for openings). Icons for `analogy`: umbrella,
+sun, box, scale, light_red/yellow/green, check, cross, question. Code lines: 26 characters or fewer.
+`outro` (the old FOLLOW card) still exists in the renderer but isn't used: endings are part of the lesson.
 
-After posting, use `/ig-reply` for the comment thread (quiz answers are the main source of comments)
-and `/ig-comment` for 10 comments a day on other coding creators' posts (from `/ig-plan`).
+## Posting (Composio: Instagram + YouTube Shorts)
+The exact steps, including the double-post check, are in `docs/SCHEDULE_PROMPTS.md`. In short:
+1. List the latest Instagram media first, so a restarted run never posts twice.
+2. Get a presigned upload URL from Composio and upload with
+   `bash scripts/upload_to_composio.sh <upload_url> output/ep<id>/ep<id>.mp4`.
+3. Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` (REELS, caption, `thumb_offset`, `share_to_feed`), then
+   `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
+4. YouTube: `YOUTUBE_MULTIPART_UPLOAD_VIDEO` once (title "<concept>: <plain idea> #Shorts",
+   category 27). Titles and tags name the concept, not a language.
+5. Add `"posted": {date, media_id, time_utc, slot, permalink, youtube_id}` to the episode and push.
 
-## Daily review (every day, about 5 min)
-Tell Claude **"daily review"**. Claude:
-1. opens every reel → *View insights* in Chrome and appends one row per post to `analytics/posts.csv`
-   (views, viewers, follower %, avg watch time, likes, comments, saves, shares, profile visits, follows).
-   New voiced episodes get `format = voiced-v2` so the two formats can be compared.
-2. runs `python pipeline/analyze.py` → `analytics/reports/<date>.md` (account rates vs targets, per-post
-   change since yesterday, format comparison, and a **Next episode changes** list).
-3. applies those changes to the upcoming episodes in `content/topics.json` (hooks, quiz wording, captions,
-   order of topics) and re-runs `lint_content.py`. Anything that changes the account or posts publicly
-   still waits for your yes.
+Rules: two slots a day (07:17 and 13:17 UTC), at least 5 hours apart; render once, publish once;
+never delete and repost. Posting waits for the user's yes unless they have authorized the scheduled
+runs (SCHEDULE_PROMPTS.md).
 
-Targets: avg watch ≥ 8 s · engagement ≥ 5% · saves+shares ≥ 15/1k · comments ≥ 5/1k · **follows ≥ 10/1k**.
-
-## Weekly (step 1 + 8)
-- *"check our Instagram insights"* → new `analytics/insights_<date>.csv`
-- `/ig-audit` → which episodes over/under-performed, by sends and saves per reach
-- `/ig-viral` → what's working in the coding-education niche → `~/.claude/instagram/swipe.md`
-- `/ig-plan` → next week's topics, written into `topics.json` with `/ig-reel`
-- `/ig-profile` → the bio still says "60 seconds"; update it now that episodes run longer
+## Review
+- **After each post (48 h):** pull insights for every reel through Composio
+  (`INSTAGRAM_GET_IG_MEDIA_INSIGHTS`: views, reach, likes, comments, saved, shares,
+  `ig_reels_avg_watch_time`, `reels_skip_rate`; `YOUTUBE_GET_VIDEO_DETAILS_BATCH` for YouTube) and
+  append rows to `content/research/metrics.csv`.
+- **Every 3 reels:** compare against our own baseline using the review rules in
+  PRODUCTION_STANDARD.md §9, record what changed in `docs/DECISIONS.md`, and roll
+  `docs/PLAN_NEXT_10.md` forward so it always holds 10 episodes.
+- `/ig-reply` for comment threads; `/ig-audit`, `/ig-viral`, `/ig-plan` for the weekly look at the
+  niche. `pipeline/analyze.py` reads the older `analytics/posts.csv` (the 17 Nov snapshot of the
+  text-only reels); new numbers go to metrics.csv.

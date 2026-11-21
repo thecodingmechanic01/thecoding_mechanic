@@ -1,5 +1,9 @@
 # Making reels hold attention (research, 20 Nov 2026)
 
+> Background research, kept for its sources. The format it led to on 20 Nov (a real-life A/B
+> question opening every reel and an A/B question at the end) was **replaced on 21 Nov** by the
+> production standard. Current rules: **docs/DECISIONS.md** and docs/PRODUCTION_STANDARD.md.
+
 Most of what's online is creator and marketing advice, not studies. Treat the numbers as
 directional. The ideas below are the ones that fit a channel teaching programming foundations.
 
@@ -14,7 +18,7 @@ directional. The ideas below are the ones that fit a channel teaching programmin
   as long as they can make a sensible guess. Guessing about something they have no way to reason
   about doesn't help.
 
-## What we do with it (applied to EP22 to EP24)
+## What we did with it on 20 Nov (superseded, kept as a record)
 1. **A real-life question first**, with the same numbers as the code ("18, no ticket" → `age = 18`,
    `ticket = False`). Anyone can answer it, so people feel smart, not lost.
 2. **Two choices, A or B, on screen from frame 0.** Answering is one tap of thought; commenting is one letter.
