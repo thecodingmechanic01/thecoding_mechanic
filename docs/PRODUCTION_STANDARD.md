@@ -42,6 +42,12 @@ uses up the first seconds. The content check rejects these openers.
 | `myth-busting` | Challenge a misconception | "No, = and == are not the same." |
 | `visual-transformation` | Watch something change | "Watch the battery. The code stops it at 100." |
 
+**Default preference (21 Nov):** challenge, code trap, surprising output and prediction hooks come
+first. Don't begin by teaching: challenge the viewer, and teach only after they've made a
+prediction. A real-life question that the viewer answers instantly has no tension: it reads like a
+classroom question (EP22's first "18 but no ticket" hook was dropped for this reason). Score
+hooks on what makes people stop scrolling, not only on whether the lesson is correct.
+
 **Rotation:** an episode can't use the same archetype as either of the two episodes before it, and
 its opening scene type must differ from the previous episode's (so the template never shows).
 
@@ -88,7 +94,9 @@ confirmation. No decorative motion; no scene that sits still with nothing new fo
 
 Scene types available (`pipeline/render.py`): `ask` (real-life A/B question with countdown),
 `run` (code + live output, optional value meter and stamp), `quiz` (code + question + countdown),
-`code`, `eval` (step-by-step evaluation), `compare`, `analogy`, `chars`, `statement`, `hook`.
+`code` (`"instant": true` when the viewer has already seen the code: no retyping), `eval`
+(step-by-step evaluation; set `step_gap` so each step appears as the narration reaches it),
+`compare`, `analogy`, `chars`, `statement`, `hook`.
 
 ## 5. Teaching progression
 

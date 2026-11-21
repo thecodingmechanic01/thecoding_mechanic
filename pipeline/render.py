@@ -281,7 +281,9 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
 
 def scene_code(L, s, t):
     a, dy = reveal(t, 0)
-    total = sum(len(l) for l in s["lines"]); typed = int(max(0, t - .6) * TYPE_CPS)
+    total = sum(len(l) for l in s["lines"])
+    # "instant": the viewer has already seen this code, so don't type it out again
+    typed = None if s.get("instant") else int(max(0, t - .6) * TYPE_CPS)
     run_start = s.get("_run_at", .6 + total / TYPE_CPS + .6)
     run_p = ease_out((t - run_start) / APPEAR)
     y1 = draw_code_card(L, s, t, a, dy, typed, s["active"], run_p)
@@ -639,7 +641,7 @@ def make_vo(ep):
         a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]
         dur = LEAD + spoken + TAIL
         if s["type"] == "code":
-            type_end = .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
+            type_end = 0 if s.get("instant") else .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
             s["_run_at"] = max(type_end + .6, LEAD + spoken * .55)
             dur = max(dur, s["_run_at"] + 3.0)
         if s["type"] == "eval":
