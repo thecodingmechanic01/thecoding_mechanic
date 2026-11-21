@@ -15,11 +15,26 @@ The standard works together with `CLAUDE.md` (Rule 1: every line understandable 
 |---|---|---|
 | 0 to 3 s | **Hook** | Interrupt the scroll and open a curiosity gap. |
 | 3 to 8 s | **Challenge / problem** | Give the viewer something to predict, solve or understand. |
-| 8 to 20 s | **Reveal / explanation** | Show what actually happens, then why, visually. |
-| 20 to 32 s | **Application** | Connect it to code, a real situation, or a second example. |
-| 32 to 40 s | **Payoff** | One memorable takeaway and a satisfying ending. |
+| 8 to 15 s | **Reveal + real-world analogy** | Show what actually happens, then the everyday picture of it. |
+| 15 to 25 s | **Explanation** | Why it happens in the code, visually, step by step. |
+| 25 to 35 s | **Application** | Connect it to code, a real situation, or a second example. |
+| 35 to 45 s | **Payoff** | One memorable takeaway and a satisfying ending. |
 
 Hard limits: 25 to 50 s (QA fails outside that from EP22 on).
+
+### The real-world analogy is required (21 Nov)
+We are teaching the foundations of coding to beginners, so **every episode has a real-world
+analogy**, and the content check fails an episode without one. The hook challenges; the analogy
+makes it easy to understand.
+- **Where:** right after the reveal (within the first three scenes), before the code mechanics, so
+  the viewer has an everyday picture to hang the code on.
+- **What:** one everyday situation anyone has lived (a concert door, dealing cards, charging a phone,
+  stirring soup), with no technical words.
+- **Same shape as the code:** the analogy's parts map one-to-one onto the code (two checks at the
+  door = two conditions joined by and). If it needs explaining, it's the wrong analogy.
+- **Shown, not just said:** an `analogy`, `chars` or `ask` scene, or any scene marked
+  `"real_life": true`. Recorded in the brief as `analogy` (the picture) and `analogy_maps` (what maps
+  to what).
 
 ## 2. Hooks: the most important rule
 
@@ -103,9 +118,10 @@ Scene types available (`pipeline/render.py`): `ask` (real-life A/B question with
 1. **Show the problem.** A situation to think about.
 2. **Let them predict.** Before the answer.
 3. **Reveal the result.** What actually happens.
-4. **Explain the mechanism.** Why it happens, not just what.
-5. **Apply it.** A new example, code, or real situation.
-6. **Reinforce it.** One takeaway they can remember.
+4. **Picture it in real life.** The everyday analogy (required, see section 1).
+5. **Explain the mechanism.** Why it happens in the code, not just what.
+6. **Apply it.** A new example, code, or real situation.
+7. **Reinforce it.** One takeaway they can remember.
 
 Cover at least: what it is, how it works, and one of (why it exists / a common mistake / where it's
 used). Never only the definition. Technically exact, beginner-friendly, every number on screen
@@ -172,7 +188,7 @@ Record the hook archetype with each reel, so archetypes can be compared once eac
 2. **Payoff:** exactly what they should understand by the end.
 3. **Three hooks**, different archetypes.
 4. **Score and select.**
-5. **Storyline:** hook → challenge → reveal → explanation → application → payoff.
+5. **Storyline:** hook → challenge → reveal → real-world analogy → explanation → application → payoff.
 6. **Narration:** natural, short, no wasted words (content/voice.md).
 7. **Scenes:** the visual for every narration line, decided before rendering.
 8. **Motion:** what moves, why, when.
@@ -190,6 +206,7 @@ Record the hook archetype with each reel, so archetypes can be compared once eac
 - Every hook creates curiosity, a challenge, a problem, a surprise or a prediction, and a beginner
   understands it in 2 seconds.
 - Every video works for someone who hasn't seen the earlier ones.
+- Every episode has a real-world analogy that makes the concept easy: we're building foundations.
 - Teach by showing, not by text slides. Meaningful motion, not decoration.
 - Reveal without padding the suspense.
 - Technically accurate and beginner-friendly.
