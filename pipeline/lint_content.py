@@ -138,6 +138,12 @@ def standard(ep, eps):
         p.append(f"opens with the same scene type as EP{prev[-1]['id']} ({ep['scenes'][0]['type']})")
     if prev and prev[-1].get("brief", {}).get("ending") == b.get("ending"):
         p.append(f"ending {b.get('ending')} repeats EP{prev[-1]['id']}")
+    # every episode needs a real-world analogy, early (section 1: we're teaching foundations)
+    for k in ("analogy", "analogy_maps"):
+        if not b.get(k): p.append(f"brief.{k} missing (every episode needs a real-world analogy)")
+    real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask") or s.get("real_life")]
+    if not real: p.append("no real-world analogy scene (analogy, chars, ask, or real_life: true)")
+    elif real[0] > 2: p.append("the real-world analogy must come within the first three scenes")
     first = ep["scenes"][0]["vo"].strip().lower()
     for pat in BANNED_OPENERS:
         if re.search(pat, first): p.append(f"opener matches a banned pattern ({pat}): hook before explanation")

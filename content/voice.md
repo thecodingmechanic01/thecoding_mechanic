@@ -24,8 +24,9 @@ read. Mention a specific language only when languages really differ, and say how
 hashtags follow the same rule (no #python or #learnpython).
 
 ## Teaching rules
-1. **Real life first, then code, then under the hood.** An everyday picture gets them in; the code-level
-   explanation is the actual lesson. Never stop at the analogy.
+1. **Every episode has a real-world analogy, then code, then under the hood.** The hook challenges;
+   the everyday picture makes it easy; the code-level explanation is the actual lesson. Never stop at
+   the analogy, and never leave it out (21 Nov: we're building foundations).
 2. **Be technical.** Use the real terms (boolean, expression, statement, truthy/falsy,
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).

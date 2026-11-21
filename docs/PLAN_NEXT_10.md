@@ -8,18 +8,21 @@ before production, and the plan is updated after every 48-hour review.
 Order follows the series order in `CLAUDE.md` (the user decides it). Topics after EP24 come from
 `content/scripts/programming-fundamentals-7-55.md` (10.3 onward).
 
-| EP | Cluster | Topic | Viewer should leave knowing | Hook archetype | Hook idea | Opening scene | Ending |
-|---|---|---|---|---|---|---|---|
-| 22 | Logic | and / or | AND needs both checks, OR needs one | challenge | "3 seconds. Will this code print YES or NO?" | `run` + countdown | contrast |
-| 23 | Loops | for loop | It runs once for each item | prediction | "Two lines of code. How many lines will this print?" | `quiz` | series |
-| 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge the battery. Where does it stop?" | `run` + meter | takeaway |
-| 25 | Loops | break and continue | break leaves the loop, continue skips one round | comparison | "These two loops differ by one word. One stops, one skips." | `compare` | challenge |
-| 26 | Loops | infinite loops | Something inside must make the condition False | code-trap | "This loop looks fine. It never ends." | `run` (forever) | application |
-| 27 | Functions | why functions exist | Write it once, call it many times; fix a bug in one place | mistake | "Most beginners copy the same code 5 times. Then they find a bug." | `code` | contrast |
-| 28 | Functions | parameters vs arguments | The parameter is the name in the function; the argument is the value you pass | myth-busting | "Parameters and arguments are NOT the same thing." | `hook` | takeaway |
-| 29 | Functions | return values | return hands the answer back; print only shows it | surprise | "This function did the math. So why is the answer None?" | `run` | application |
-| 30 | Functions | functions with no return | Some functions do a job instead of giving an answer | real-world | "You ask a friend to post a letter. Do you get anything back?" | `ask` | challenge |
-| 31 | Scope | local scope | A variable made inside a function disappears when it ends | mystery | "The variable is right there. So why does the code say it doesn't exist?" | `run` (error) | series |
+| EP | Cluster | Topic | Viewer should leave knowing | Hook archetype | Hook idea | Real-world analogy | Opening scene | Ending |
+|---|---|---|---|---|---|---|---|---|
+| 22 | Logic | and / or | AND needs both checks, OR needs one | challenge | "3 seconds. Will this code print YES or NO?" | A guard at a concert door checks age and ticket | `run` + countdown | contrast |
+| 23 | Loops | for loop | It runs once for each item | prediction | "Two lines of code. How many lines will this print?" | Dealing one card to each kid at the table | `quiz` | series |
+| 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge the battery. Where does it stop?" | Stirring soup while it isn't boiling yet | `run` + meter | takeaway |
+| 25 | Loops | break and continue | break leaves the loop, continue skips one round | comparison | "These two loops differ by one word. One stops, one skips." | Eating cookies from a box: you're full, stop (break); a burnt one, skip it (continue) | `compare` | challenge |
+| 26 | Loops | infinite loops | Something inside must make the condition False | code-trap | "This loop looks fine. It never ends." | Waiting at a bus stop for a cancelled bus: nothing changes, so you wait forever | `run` (forever) | application |
+| 27 | Functions | why functions exist | Write it once, call it many times; fix a bug in one place | mistake | "Most beginners copy the same code 5 times. Then they find a bug." | A recipe card: write it once, cook it any time | `code` | contrast |
+| 28 | Functions | parameters vs arguments | The parameter is the name in the function; the argument is the value you pass | myth-busting | "Parameters and arguments are NOT the same thing." | A coffee order form: the 'size' box (parameter) vs the 'large' you write in it (argument) | `hook` | takeaway |
+| 29 | Functions | return values | return hands the answer back; print only shows it | surprise | "This function did the math. So why is the answer None?" | A vending machine hands you the can (return); a price screen only shows it (print) | `run` | application |
+| 30 | Functions | functions with no return | Some functions do a job instead of giving an answer | real-world | "You ask a friend to post a letter. Do you get anything back?" | Asking a friend to post a letter: the job gets done, nothing comes back | `ask` | challenge |
+| 31 | Scope | local scope | A variable made inside a function disappears when it ends | mystery | "The variable is right there. So why does the code say it doesn't exist?" | Notes on a meeting-room whiteboard, wiped when the meeting ends | `run` (error) | series |
+
+**Every episode has a real-world analogy** (docs/PRODUCTION_STANDARD.md section 1): it shows up
+right after the reveal and maps one-to-one onto the code.
 
 **Rotation check:** no archetype repeats within the 10; no two neighbouring episodes open on the
 same scene type or end the same way.

@@ -28,6 +28,9 @@ of different archetypes scored /25, the chosen hook, and the ending type. `pipel
 enforces it (banned openers, archetype rotation, no repeated opening scene or ending, short
 on-screen text). Plan ahead with **docs/PLAN_NEXT_10.md** (rolling 10 episodes).
 - Hooks must be understood by a beginner in 2 seconds; never ask about code not yet taught.
+- **Every episode has a real-world analogy** (we're teaching the foundations of coding): an everyday
+  situation that maps one-to-one onto the code, shown right after the reveal. The content check
+  fails an episode without one.
 - Consistent brand, varied scenes: rotate archetypes, openings and endings.
 - Render once, publish once, then evaluate. Never delete and repost to fix low reach.
 - At least 5 hours between posts.

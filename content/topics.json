@@ -739,36 +739,33 @@
     "vo_answer": "No!"
    },
    {
+    "type": "analogy",
+    "title": "THE CONCERT DOOR",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "check",
+      "label": "{c:Age 18?}\nyes"
+     },
+     {
+      "icon": "cross",
+      "label": "{o:Ticket?}\nno"
+     }
+    ],
+    "vo": "Think of a concert door. The guard checks two things: are you eighteen, and do you have a ticket? Miss either one, and you're not getting in."
+   },
+   {
     "type": "eval",
     "kicker": "WHY NO?",
-    "step_gap": 2.6,
+    "step_gap": 2.2,
     "steps": [
      "age >= 18  → True",
      "ticket     → False",
-     "True and False → False"
+     "True and False → False",
+     "False → else → NO"
     ],
     "note": "{c:and} needs {o:both} to be True.",
-    "vo": "Age is eighteen, so the first check is True. Ticket is False. And the word and needs both checks to be True. True and False gives False."
-   },
-   {
-    "type": "code",
-    "label": "door.py",
-    "lines": [
-     "age = 18",
-     "ticket = False",
-     "",
-     "if age >= 18 and ticket:",
-     "    print(\"YES\")",
-     "else:",
-     "    print(\"NO\")"
-    ],
-    "active": [
-     5,
-     6
-    ],
-    "note": "The if is {o:False}, so the else runs.",
-    "vo": "The if check is False, so the code skips it and runs the else block. That's why it prints No.",
-    "instant": true
+    "vo": "The code is that guard. Age is eighteen, so the first check is True. Ticket is False. The word and needs both to be True, so the if fails, and the else prints No."
    },
    {
     "type": "compare",
@@ -784,7 +781,7 @@
      "color": "o"
     },
     "sub": "With {o:or}, it prints {c:YES}.",
-    "vo": "Swap it for the word or, and the answer flips to Yes. The word or needs just one check to be True."
+    "vo": "Swap it for the word or, and the guard needs only one of the two. Age is True, so now it prints Yes."
    },
    {
     "type": "statement",
@@ -866,8 +863,10 @@
      }
     }
    ],
-   "scenes_plan": "run (code + '3 SECONDS. YES OR NO?' + countdown, prints NO) → eval: True, False, True and False = False → code: the else block runs → compare AND vs OR → contrast card",
-   "user_note": "21 Nov: the user found the ticket question too much like a classroom question and chose the 3-second challenge: challenge first, teach after the prediction."
+   "scenes_plan": "run (3-second YES/NO challenge, prints NO) → analogy: concert door, age yes, ticket no → eval: True, False, True and False = False, else → compare AND vs OR → contrast card",
+   "user_note": "21 Nov: the user found the ticket question too much like a classroom question and chose the 3-second challenge: challenge first, teach after the prediction.",
+   "analogy": "A guard at a concert door checks your age and your ticket; miss either one and you're turned away.",
+   "analogy_maps": "guard = the if; age check = age >= 18; ticket check = ticket; needs both = and; turned away = the else prints NO"
   }
  },
  {
@@ -900,6 +899,16 @@
     "vo_answer": "Three! One line for each kid in the list."
    },
    {
+    "type": "chars",
+    "kicker": "{o:REAL LIFE}",
+    "title": "DEALING CARDS",
+    "chars": "ABS",
+    "index": false,
+    "item_gap": 0.8,
+    "note": "One card for {c:each} kid. Then stop.",
+    "vo": "It's like dealing cards. One card for Ana, one for Bo, one for Sam. When every kid has one, you stop."
+   },
+   {
     "type": "run",
     "label": "cards.py",
     "run_at": 0.9,
@@ -921,7 +930,7 @@
      "Card for Sam"
     ],
     "note": "The loop runs {c:once} for each item.",
-    "vo": "Here's why. A for loop takes the items one by one. Ana, then Bo, then Sam. Each time, it runs the print line once."
+    "vo": "The for loop does exactly that. It takes the kids one by one, and runs the print line once for each."
    },
    {
     "type": "run",
@@ -1006,7 +1015,9 @@
      }
     }
    ],
-   "scenes_plan": "quiz (code + question + countdown, loop lines light up) → run: output appears line by line → run: append a 4th kid, 4 lines → series card"
+   "scenes_plan": "quiz (code + 'How many lines?' + countdown) → chars: dealing cards A, B, S → run: output line by line → run: append a 4th kid → series card",
+   "analogy": "Dealing one card to each kid at the table.",
+   "analogy_maps": "kids at the table = the list; one card each = one run of the print line; stop when everyone has one = the loop ends when the list runs out"
   }
  },
  {
@@ -1055,18 +1066,6 @@
     "vo_answer": "One hundred! There's no stop command. The loop stops by itself."
    },
    {
-    "type": "eval",
-    "kicker": "UNDER THE HOOD",
-    "step_gap": 1.2,
-    "steps": [
-     "96 < 100 → True → charge",
-     "99 < 100 → True → charge",
-     "100 < 100 → False → stop"
-    ],
-    "note": "It checks {c:before} every round.",
-    "vo": "Before every round, the loop asks: is the battery below one hundred? True, it charges once more. At one hundred, the answer is False, so it stops."
-   },
-   {
     "type": "analogy",
     "title": "STIRRING SOUP",
     "fork_icon": "question",
@@ -1080,7 +1079,19 @@
       "label": "{c:Boiling}\nstop"
      }
     ],
-    "vo": "You do this in real life too. You keep stirring while the soup isn't boiling. You never count the stirs."
+    "vo": "It's like stirring soup. You keep stirring while it isn't boiling. You don't count the stirs. You just keep checking the pot."
+   },
+   {
+    "type": "eval",
+    "kicker": "UNDER THE HOOD",
+    "step_gap": 1.2,
+    "steps": [
+     "96 < 100 → True → charge",
+     "99 < 100 → True → charge",
+     "100 < 100 → False → stop"
+    ],
+    "note": "It checks {c:before} every round.",
+    "vo": "The code checks the same way. Before every round, it asks: is the battery below one hundred? True, it charges once more. At one hundred, the answer is False, so it stops."
    },
    {
     "type": "statement",
@@ -1141,7 +1152,9 @@
     }
    ],
    "override_note": "The code-trap hook is saved for EP26 (infinite loops).",
-   "scenes_plan": "run with a battery meter (question + countdown, 97 98 99 100, STOPS AT 100) → eval: each check True/False → analogy: stirring soup → takeaway card"
+   "scenes_plan": "run with battery meter (countdown, 97 98 99 100, STOPS AT 100) → analogy: stirring soup → eval: each check → takeaway card",
+   "analogy": "Stirring soup while it isn't boiling yet, checking the pot each time.",
+   "analogy_maps": "checking the pot = checking battery < 100; one stir = one run of the loop body; boiling = the condition becomes False, so you stop"
   }
  }
 ]
