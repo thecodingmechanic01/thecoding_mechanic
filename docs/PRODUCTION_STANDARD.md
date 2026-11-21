@@ -9,18 +9,22 @@ The standard works together with `CLAUDE.md` (Rule 1: every line understandable 
 
 ---
 
-## 1. The framework (about 35 to 45 s; the concept decides the pacing)
+## 1. The framework (about 60 s of real teaching; the concept decides the pacing)
 
 | Time | Beat | Job |
 |---|---|---|
 | 0 to 3 s | **Hook** | Interrupt the scroll and open a curiosity gap. |
-| 3 to 8 s | **Challenge / problem** | Give the viewer something to predict, solve or understand. |
-| 8 to 15 s | **Reveal + real-world analogy** | Show what actually happens, then the everyday picture of it. |
-| 15 to 25 s | **Explanation** | Why it happens in the code, visually, step by step. |
-| 25 to 35 s | **Application** | Connect it to code, a real situation, or a second example. |
-| 35 to 45 s | **Payoff** | One memorable takeaway and a satisfying ending. |
+| 3 to 10 s | **Challenge + 5-second countdown** | Something to predict; 5 seconds to think. |
+| 10 to 20 s | **Reveal + real-world analogy** | What actually happens, then the everyday picture of it. |
+| 20 to 32 s | **Explanation** | Why it happens in the code, visually, step by step. |
+| 32 to 45 s | **Application** | Where they'll use it: a real program (login, playlist, game). |
+| 45 to 55 s | **Common mistake or second layer** | The bug beginners hit, or one more useful twist. |
+| 55 to 65 s | **Payoff** | One memorable takeaway and a satisfying ending. |
 
-Hard limits: 25 to 50 s (QA fails outside that from EP22 on).
+Length: **at least a minute of valuable content**, 55 to 90 s (QA fails outside that from EP22 on).
+Every second has to teach: length comes from more value (application, a mistake, a second example),
+never from padding. (21 Nov: the user found the 42 to 46 s reels too thin. Reels had shrunk from
+about 60 s through the 19 Nov cut to 30 to 45 s and the 20 to 30 s plan.)
 
 ### The real-world analogy is required (21 Nov)
 We are teaching the foundations of coding to beginners, so **every episode has a real-world
@@ -62,6 +66,11 @@ first. Don't begin by teaching: challenge the viewer, and teach only after they'
 prediction. A real-life question that the viewer answers instantly has no tension: it reads like a
 classroom question (EP22's first "18 but no ticket" hook was dropped for this reason). Score
 hooks on what makes people stop scrolling, not only on whether the lesson is correct.
+
+**The spoken hook line must sound inviting, not like an instruction.** "3 seconds. Yes or no?"
+felt flat (21 Nov). Give the viewer a reason to care first: stakes ("One small word decides
+this."), a twist ("Most people get this wrong."), or a promise ("This loop has a secret."). Then the
+question. The thinking countdown is 5 seconds, shown on screen; don't announce it as the hook.
 
 **Rotation:** an episode can't use the same archetype as either of the two episodes before it, and
 its opening scene type must differ from the previous episode's (so the template never shows).
@@ -133,10 +142,11 @@ matching the narration.
 |---|---|
 | 0 to 2 s | Stop the scroll |
 | 2 to 5 s | Establish curiosity |
-| 5 to 10 s | Keep the question open, but make progress |
-| 10 to 20 s | A meaningful reveal |
-| 20 to 30 s | Explanation or one more interesting layer |
-| 30 to 40 s | The payoff |
+| 5 to 10 s | 5 seconds to think: the question stays open |
+| 10 to 20 s | A meaningful reveal, then the real-world picture |
+| 20 to 45 s | Explanation, then where they'll use it |
+| 45 to 55 s | One more layer: a mistake or a twist |
+| 55 to 65 s | The payoff |
 | last seconds | A satisfying close |
 
 **Don't:** greet; repeat the hook in the explanation; leave a scene unchanged with no purpose; show

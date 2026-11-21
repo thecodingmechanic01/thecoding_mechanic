@@ -195,3 +195,9 @@ The user set a permanent standard for every reel (docs/PRODUCTION_STANDARD.md) a
 EP22 to EP24 were rebuilt under it with three different hook archetypes (real-world, prediction,
 visual-transformation), three different openings (ask, quiz, run with a battery meter) and three
 different endings (contrast, series, takeaway). 37 to 44 s.
+
+**Amended (21 Nov):** reels had shrunk from about 60 s (EP15 to EP21) to 42 to 46 s through the
+19 Nov cut, the 20 to 30 s plan and the 45/50 s caps. The user wants at least a minute of valuable
+content. From EP22: 55 to 90 s, every reel adds where you'd use it and a common mistake or second
+layer, the thinking countdown is 5 s, and the spoken hook gives a reason to care instead of
+announcing the countdown. EP22 77.5 s, EP23 68.1 s, EP24 68.1 s.

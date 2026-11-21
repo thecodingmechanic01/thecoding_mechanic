@@ -37,7 +37,7 @@ python3 scripts/setup_account.py --check.
    Python to confirm what the narration says they print.
 3) ADD new episodes if fewer than 4 unposted remain: take the next topics from docs/PLAN_NEXT_10.md
    and follow docs/PRODUCTION_STANDARD.md section 10: write the brief first (three hooks, different
-   archetypes, scored, and the real-world analogy with what maps to what), then the scenes, 25-50 s, every line in simple words (CLAUDE.md,
+   archetypes, scored, and the real-world analogy with what maps to what), then the scenes, about a minute (55-90 s): application + a mistake or second layer, every line in simple words (CLAUDE.md,
    content/voice.md). Code lines 26 characters or fewer. pipeline/lint_content.py and QA must pass.
    Move the plan forward so it always holds 10 episodes.
 4) Schedule the next run of this same message for the next posting time (posting_times_utc in

@@ -713,7 +713,7 @@
    {
     "type": "run",
     "open": true,
-    "kicker": "3 SECONDS. {c:YES} OR {o:NO}?",
+    "kicker": "{c:YES} OR {o:NO}?",
     "label": "door.py",
     "countdown": true,
     "out_gap": 0.8,
@@ -735,8 +735,8 @@
      "NO"
     ],
     "stamp": "{o:NO.}",
-    "vo": "Three seconds. Yes, or no?",
-    "vo_answer": "No!"
+    "vo": "One small word decides who gets in. Read the code. Will it print yes, or no?",
+    "vo_answer": "No! Here's why."
    },
    {
     "type": "analogy",
@@ -784,6 +784,43 @@
     "vo": "Swap it for the word or, and the guard needs only one of the two. Age is True, so now it prints Yes."
    },
    {
+    "type": "code",
+    "label": "real_life.py",
+    "lines": [
+     "# Login: both needed",
+     "if password_ok and code_ok:",
+     "    print(\"Welcome\")",
+     "",
+     "# Discount: one is enough",
+     "if member or coupon:",
+     "    print(\"10% off\")"
+    ],
+    "active": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "note": "You'll write these {c:all the time}.",
+    "vo": "You'll use this all the time. A login needs the right password and the right phone code, so it uses and. A discount works if you're a member or you have a coupon, so it uses or."
+   },
+   {
+    "type": "code",
+    "label": "mistake.py",
+    "lines": [
+     "# wrong",
+     "if x > 5 and < 10:",
+     "",
+     "# right",
+     "if x > 5 and x < 10:"
+    ],
+    "active": [
+     4
+    ],
+    "note": "Each side needs its {c:own} full check.",
+    "vo": "And a classic beginner mistake: if x is greater than five and less than ten. The code can't fill in the missing x. Each side of the word and needs its own full check."
+   },
+   {
     "type": "statement",
     "title": [
      "{c:AND} NEEDS BOTH.",
@@ -793,7 +830,7 @@
     "vo": "The word and needs both. The word or needs just one."
    }
   ],
-  "caption": "3 seconds. Will this code print YES or NO? 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both checks are True\n→ OR is True when at least one check is True\n→ swap one word and the answer flips\n\nQuick check: age = 15, ticket = True, using AND. YES or NO? Comment your answer.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie",
+  "caption": "One small word decides who gets in. Will this code print YES or NO? 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both checks are True\n→ OR is True when at least one check is True\n→ where you'll use them, and the mistake most beginners make\n\nQuick check: age = 15, ticket = True, using AND. YES or NO? Comment your answer.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie",
   "brief": {
    "cluster": "Logic",
    "objective": "The word and needs both checks to be True; the word or needs only one.",
@@ -807,7 +844,7 @@
    "silent_first_frame": "Yes: the code and '3 SECONDS. YES OR NO?' are on screen as text.",
    "hooks": [
     {
-     "line": "3 seconds. Will this code print YES or NO?",
+     "line": "One small word decides who gets in. Will this code print YES or NO?",
      "archetype": "challenge",
      "scores": {
       "stop": 5,
@@ -863,10 +900,12 @@
      }
     }
    ],
-   "scenes_plan": "run (3-second YES/NO challenge, prints NO) → analogy: concert door, age yes, ticket no → eval: True, False, True and False = False, else → compare AND vs OR → contrast card",
+   "scenes_plan": "run (YES or NO? + 5 s countdown, prints NO) → concert door → why no → AND vs OR → login and discount code → the 'x > 5 and < 10' mistake → contrast card",
    "user_note": "21 Nov: the user found the ticket question too much like a classroom question and chose the 3-second challenge: challenge first, teach after the prediction.",
    "analogy": "A guard at a concert door checks your age and your ticket; miss either one and you're turned away.",
-   "analogy_maps": "guard = the if; age check = age >= 18; ticket check = ticket; needs both = and; turned away = the else prints NO"
+   "analogy_maps": "guard = the if; age check = age >= 18; ticket check = ticket; needs both = and; turned away = the else prints NO",
+   "application": "Login (password and phone code) uses and; a discount (member or coupon) uses or.",
+   "extra_layer": "Common mistake: 'x > 5 and < 10'. Each side of and needs its own full check."
   }
  },
  {
@@ -895,7 +934,7 @@
     ],
     "question": "How many lines will this print?",
     "answer": "{o:3 lines}. One for each kid.",
-    "vo": "Two lines of code. How many lines will this print? Guess before the timer ends.",
+    "vo": "Just two lines of code. So how many lines will it print? Take a guess.",
     "vo_answer": "Three! One line for each kid in the list."
    },
    {
@@ -958,6 +997,51 @@
     "vo": "Add a fourth kid, and it prints four lines. You didn't write a single new print."
    },
    {
+    "type": "run",
+    "label": "cards.py",
+    "run_at": 1.0,
+    "out_gap": 0.9,
+    "rows": 4,
+    "lines": [
+     "kids = [\"Ana\",\"Bo\",\"Sam\"]",
+     "",
+     "for kid in kids:",
+     "    print(\"Card for\", kid)",
+     "print(\"Done!\")"
+    ],
+    "active": [
+     4
+    ],
+    "output": [
+     "Card for Ana",
+     "Card for Bo",
+     "Card for Sam",
+     "Done!"
+    ],
+    "stamp": "{c:Done!} prints once.",
+    "vo": "Now watch the spacing. Only the lines pushed in under the loop repeat. The last line isn't pushed in, so Done prints just once, after the loop."
+   },
+   {
+    "type": "code",
+    "label": "real_life.py",
+    "lines": [
+     "# Where you'll use it",
+     "for song in playlist:",
+     "    play(song)",
+     "",
+     "for friend in friends:",
+     "    send(friend)"
+    ],
+    "active": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "note": "One loop, {c:any} number of items.",
+    "vo": "You'll use this everywhere. Play every song in a playlist. Send a message to every friend. One loop works for three items, or three thousand."
+   },
+   {
     "type": "statement",
     "title": [
      "ONCE FOR",
@@ -967,7 +1051,7 @@
     "vo": "A for loop runs once for each item. Next, a loop that keeps going until something changes."
    }
   ],
-  "caption": "Two lines of code. How many lines will this print? 🃏\n\nThe for loop, explained:\n→ it runs its code once for each item in a list\n→ 3 items means 3 runs\n→ add an item and it runs once more, with no new code\n\nQuick check: 5 kids in the list. How many cards get printed? Comment your answer.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie",
+  "caption": "Just two lines of code. So how many lines will it print? 🃏\n\nThe for loop, explained:\n→ it runs its code once for each item in a list\n→ only the lines pushed in under the loop repeat\n→ one loop works for 3 items or 3,000\n\nQuick check: 5 kids in the list. How many cards get printed? Comment your answer.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie",
   "brief": {
    "cluster": "Loops",
    "objective": "A for loop runs its code once for each item in a list.",
@@ -981,7 +1065,7 @@
    "silent_first_frame": "Yes: the code card and the question are on screen as text.",
    "hooks": [
     {
-     "line": "Two lines of code. How many lines will this print?",
+     "line": "Just two lines of code. So how many lines will it print?",
      "archetype": "prediction",
      "scores": {
       "stop": 4,
@@ -1015,9 +1099,11 @@
      }
     }
    ],
-   "scenes_plan": "quiz (code + 'How many lines?' + countdown) → chars: dealing cards A, B, S → run: output line by line → run: append a 4th kid → series card",
+   "scenes_plan": "quiz (code + 'How many lines?' + 5 s countdown) → dealing cards → output line by line → add a 4th kid → indentation: Done! prints once → playlist and friends → series card",
    "analogy": "Dealing one card to each kid at the table.",
-   "analogy_maps": "kids at the table = the list; one card each = one run of the print line; stop when everyone has one = the loop ends when the list runs out"
+   "analogy_maps": "kids at the table = the list; one card each = one run of the print line; stop when everyone has one = the loop ends when the list runs out",
+   "application": "Playing every song in a playlist; sending a message to every friend.",
+   "extra_layer": "Indentation: only the lines pushed in under the loop repeat; Done! prints once."
   }
  },
  {
@@ -1062,8 +1148,8 @@
      "start": 96
     },
     "stamp": "{c:STOPS AT 100}",
-    "vo": "The battery is at ninety six. Watch this while loop charge it. Where does it stop?",
-    "vo_answer": "One hundred! There's no stop command. The loop stops by itself."
+    "vo": "This code has no stop button. So where does the charging stop?",
+    "vo_answer": "One hundred! The loop stops by itself."
    },
    {
     "type": "analogy",
@@ -1094,6 +1180,49 @@
     "vo": "The code checks the same way. Before every round, it asks: is the battery below one hundred? True, it charges once more. At one hundred, the answer is False, so it stops."
    },
    {
+    "type": "run",
+    "label": "charge.py",
+    "run_at": 1.2,
+    "out_gap": 0.35,
+    "rows": 4,
+    "forever": true,
+    "lines": [
+     "battery = 96",
+     "while battery < 100:",
+     "    print(battery)"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "output": [
+     "96"
+    ],
+    "stamp": "{o:NEVER STOPS}",
+    "vo": "Now the classic mistake. Delete the line that adds one. The battery stays at ninety six, the check is always True, and the loop never stops."
+   },
+   {
+    "type": "code",
+    "label": "real_life.py",
+    "lines": [
+     "# Game: keep playing",
+     "while lives > 0:",
+     "    play_round()",
+     "",
+     "# Phone: keep asking",
+     "while pin != 1234:",
+     "    pin = ask()"
+    ],
+    "active": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "note": "Use it when you {c:don't know} how many rounds.",
+    "vo": "Use a while loop when you don't know how many rounds it takes. A game keeps going while you have lives left. A phone keeps asking while the pin is wrong."
+   },
+   {
     "type": "statement",
     "title": [
      "REPEAT WHILE",
@@ -1103,21 +1232,21 @@
     "vo": "A while loop repeats while its condition is True, and stops the moment it's False."
    }
   ],
-  "caption": "The battery is at 96. There's no stop command. So where does this loop stop? 🔋\n\nThe while loop, explained:\n→ it checks its condition before every round\n→ it repeats while the condition is True\n→ it stops the moment the condition is False\n\nQuick check: start the battery at 100. How many times does it charge? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
+  "caption": "This code has no stop button. So where does the charging stop? 🔋\n\nThe while loop, explained:\n→ it checks its condition before every round\n→ it repeats while the condition is True\n→ forget to change the value, and it never stops\n\nQuick check: start the battery at 100. How many times does it charge? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
   "brief": {
    "cluster": "Loops",
    "objective": "A while loop repeats while its condition is True, checks before every round, and stops when it's False.",
    "payoff": "A while loop keeps going until its condition becomes False.",
    "archetype": "visual-transformation",
    "ending": "takeaway",
-   "curiosity_gap": "There's no stop command in the code. Where will it stop, and why?",
+   "curiosity_gap": "There's no stop button in the code. Where will it stop, and why?",
    "viewer_wants": "To see the battery fill and where it stops.",
    "answered_in_video": "Yes: the battery stops at 100 at about 12 s, then each check is shown.",
    "works_standalone": "Yes: everyone knows a charging battery.",
    "silent_first_frame": "Yes: code, question and a battery bar are on screen.",
    "hooks": [
     {
-     "line": "Watch this code charge the battery. Where does it stop?",
+     "line": "This code has no stop button. So where does the charging stop?",
      "archetype": "visual-transformation",
      "scores": {
       "stop": 5,
@@ -1152,9 +1281,11 @@
     }
    ],
    "override_note": "The code-trap hook is saved for EP26 (infinite loops).",
-   "scenes_plan": "run with battery meter (countdown, 97 98 99 100, STOPS AT 100) → analogy: stirring soup → eval: each check → takeaway card",
+   "scenes_plan": "run with battery meter (5 s countdown, 97 98 99 100) → stirring soup → each check → mistake: no +1, never stops → game and pin examples → takeaway card",
    "analogy": "Stirring soup while it isn't boiling yet, checking the pot each time.",
-   "analogy_maps": "checking the pot = checking battery < 100; one stir = one run of the loop body; boiling = the condition becomes False, so you stop"
+   "analogy_maps": "checking the pot = checking battery < 100; one stir = one run of the loop body; boiling = the condition becomes False, so you stop",
+   "application": "A game loop (while lives > 0) and a phone asking for a pin until it's right.",
+   "extra_layer": "Common mistake: forget the line that changes the battery, and the loop never stops."
   }
  }
 ]
