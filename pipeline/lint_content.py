@@ -146,6 +146,11 @@ def standard(ep, eps):
         p.append("the hook announces the countdown ('3 seconds...'): give a reason to care first (section 2)")
     for k in ("analogy", "analogy_maps"):
         if not b.get(k): p.append(f"brief.{k} missing (every episode needs a real-world analogy)")
+    # a countdown means "guess": only fair if a beginner can work it out without the new concept
+    s0 = ep["scenes"][0]
+    if (s0["type"] in ("quiz", "ask") or s0.get("countdown")) and not b.get("guessable_because"):
+        p.append("the opening asks for a guess with a countdown: add brief.guessable_because (how a "
+                 "beginner works it out without the new concept), or show the result first and ask how")
     real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask") or s.get("real_life")]
     if not real: p.append("no real-world analogy scene (analogy, chars, ask, or real_life: true)")
     elif real[0] > 2: p.append("the real-world analogy must come within the first three scenes")

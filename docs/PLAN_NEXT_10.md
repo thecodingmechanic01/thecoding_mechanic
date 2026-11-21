@@ -12,7 +12,7 @@ Order follows the series order in `CLAUDE.md` (the user decides it). Topics afte
 |---|---|---|---|---|---|---|---|---|
 | 22 | Logic | and / or | AND needs both checks, OR needs one | challenge | "3 seconds. Will this code print YES or NO?" | A guard at a concert door checks age and ticket | `run` + countdown | contrast |
 | 23 | Loops | for loop | It runs once for each item | prediction | "Two lines of code. How many lines will this print?" | Dealing one card to each kid at the table | `quiz` | series |
-| 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge the battery. Where does it stop?" | Stirring soup while it isn't boiling yet | `run` + meter | takeaway |
+| 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge a phone. It stops at exactly 100. How does it know?" | Stirring soup while it isn't boiling yet | `run` + meter, result first (no countdown) | takeaway |
 | 25 | Loops | break and continue | break leaves the loop, continue skips one round | comparison | "These two loops differ by one word. One stops, one skips." | Eating cookies from a box: you're full, stop (break); a burnt one, skip it (continue) | `compare` | challenge |
 | 26 | Loops | infinite loops | Something inside must make the condition False | code-trap | "This loop looks fine. It never ends." | Waiting at a bus stop for a cancelled bus: nothing changes, so you wait forever | `run` (forever) | application |
 | 27 | Functions | why functions exist | Write it once, call it many times; fix a bug in one place | mistake | "Most beginners copy the same code 5 times. Then they find a bug." | A recipe card: write it once, cook it any time | `code` | contrast |
@@ -32,7 +32,9 @@ conditions). EP22 covers and/or only. If added, renumber the unposted episodes a
 
 ## What we're testing over these 10
 - Which archetypes stop the scroll best: compare skip rate and 3-second hold per archetype.
-- Whether a countdown (EP22 to EP24) holds viewers longer than an instant reveal (EP25 onward).
+- Guess questions with a 5 s countdown (EP22: answerable from everyday logic) vs curiosity hooks that
+  show the result first (EP24 onward). EP23's countdown asked about a concept not yet taught: a
+  mistake we don't repeat (docs/DECISIONS.md).
 - Challenge-first vs real-life-first openings (EP22 vs EP30).
 - Whether challenge endings (EP25, EP30) get more comments than takeaway or contrast endings.
 - Whether a series ending (EP23, EP31) brings more follows.

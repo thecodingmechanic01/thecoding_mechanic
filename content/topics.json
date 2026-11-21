@@ -1136,7 +1136,6 @@
     "open": true,
     "kicker": "{c:WHILE LOOP}",
     "label": "charge.py",
-    "countdown": true,
     "out_gap": 0.8,
     "rows": 4,
     "lines": [
@@ -1156,7 +1155,7 @@
      "99",
      "100"
     ],
-    "question": "Where does it stop charging?",
+    "question": "Watch the battery.",
     "meter": {
      "min": 0,
      "max": 100,
@@ -1164,8 +1163,10 @@
      "start": 96
     },
     "stamp": "{c:STOPS AT 100}",
-    "vo": "This code has no stop button. So where does the charging stop?",
-    "vo_answer": "One hundred! The loop stops by itself."
+    "vo": "Watch these three lines of code charge a phone.",
+    "vo_answer": "It stopped at exactly one hundred. Nobody pressed stop. So how did the code know when to stop?",
+    "run_at": 1.0,
+    "note": "So how did it {o:know} when to stop?"
    },
    {
     "type": "analogy",
@@ -1248,21 +1249,21 @@
     "vo": "A while loop repeats while its condition is True, and stops the moment it's False."
    }
   ],
-  "caption": "This code has no stop button. So where does the charging stop? 🔋\n\nThe while loop, explained:\n→ it checks its condition before every round\n→ it repeats while the condition is True\n→ forget to change the value, and it never stops\n\nQuick check: start the battery at 100. How many times does it charge? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
+  "caption": "This code charges a phone and stops at exactly 100. Nobody pressed stop. How does it know? 🔋\n\nThe while loop, explained:\n→ it checks its condition before every round\n→ it repeats while the condition is True\n→ forget to change the value, and it never stops\n\nQuick check: start the battery at 100. How many times does it charge? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
   "brief": {
    "cluster": "Loops",
    "objective": "A while loop repeats while its condition is True, checks before every round, and stops when it's False.",
    "payoff": "A while loop keeps going until its condition becomes False.",
    "archetype": "visual-transformation",
    "ending": "takeaway",
-   "curiosity_gap": "There's no stop button in the code. Where will it stop, and why?",
-   "viewer_wants": "To see the battery fill and where it stops.",
-   "answered_in_video": "Yes: the battery stops at 100 at about 12 s, then each check is shown.",
+   "curiosity_gap": "The code stops at exactly 100 and nobody pressed stop. How did it know?",
+   "viewer_wants": "To find out how the code knew when to stop.",
+   "answered_in_video": "Yes: the soup analogy, then each check (96 < 100 True … 100 < 100 False).",
    "works_standalone": "Yes: everyone knows a charging battery.",
-   "silent_first_frame": "Yes: code, question and a battery bar are on screen.",
+   "silent_first_frame": "Yes: the code, 'Watch the battery.' and the battery bar starts filling within a second.",
    "hooks": [
     {
-     "line": "This code has no stop button. So where does the charging stop?",
+     "line": "Watch this code charge a phone. It stops at exactly 100. How does it know?",
      "archetype": "visual-transformation",
      "scores": {
       "stop": 5,
@@ -1297,11 +1298,12 @@
     }
    ],
    "override_note": "The code-trap hook is saved for EP26 (infinite loops).",
-   "scenes_plan": "run with battery meter (5 s countdown, 97 98 99 100) → stirring soup → each check → mistake: no +1, never stops → game and pin examples → takeaway card",
+   "scenes_plan": "run with battery meter (charges right away, stops at 100, then 'how did it know?') → stirring soup → each check → mistake: no +1, never stops → game and pin examples → takeaway card",
    "analogy": "Stirring soup while it isn't boiling yet, checking the pot each time.",
    "analogy_maps": "checking the pot = checking battery < 100; one stir = one run of the loop body; boiling = the condition becomes False, so you stop",
    "application": "A game loop (while lives > 0) and a phone asking for a pin until it's right.",
-   "extra_layer": "Common mistake: forget the line that changes the battery, and the loop never stops."
+   "extra_layer": "Common mistake: forget the line that changes the battery, and the loop never stops.",
+   "question_kind": "curiosity: shows the result first; a beginner can't predict a while loop yet, so no countdown"
   }
  }
 ]
