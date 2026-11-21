@@ -15,10 +15,10 @@ Last cleaned up: 21 Nov 2026.
 |---|---|---|
 | Understandable | A beginner understands every line the first time they hear it. Simple, everyday words. | `CLAUDE.md` Rule 1 |
 | Scope | Teach coding concepts, not the Python language. Python-style code only because it's easiest to read. No #python hashtags. | `content/voice.md` "Scope" |
-| Format | Hook → challenge with a **5-second countdown** → reveal → **real-world analogy** → explanation → where you'd use it → a common mistake or second layer → payoff. | `docs/PRODUCTION_STANDARD.md` §1 |
+| Format | Hook → challenge or curiosity question (a **5-second countdown** only on a question a beginner can work out) → reveal → **real-world analogy** → explanation → where you'd use it → a common mistake or second layer → payoff. | `docs/PRODUCTION_STANDARD.md` §1 |
 | Length | **About a minute of real teaching: 55 to 90 s** (QA enforces from EP22). Length comes from value, never padding. | `PRODUCTION_STANDARD.md` §1 |
 | Hooks | Challenge, code trap, surprising output or prediction first. Never start with an explanation, a definition, "In programming…", "Today…", or by announcing the countdown ("3 seconds…"). The spoken hook gives a reason to care. Three scored candidates of different archetypes per episode. | `PRODUCTION_STANDARD.md` §2–3 |
-| Clarity of hooks | A beginner understands the hook in 2 seconds. Never ask about code not yet taught; code in a hook must read like plain English. | `PRODUCTION_STANDARD.md` §2 |
+| Clarity of hooks | A beginner understands the hook in 2 seconds, and someone who has never heard of the concept can have a go at it. Guess questions (with a countdown) only from everyday logic or earlier episodes; for a new concept, show the surprising result first and ask how. | `PRODUCTION_STANDARD.md` §2 |
 | Analogy | **Every episode has a real-world analogy**, right after the reveal, mapping one-to-one onto the code. | `PRODUCTION_STANDARD.md` §1 |
 | Variety | Rotate hook archetypes (no repeat within 2 episodes), opening scene type and ending type (no repeat from the previous episode). Consistent brand, varied scenes. | `PRODUCTION_STANDARD.md` §2, §4 |
 | Endings | Part of the lesson (takeaway, contrast, challenge, application, series). No "follow for more", no forced call to action. | `PRODUCTION_STANDARD.md` §7 |
@@ -66,6 +66,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 21 Nov | Ask viewers to guess only what they can work out without the new concept (everyday logic, earlier episodes). For a new concept, show the result first and ask how or why, with no countdown. `brief.guessable_because` required when the opening has a countdown | **current** | EP23 asked beginners to predict a for loop's output before teaching what a for loop is |
 | 21 Nov | About a minute of real teaching (55 to 90 s); every reel adds where you'd use it and a common mistake or second layer; 5-second countdown; spoken hook gives a reason to care, never announces the countdown | **current** | Reels had shrunk to 42 to 46 s and felt thin; "3 seconds, yes or no?" wasn't attractive |
 | 21 Nov | Every episode has a real-world analogy, right after the reveal | **current** | We're building foundations; it has to be easy |
 | 21 Nov | Hook preference: challenge, code trap, surprise, prediction. Teach only after the viewer predicts. EP22 opens on a code challenge | **current** | The real-life ticket question read like a classroom question, no tension |

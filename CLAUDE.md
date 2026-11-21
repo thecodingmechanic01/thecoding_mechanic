@@ -19,8 +19,10 @@ A beginner must understand every line the first time they hear it.
 
 ## How every reel is made (from EP22)
 **[docs/PRODUCTION_STANDARD.md](docs/PRODUCTION_STANDARD.md)** is permanent. In short:
-- **Structure:** hook → challenge with a 5-second countdown → reveal → **real-world analogy** →
+- **Structure:** hook → challenge or curiosity question → reveal → **real-world analogy** →
   explanation → where you'd use it → a common mistake or second layer → payoff.
+- **Fair questions:** ask viewers to guess (with a 5-second countdown) only what they can work out
+  without the new concept. For a new concept, show the surprising result first and ask how.
 - **Length:** about a minute of real teaching, 55 to 90 s. Never padding.
 - **Hooks:** challenge, code trap, surprising output or prediction. Never an explanation, a
   definition, "In programming…", "Today…", or "3 seconds…" as the opening. Three scored candidates

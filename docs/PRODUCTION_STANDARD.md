@@ -14,7 +14,7 @@ The standard works together with `CLAUDE.md` (Rule 1: every line understandable 
 | Time | Beat | Job |
 |---|---|---|
 | 0 to 3 s | **Hook** | Interrupt the scroll and open a curiosity gap. |
-| 3 to 10 s | **Challenge + 5-second countdown** | Something to predict; 5 seconds to think. |
+| 3 to 10 s | **Challenge or curiosity question** | A guess question with a 5-second countdown only if a beginner can work it out without the new concept; otherwise show the surprising result and ask how (section 2). |
 | 10 to 20 s | **Reveal + real-world analogy** | What actually happens, then the everyday picture of it. |
 | 20 to 32 s | **Explanation** | Why it happens in the code, visually, step by step. |
 | 32 to 45 s | **Application** | Where they'll use it: a real program (login, playlist, game). |
@@ -49,7 +49,7 @@ uses up the first seconds. The content check rejects these openers.
 
 | Archetype | Formula | Example |
 |---|---|---|
-| `prediction` | Predict the output | "How many lines will this print?" |
+| `prediction` | Predict the output, only from knowledge the viewer already has | "Two lines of code. YES or NO?" (everyday meaning of a word, or an earlier episode) |
 | `code-trap` | Code looks right, something unexpected happens | "This loop looks fine. It never ends." |
 | `challenge` | A short task | "You have 3 seconds. Which line runs?" |
 | `surprise` | An unexpected outcome | "Python just turned 10 into False. How?" |
@@ -82,8 +82,18 @@ its opening scene type must differ from the previous episode's (so the template 
 5. Is the first frame interesting with the sound off?
 
 **And it passes our clarity rule:** a beginner must understand the question the first
-time they see it. A code question is fine only when the code reads like plain English
-(`for kid in kids:`) or the reel teaches it before asking. Never ask about something not yet taught.
+time they see it, and **a viewer who has never heard of the concept must be able to have a go at
+the answer.** Code that "reads like plain English" isn't enough when the answer depends on how the
+new concept behaves (EP23 asked "how many lines will this for loop print?" before teaching what a
+for loop does: a beginner can only guess blindly).
+
+**Two kinds of opening question:**
+| Kind | When | How |
+|---|---|---|
+| **Guess question** | The answer can be reasoned from everyday logic or an earlier episode (EP22: "and" means both in plain English, so 18 + no ticket = NO) | Code or situation on screen, the question, a **5-second countdown**, then the reveal. Write in `brief.guessable_because` how a beginner can work it out. |
+| **Curiosity question** | The episode teaches a new behaviour the viewer can't predict yet (a loop, a function, scope) | **Show the surprising result first** (it printed 3 lines; it stopped at exactly 100; it never ends; the answer came out None), then ask *how* or *why*. No countdown: the viewer can't solve it, they want to see it explained. Archetypes: `mystery`, `surprise`, `visual-transformation`, `code-trap`. |
+
+Never put a countdown on a question the viewer has no way to answer.
 
 ## 3. Three hook candidates, scored, before production
 
