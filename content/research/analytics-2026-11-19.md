@@ -103,3 +103,31 @@ Viewers leave in the first 4 to 8 s on every reel (Instagram skip rate 61 to 78%
 22% of length against a 35% target; Switch (opened on a statement) was worst at 6%. Median
 Instagram views for EP16 to EP20: 30. YouTube Shorts is ahead of Instagram (714 vs 399 views for
 EP15 to EP21) and has the only comments. Per-reel numbers: content/research/metrics.csv.
+
+---
+
+# Update, 21 Nov 13:48 UTC
+
+Instagram: 11 followers (up 2 since 20 Nov). EP22 is the first reel in the production-standard
+format (code challenge + 5 s countdown + analogy + application + mistake, 77.5 s).
+
+| Reel | Age | IG views | Reach | Skip rate | Avg watch | Watch % | Likes | Saves | YouTube views |
+|---|---|---|---|---|---|---|---|---|---|
+| EP22 And / Or | 5 h | **561** | **415** | **60%** | **9.7 s** | 12.5% | **12** | **3** | 32 |
+| EP21 = vs == | 22 h | 113 | 70 | 70% | 7.9 s | 13.1% | 3 | 1 | 95 |
+| EP20 Switch | 29 h | 45 | 42 | 81% | 3.3 s | 5.1% | 0 | 0 | 126 |
+| EP19 Else-if | 47 h | 26 | 12 | 63% | 7.9 s | 12.1% | 0 | 0 | 102 |
+| EP18 If / else | 54 h | 126 | 96 | 76% | 7.2 s | 18.0% | 0 | 1 | 120 |
+| EP17 Type conversion | 47 h | 48 | 31 | 74% | 5.9 s | 10.3% | 1 | 0 | 155 |
+| EP16 Booleans | 73 h | 29 | 14 | 76% | 6.1 s | 10.1% | 0 | 0 | 67 |
+| EP15 Strings | 88 h | 134 | 113 | 72% | 6.1 s | 10.4% | 2 | 1 | 199 |
+
+**What it shows**
+1. **EP22 broke out of the test batch in 5 hours:** 561 views is about 3 times the account's best
+   reel ever (189) and 5 times the series median. It's the first reel to get Instagram's second push.
+2. **The hook works better:** the lowest skip rate of the series (60%, against 70 to 81%) and the
+   longest average watch on Instagram (9.7 s). It stood alone in its slot (17 h after EP21).
+3. **Retention through the reel is still the gap:** 9.7 s of 77.5 s is 12.5%, far below the 35%
+   target. More people stop, but most leave around the reveal (about 10 to 12 s in).
+4. **More engagement than any reel so far:** 12 likes and 3 saves; still no comments on Instagram.
+5. One reel, 5 hours old: a strong early signal, not a verdict. Judge at 48 h and at the 26 Nov review.
