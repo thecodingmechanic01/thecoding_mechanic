@@ -27,3 +27,5 @@ Decision 1). Compare slots using short-format reels only; EP15 to EP17 (long for
 **20 Nov:** EP20 (Slot A) went out at 08:31 UTC (worker restart); Slot B moved to 13:35 UTC to keep 5 h spacing.
 
 **20 Nov:** Slot B was missed (no run at 13:35 UTC). EP21 was posted at 15:59 UTC as a catch-up. Leave it out of the slot comparison.
+
+**21 Nov:** EP22 (Slot A) went out at 08:57 UTC instead of 07:17 because the session worker restarted twice. Count it as Slot A, but treat its 24 h number with care. EP22 is the first reel in the production-standard format (77.5 s).
