@@ -42,7 +42,7 @@ APPEAR = .7                   # seconds for one element to settle in
 STAGGER = .5                  # gap between consecutive elements
 TYPE_CPS = 20                 # code typing speed (chars/s)
 TR = .8                       # camera move between scenes
-COUNTDOWN = 3.0               # quiz thinking time
+COUNTDOWN = 5.0               # thinking time before a reveal (21 Nov: the user asked for 5 s)
 
 
 def font_path(name):
@@ -358,7 +358,7 @@ def scene_quiz(L, s, t):
     y1 = draw_code_card(L, s, t, a, dy, None, s["active"], run_p)
     cd_start = rev - COUNTDOWN
     if cd_start <= t < rev:
-        k = t - cd_start; num = 3 - int(k); frac = k - int(k)
+        k = t - cd_start; num = int(COUNTDOWN) - int(k); frac = k - int(k)
         sc = 1.25 - .25 * ease_out(frac / .4)
         ring = ease_io(frac)
         cy = y1 + 170
@@ -444,7 +444,7 @@ def scene_ask(L, s, t):
         if ok and done > 0: icon(d, "check", W - 190, top + 67, 40 * back_out((t - rev) / APPEAR), done)
     yb = y + 2 * 170 + 60
     if cd_start <= t < rev:
-        k = t - cd_start; num = 3 - int(k); frac = k - int(k)
+        k = t - cd_start; num = int(COUNTDOWN) - int(k); frac = k - int(k)
         sc = 1.25 - .25 * ease_out(frac / .4); cy = yb + 90
         d.ellipse([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], outline=(255, 255, 255, 40), width=10)
         d.arc([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], -90, -90 + 360 * ease_io(frac), fill=ORANGE, width=10)
@@ -471,7 +471,7 @@ def scene_run(L, s, t):
     y1 = draw_code_card(L, s, t, a, dy, None, s.get("active", []), run_p, y0=390)
     # countdown / question before the code runs
     if s.get("countdown") and run_at - COUNTDOWN <= t < run_at:
-        k = t - (run_at - COUNTDOWN); num = 3 - int(k); frac = k - int(k); cy = y1 + 150
+        k = t - (run_at - COUNTDOWN); num = int(COUNTDOWN) - int(k); frac = k - int(k); cy = y1 + 150
         d.ellipse([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], outline=(255, 255, 255, 40), width=10)
         d.arc([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], -90, -90 + 360 * ease_io(frac), fill=ORANGE, width=10)
         d.text((W / 2, cy), str(num), font=F_HEAD(int(100 * (1.25 - .25 * ease_out(frac / .4)))), fill=WHITE, anchor="mm")

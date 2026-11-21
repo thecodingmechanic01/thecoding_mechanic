@@ -139,6 +139,11 @@ def standard(ep, eps):
     if prev and prev[-1].get("brief", {}).get("ending") == b.get("ending"):
         p.append(f"ending {b.get('ending')} repeats EP{prev[-1]['id']}")
     # every episode needs a real-world analogy, early (section 1: we're teaching foundations)
+    # about a minute of real value: where they'll use it, plus a mistake or a second layer (section 1)
+    for k in ("application", "extra_layer"):
+        if not b.get(k): p.append(f"brief.{k} missing (about 60 s of real teaching: application + mistake/second layer)")
+    if re.search(r"^(\d+|one|two|three|four|five|ten) seconds\b", ep["scenes"][0]["vo"].strip().lower()):
+        p.append("the hook announces the countdown ('3 seconds...'): give a reason to care first (section 2)")
     for k in ("analogy", "analogy_maps"):
         if not b.get(k): p.append(f"brief.{k} missing (every episode needs a real-world analogy)")
     real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask") or s.get("real_life")]

@@ -22,7 +22,7 @@ More detail: content/voice.md (teaching rules, writing for the ear, pronunciatio
 
 ## Production standard (permanent, from EP22)
 Every reel follows **docs/PRODUCTION_STANDARD.md**: hook (0-3 s) → challenge → reveal and
-explanation → application → payoff, 25 to 50 s. Before production each episode gets a `brief` in
+explanation → application → payoff, about a minute of real teaching (55 to 90 s). Before production each episode gets a `brief` in
 topics.json: objective, payoff, answers to the five hook-readiness questions, three hook candidates
 of different archetypes scored /25, the chosen hook, and the ending type. `pipeline/lint_content.py`
 enforces it (banned openers, archetype rotation, no repeated opening scene or ending, short
