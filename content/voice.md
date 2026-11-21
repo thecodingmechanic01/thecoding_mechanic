@@ -30,22 +30,13 @@ hashtags follow the same rule (no #python or #learnpython).
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
 4. One concept per episode. Include one gotcha or common bug.
-5. **Clarity beats retention tricks.** A beginner must know what the concept is and why it exists.
-   An opening puzzle is allowed only if a beginner can guess it from plain English (`and`, `range(3)`,
-   a countdown) and the badge names the concept on frame 1 ("AND: WHAT PRINTS?"). The explanation
-   must use the same code as the puzzle. (19 Nov: puzzles about things not yet taught were
-   "not at all understandable".)
-6. **Format from EP22 (20 Nov): code challenge first, 20 to 30 seconds, three scenes.**
-   | Time | Scene | Job |
-   |---|---|---|
-   | 0 to 2 s | `quiz` with `"open": true` and a `badge` | code and question on screen from frame 0, no intro |
-   | 2 to 15 s | (same scene) | 3-2-1 countdown, then the reveal (`vo_answer`) |
-   | 15 to 25 s | `eval` ("UNDER THE HOOD") | why, on the same code, with a one-line real-life comparison |
-   | 25 to 30 s | `statement` | recap rule + a "your turn" question that asks for a comment |
-   Hard limit 30 s: if a render runs over, cut words, not the explanation. Code lines 24 characters
-   or fewer so they fit the card. EP15 to EP21 used the older 45 to 60 s five-beat format.
-7. **The comment question goes on the recap card, in the narration, and in the caption** (the same
-   question in all three). It must be answerable from what the reel just taught.
+5. **Hooks, structure, pacing and endings follow docs/PRODUCTION_STANDARD.md** (from EP22). The
+   rules here cover the words: what is said and how it sounds.
+6. **A hook a beginner understands in 2 seconds.** Real-life questions, plain-English code, a
+   visible result. Never ask about code the viewer hasn't been taught (19 and 20 Nov: "not
+   understandable", "no one will understand what we are up to").
+7. **No forced calls to action.** A comment question goes in the caption; in the video only when
+   the ending type is `challenge` or `cta`, and it must be answerable from the reel.
 
 ## Words we use
 "Here's why." "Under the hood." "Your turn." "That's the why behind X."
@@ -66,16 +57,20 @@ for the ear, not for someone reading.
 
 1. **No symbols in narration.** Say the words: "equals", "double equals", "greater than",
    "times", "percent", "an empty list". Code belongs on screen, not in the vo line.
-2. **No abbreviations.** "for example", not "e.g."; "versus", not "vs"; "input and output", not
+2. **Code words that are also everyday words** (and, or, not, if, in, is, for, while): say "the word
+   and", "the word or", never "and and or" or a sentence that starts with a bare "And". Heard aloud,
+   those sound like a stumble or a half sentence (EP22, 20 Nov). In captions, write them in capitals:
+   AND, OR, NOT.
+3. **No abbreviations.** "for example", not "e.g."; "versus", not "vs"; "input and output", not
    "I/O"; "and so on", not "etc."
-3. **No brackets, slashes or em dashes.** Use a comma or a new sentence instead of a dash.
-4. **Short sentences.** One idea per sentence, under 25 words. Split anything longer.
-5. **Pronounceable code names.** Say `leave_house()` as "leave house", `len` as "length",
+4. **No brackets, slashes or em dashes.** Use a comma or a new sentence instead of a dash.
+5. **Short sentences.** One idea per sentence, under 25 words. Split anything longer.
+6. **Pronounceable code names.** Say `leave_house()` as "leave house", `len` as "length",
    `str` as "string". `render.speakable()` already rewrites the common ones (elif, ==, bool(),
    snake_case). Add episode-specific fixes in the episode's `"say"` map in topics.json.
-6. **Name keywords as things, not bare words.** Say "an if statement", "an else if chain",
+7. **Name keywords as things, not bare words.** Say "an if statement", "an else if chain",
    "the and keyword". A bare "if" or a possessive like "Python's if" is hard to hear.
-7. **Every word must be one Kokoro knows how to say.** The content check looks up every narration
+8. **Every word must be one Kokoro knows how to say.** The content check looks up every narration
    word in a 126,000-word pronunciation dictionary. A word that isn't there (jargon, acronyms, code
    names, reversed strings like "olleh") fails until it is either respelled or approved in
    `content/pronunciations.json`:
@@ -86,8 +81,8 @@ for the ear, not for someone reading.
    output/say_check.wav. Spell reversed strings out letter by letter ("O, L, L, E, H").
    Words with two pronunciations (read, live, close, record, object) are flagged so the line can
    be listened to or reworded.
-8. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
-9. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
+9. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
+10. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
 
 `pipeline/lint_content.py` enforces rules 1 to 4: symbols, brackets, slashes and abbreviations
 fail the check, and em dashes or long sentences are flagged as warnings in content_report.txt.

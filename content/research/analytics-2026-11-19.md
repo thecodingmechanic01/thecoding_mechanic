@@ -173,3 +173,25 @@ EP22 (and/or, 25.9 s), EP23 (for loop, 27.1 s) and EP24 (while loop, 24.6 s) wer
 
 **26 Nov review:** compare EP22 onward (challenge format) with EP20 and EP21 (clear 60 s format)
 on watch %, views and comments, using reels posted in a normal slot and at least 48 h old.
+
+**Amended (20 Nov, later):** the user watched the code-challenge versions and rejected them: the
+opening ("They're eighteen. Do they get in?" + countdown) didn't say what the reel was teaching, and
+it didn't feel like a programming-foundations channel. EP22 to EP24 were rebuilt concept-first:
+"In programming, ..." as the first line, the concept name on frame 0, real-life picture, one code
+example, recap card with a comment question. 32 to 35 s (EP22 32.0 s, EP23 34.5 s, EP24 35.0 s).
+The 26 Nov review compares these with EP20 and EP21 (same teaching order, 60 s).
+
+**Amended again (20 Nov, night):** the user wants to open on a question, as long as anyone can
+understand it and wants to answer it. EP22 to EP24 now open on a real-life A/B question (ticket,
+dealing cards, stirring soup) with a countdown, then show the same situation in code, then end on an
+A/B question about the code. 40 to 43 s. Ideas and sources: attention-ideas-2026-11-20.md.
+
+---
+
+# Decision 3 (21 Nov): a permanent production standard
+
+The user set a permanent standard for every reel (docs/PRODUCTION_STANDARD.md) and a rolling
+10-episode plan (docs/PLAN_NEXT_10.md), so hooks, pacing and endings aren't decided from scratch.
+EP22 to EP24 were rebuilt under it with three different hook archetypes (real-world, prediction,
+visual-transformation), three different openings (ask, quiz, run with a battery meter) and three
+different endings (contrast, series, takeaway). 37 to 44 s.
