@@ -174,8 +174,8 @@ def lint(ep, eps=None):
     hum = tool("ig-human/detect.py", text=script)
     tags = len(re.findall(r"#\w+", ep["caption"]))
     problems = []
-    # Hook score is advisory: it rewards curiosity-bait openers, and on 19 Nov the user found those
-    # confusing. A clear opener that says what the concept is and why it matters comes first.
+    # The ig-reel hook score is advisory only. From EP22 the production standard decides what a hook
+    # must be (see standard() above and docs/PRODUCTION_STANDARD.md section 2).
     if tags > 5: problems.append(f"{tags} hashtags (Instagram cap is 5)")
     if "FAIL" in cap: problems.append("caption has FAIL lines")
     sp_fail, sp_warn = spoken(ep)

@@ -11,7 +11,7 @@ Instagram gives no "when your followers are online" data below 100 followers, so
 Week B uses the two windows behind the best old reels (10:34 am and 9:48 pm IST).
 
 **How it's measured:** every post records `posted.time_utc` and `posted.slot` in `content/topics.json`.
-On Dec 2 the evening run pulls `media_views` and `media_reel_avg_watch_time` per reel from Windsor
+On Dec 2 the evening run pulls `media_views` and `media_reel_avg_watch_time` per reel from Composio (INSTAGRAM_GET_IG_MEDIA_INSIGHTS)
 (views after ~24 h) and compares the four slots by median views. Topic quality varies, so a slot needs
 to win clearly (about 1.3× the others) to count; otherwise keep the better week and test again.
 

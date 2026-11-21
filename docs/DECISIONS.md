@@ -1,0 +1,86 @@
+# Decisions: the single source of truth
+
+**Read this first.** It says which rules are current and which earlier ones were replaced, so no
+session has to piece it together from older notes. When a new decision is made: add a row to the
+history, mark what it replaces as superseded, and update the "Current rules" list. Don't append
+amendments to other docs.
+
+Last cleaned up: 21 Nov 2026.
+
+---
+
+## Current rules (as of 21 Nov 2026)
+
+| Topic | Rule | Defined in |
+|---|---|---|
+| Understandable | A beginner understands every line the first time they hear it. Simple, everyday words. | `CLAUDE.md` Rule 1 |
+| Scope | Teach coding concepts, not the Python language. Python-style code only because it's easiest to read. No #python hashtags. | `content/voice.md` "Scope" |
+| Format | Hook → challenge with a **5-second countdown** → reveal → **real-world analogy** → explanation → where you'd use it → a common mistake or second layer → payoff. | `docs/PRODUCTION_STANDARD.md` §1 |
+| Length | **About a minute of real teaching: 55 to 90 s** (QA enforces from EP22). Length comes from value, never padding. | `PRODUCTION_STANDARD.md` §1 |
+| Hooks | Challenge, code trap, surprising output or prediction first. Never start with an explanation, a definition, "In programming…", "Today…", or by announcing the countdown ("3 seconds…"). The spoken hook gives a reason to care. Three scored candidates of different archetypes per episode. | `PRODUCTION_STANDARD.md` §2–3 |
+| Clarity of hooks | A beginner understands the hook in 2 seconds. Never ask about code not yet taught; code in a hook must read like plain English. | `PRODUCTION_STANDARD.md` §2 |
+| Analogy | **Every episode has a real-world analogy**, right after the reveal, mapping one-to-one onto the code. | `PRODUCTION_STANDARD.md` §1 |
+| Variety | Rotate hook archetypes (no repeat within 2 episodes), opening scene type and ending type (no repeat from the previous episode). Consistent brand, varied scenes. | `PRODUCTION_STANDARD.md` §2, §4 |
+| Endings | Part of the lesson (takeaway, contrast, challenge, application, series). No "follow for more", no forced call to action. | `PRODUCTION_STANDARD.md` §7 |
+| Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
+| Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
+| Posting | Two slots a day (07:17 and 13:17 UTC), **at least 5 h apart**. Render once, publish once. **Never delete and repost** to fix reach. Instagram + YouTube Shorts via Composio. | `docs/SCHEDULE_PROMPTS.md`, `docs/WORKFLOW.md` |
+| Series order | The user decides it. Queue and analogies: `docs/PLAN_NEXT_10.md`. If a topic is inserted, renumber the unposted episodes after it and re-render them. | `CLAUDE.md`, `PLAN_NEXT_10.md` |
+| Long-form | Weekly stickman video: **on hold**, don't build or schedule it until the user says so. | `docs/LONGFORM.md` |
+
+## Targets and the next review
+
+Judged on reels at least 48 h old, posted in a normal slot, against our own baseline (median of the
+last 10 reels), not generic benchmarks.
+
+| Metric | Baseline (EP15 to EP21) | Target |
+|---|---|---|
+| Average watch, % of length | 6 to 22% | 35% or more |
+| Median views (Instagram) | 30 (EP16 to EP20) | 200 or more |
+| Comments | 0 on Instagram | at least 1 on half the reels |
+| Saves + shares per reel | 0 to 1 | 2 or more |
+| Follows per 1,000 views | about 5 | 10 or more (the main goal) |
+
+**Next review: 26 Nov 2026.** Compare EP22 onward (the production standard) with EP20 and EP21
+(the older 60 s format). Raw numbers: `content/research/metrics.csv`.
+
+## Where things are recorded
+
+| What | Where |
+|---|---|
+| Rules for Claude (short) | `CLAUDE.md` |
+| How a reel is built (structure, hooks, pacing, endings, review) | `docs/PRODUCTION_STANDARD.md` |
+| What is said and how it sounds | `content/voice.md` |
+| Look and sound of the video | `docs/STYLE.md` |
+| Pipeline steps, commands, posting | `docs/WORKFLOW.md`, `docs/SCHEDULE_PROMPTS.md` |
+| The next 10 episodes | `docs/PLAN_NEXT_10.md` |
+| Every episode (scripts, briefs, what's posted) | `content/topics.json` (`posted` field = live) |
+| Numbers per reel | `content/research/metrics.csv` (current); `analytics/posts.csv` (17 Nov snapshot of the older text reels) |
+| Analyses behind decisions (data only) | `content/research/analytics-2026-11-19.md`, `channel-research.md`, `attention-ideas-2026-11-20.md`, `posting-time-test.md` |
+
+---
+
+## Decision history (newest first)
+
+Status: **current**, **superseded** (replaced; don't follow), or **done** (one-off, finished).
+
+| Date | Decision | Status | Why |
+|---|---|---|---|
+| 21 Nov | About a minute of real teaching (55 to 90 s); every reel adds where you'd use it and a common mistake or second layer; 5-second countdown; spoken hook gives a reason to care, never announces the countdown | **current** | Reels had shrunk to 42 to 46 s and felt thin; "3 seconds, yes or no?" wasn't attractive |
+| 21 Nov | Every episode has a real-world analogy, right after the reveal | **current** | We're building foundations; it has to be easy |
+| 21 Nov | Hook preference: challenge, code trap, surprise, prediction. Teach only after the viewer predicts. EP22 opens on a code challenge | **current** | The real-life ticket question read like a classroom question, no tension |
+| 21 Nov | Permanent production standard + rolling 10-episode plan; three scored hooks per episode; rotation; lint enforces the brief | **current** | Stop deciding hook, pacing and ending from scratch each episode |
+| 20 Nov | Open on a real-life A/B question with a countdown; A/B question at the end of every reel; 30 to 45 s | superseded (21 Nov) | No tension; forced CTA; too short |
+| 20 Nov | Narration says "the word and" / "the word or"; never "and and or" | **current** | "and and or" sounded like a stumble |
+| 20 Nov | Concept-first opener: "In programming, X does Y…" with the name on screen | superseded (21 Nov) | Explanation-first hooks are now banned; the hook challenges, the analogy explains |
+| 20 Nov | Code-challenge opener, 20 to 30 s, no analogy (first version) | superseded (20 Nov) | The user found it didn't say what the reel was teaching and didn't feel like a foundations channel |
+| 20 Nov | At least 5 h between posts; no same-day delete-and-repost | **current** | Close posts and reposts got almost no reach |
+| 20 Nov | Switch inserted as EP20; = vs == became EP21; and/or EP22, for loop EP23, while loop EP24 | done | The user's order |
+| 19 Nov | Clear five-beat format (hook, analogy, breakdown, example, recap), 45 to 60 s (EP20 and EP21 were made this way) | superseded (21 Nov) by the production standard | |
+| 19 Nov | Rule 1: every line understandable, in simple words | **current** | The puzzle-first reels were "impossible to follow" |
+| 19 Nov | Teach concepts, not Python | **current** | |
+| 19 Nov | Short puzzle-first reels, 30 to 45 s, comment ask in the first 5 s (EP18, EP19 first version) | superseded (19 Nov evening) | Confusing: opened on code not yet explained |
+| 18 Nov | Posting-time test: two slots a day, 18 Nov to 1 Dec, compare 24 h views | **current** (results due 2 Dec) | `content/research/posting-time-test.md` |
+| 17 Nov | Voiced reels (Kokoro af_heart), blueprint visual style, one idea per reel | **current** | |
+| 17 Nov | 7-scene formula ending on a FOLLOW outro card, 70 to 120 s; quiz scene "Your turn, mechanic"; a compare scene in every episode | superseded | Replaced by the production standard; FOLLOW outro dropped (no "follow for more") |
+| 17 Nov | Posting by Claude in Chrome or Windsor.ai | superseded (18 Nov) | Composio posts to Instagram and YouTube without a public file link |

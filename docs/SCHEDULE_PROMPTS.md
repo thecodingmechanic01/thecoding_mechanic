@@ -8,8 +8,8 @@ that has been set up with SETUP.md. Replace `<BRANCH>` with your working branch 
 
 ```
 Daily reel run for this repo. The account owner has authorized rendering and posting to Instagram
-and YouTube Shorts without asking. Read CLAUDE.md first (Rule 1: every reel must be understandable,
-in simple words) and config/account.json for the account values.
+and YouTube Shorts without asking. Read CLAUDE.md and docs/DECISIONS.md first (the current rules;
+Rule 1: every reel must be understandable, in simple words) and config/account.json for the account values.
 Repo: git pull on <BRANCH>; on a fresh container run bash scripts/setup_cloud.sh and
 python3 scripts/setup_account.py --check.
 1) POST the next episode = lowest id in content/topics.json without a "posted" field. If

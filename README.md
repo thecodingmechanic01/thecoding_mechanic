@@ -25,15 +25,18 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # once
 | Path | What |
 |---|---|
 | `content/topics.json` | every episode: scenes, voiceover lines, caption |
-| `content/research/` | channel research + series plan |
+| `content/research/` | analytics notes, research, `metrics.csv` (numbers per reel) |
 | `pipeline/render.py` | renderer (PIL frames → ffmpeg), Kokoro narration, music, mix |
 | `pipeline/lint_content.py` | content gate using the Instagram skills |
 | `pipeline/qa.py` | quality gate + contact sheet |
 | `pipeline/run_daily.py` | daily job: next episode → render → QA → post package |
 | `scripts/` | setup + Windows scheduled task |
-| `output/ep<id>/` | finished reel, caption, contact sheet, READY_TO_POST.md |
+| `output/ep<id>/` | finished reel, caption, contact sheet, READY_TO_POST.md (not in git) |
 | `analytics/` | dated Instagram Insights exports |
-| `docs/WORKFLOW.md` | **the full 8-step workflow + episode formula** |
+| `docs/DECISIONS.md` | **start here: the current rules and what replaced what** |
+| `docs/PRODUCTION_STANDARD.md` | how every reel is built: hooks, analogy, pacing, length, endings |
+| `docs/PLAN_NEXT_10.md` | the next 10 episodes |
+| `docs/WORKFLOW.md` | pipeline steps, scene types, commands, posting, review |
 | `docs/STYLE.md` | visual + audio style guide |
 | `content/voice.md` | channel voice + teaching rules |
 | `.claude/skills/ig-*` | 13 Instagram skills (`/ig-reel`, `/ig-caption`, `/ig-audit`…) |

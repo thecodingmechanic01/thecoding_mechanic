@@ -15,7 +15,11 @@ _Last updated 2026-11-17. Raw numbers: [analytics/insights_2026-11-17.csv](../..
 Best performers were the **variables/constants** and **ints vs floats** reels, which give a concrete
 "A vs B" contrast. Abstract "mindset" reels (pseudocode, consistency) did about average.
 
-## Decisions this research drives (already built into the pipeline)
+## Decisions this research drove on 17 Nov
+
+> Kept as a record. Several were later replaced (the FOLLOW outro card, a compare scene in every
+> episode, 20 to 45 s reels). **Current rules: docs/DECISIONS.md.**
+
 
 1. **Post consistently.** The bio promises "every day". The daily scheduled render exists so the
    promise can be kept. Minimum target: 4 per week.
@@ -34,7 +38,8 @@ Best performers were the **variables/constants** and **ints vs floats** reels, w
 - First 1–2 seconds carry the hook; no logo intro.
 - Keep text inside the middle of the 9:16 frame, clear of Instagram's UI at the top and bottom
   (the renderer keeps all text between y=110 and y=1590).
-- 20–45 s for teaching reels. Long enough for one idea, short enough to be rewatched.
+- (17 Nov guidance: 20 to 45 s for teaching reels. Superseded on 21 Nov: about a minute of real
+  teaching, see docs/DECISIONS.md.)
 - Use 3–8 specific hashtags; a large pile of hashtags doesn't help reach.
 
 ## What to measure every week
@@ -43,9 +48,7 @@ Record these in `analytics/` (date-stamped CSV, same columns as now):
 views per reel, interactions, profile visits, follows. **The metric to move first is follows per
 1,000 views.** Baseline: about 5 (8 follows on 1,610 views).
 
-## Series plan (see `content/topics.json`)
+## Series plan
 
-Arc 1, *Decisions & Loops*: if/else (15) → elif (16) → comparison operators (17) → and/or/not →
-while loop → for loop → break/continue → nested ifs.
-Arc 2, *Functions*: what a function is → parameters vs arguments → return vs print → scope.
-Arc 3, *Data*: lists → indexes start at 0 → dictionaries → mutable vs immutable.
+The episode order lives in `content/topics.json` (what's posted) and **docs/PLAN_NEXT_10.md** (the
+next 10). The 17 Nov arc list that used to be here had different episode numbers and is retired.
