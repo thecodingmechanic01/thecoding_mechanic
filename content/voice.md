@@ -30,22 +30,13 @@ hashtags follow the same rule (no #python or #learnpython).
    short-circuit, SyntaxError, type) and explain each one in a single sentence the first time it appears.
 3. Show what the computer actually evaluates (`if raining:` → `if bool(raining):` → `if True:`).
 4. One concept per episode. Include one gotcha or common bug.
-5. **Open on a question anyone can answer.** The first frame shows the concept name, a real-life
-   question and two choices (A / B). The question must make sense to someone who has never coded
-   ("You're 18, but you forgot your ticket. Can you get in?") and use the same numbers as the code
-   that follows. Never open on a code puzzle: a beginner can't answer about code they haven't
-   learned yet (19 and 20 Nov: "not understandable", "no one will understand what we are up to").
-6. **Format from EP22 (20 Nov): three scenes, 30 to 45 s.**
-   | Scene | Job |
-   |---|---|
-   | `ask` | concept name + real-life question + A/B, 3-2-1 countdown with "Comment A or B", reveal, then "In code, that's ..." |
-   | `code` | the same situation in code, explained line by line, numbers matching the screen |
-   | `statement` | recap rule + a "your turn" A/B question about the code just shown |
-   QA fails EP22 onward over 45 s. Code lines 26 characters or fewer so they fit the card.
-   EP15 to EP21 used the older 45 to 60 s five-beat format.
-7. **Every comment question is A or B.** One letter is the easiest comment to leave. The same
-   question goes on the recap card, in the narration and in the caption, and it must be answerable
-   from what the reel just taught. Research notes: content/research/attention-ideas-2026-11-20.md.
+5. **Hooks, structure, pacing and endings follow docs/PRODUCTION_STANDARD.md** (from EP22). The
+   rules here cover the words: what is said and how it sounds.
+6. **A hook a beginner understands in 2 seconds.** Real-life questions, plain-English code, a
+   visible result. Never ask about code the viewer hasn't been taught (19 and 20 Nov: "not
+   understandable", "no one will understand what we are up to").
+7. **No forced calls to action.** A comment question goes in the caption; in the video only when
+   the ending type is `challenge` or `cta`, and it must be answerable from the reel.
 
 ## Words we use
 "Here's why." "Under the hood." "Your turn." "That's the why behind X."

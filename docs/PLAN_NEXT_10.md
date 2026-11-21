@@ -1,0 +1,39 @@
+# Rolling 10-episode plan (EP22 to EP31, written 21 Nov 2026)
+
+Follows `docs/PRODUCTION_STANDARD.md`. Hook archetypes, opening scenes and endings rotate on purpose
+so we can compare them with real data and the audience never sees a fixed template. The chosen hook
+for EP25 onward is a starting point: each episode still gets three scored candidates in its `brief`
+before production, and the plan is updated after every 48-hour review.
+
+Order follows the series order in `CLAUDE.md` (the user decides it). Topics after EP24 come from
+`content/scripts/programming-fundamentals-7-55.md` (10.3 onward).
+
+| EP | Cluster | Topic | Viewer should leave knowing | Hook archetype | Hook idea | Opening scene | Ending |
+|---|---|---|---|---|---|---|---|
+| 22 | Logic | and / or | AND needs both checks, OR needs one | real-world | "You're 18, but you forgot your ticket. Can you get in?" | `ask` | contrast |
+| 23 | Loops | for loop | It runs once for each item | prediction | "Two lines of code. How many lines will this print?" | `quiz` | series |
+| 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge the battery. Where does it stop?" | `run` + meter | takeaway |
+| 25 | Loops | break and continue | break leaves the loop, continue skips one round | comparison | "These two loops differ by one word. One stops, one skips." | `compare` | challenge |
+| 26 | Loops | infinite loops | Something inside must make the condition False | code-trap | "This loop looks fine. It never ends." | `run` (forever) | application |
+| 27 | Functions | why functions exist | Write it once, call it many times; fix a bug in one place | mistake | "Most beginners copy the same code 5 times. Then they find a bug." | `code` | contrast |
+| 28 | Functions | parameters vs arguments | The parameter is the name in the function; the argument is the value you pass | myth-busting | "Parameters and arguments are NOT the same thing." | `hook` | takeaway |
+| 29 | Functions | return values | return hands the answer back; print only shows it | surprise | "This function did the math. So why is the answer None?" | `run` | application |
+| 30 | Functions | functions with no return | Some functions do a job instead of giving an answer | challenge | "3 seconds: which of these two gives you a value back?" | `quiz` | challenge |
+| 31 | Scope | local scope | A variable made inside a function disappears when it ends | mystery | "The variable is right there. So why does the code say it doesn't exist?" | `run` (error) | series |
+
+**Rotation check:** no archetype repeats within the 10; no two neighbouring episodes open on the
+same scene type or end the same way.
+
+**Optional insert (user's call):** a `not` episode after EP22 (Logic: and → or → not → compound
+conditions). EP22 covers and/or only. If added, renumber the unposted episodes after it.
+
+## What we're testing over these 10
+- Which archetypes stop the scroll best: compare skip rate and 3-second hold per archetype.
+- Whether a countdown (EP22 to EP24) holds viewers longer than an instant reveal (EP25 onward).
+- Whether challenge endings (EP25, EP30) get more comments than takeaway or contrast endings.
+- Whether a series ending (EP23, EP31) brings more follows.
+
+## Review points
+- **26 Nov:** first review of EP22 to EP24 against EP20 and EP21 (`content/research/metrics.csv`).
+- After every 3 new reels: update this table (archetype, opening, ending, result) and move the
+  plan forward so there are always 10 planned episodes.

@@ -88,7 +88,70 @@ def spoken(ep):
     return fails, warns
 
 
-def lint(ep):
+# ---------- production standard (docs/PRODUCTION_STANDARD.md), from EP22 ----------
+STANDARD_FROM = 22
+ARCHETYPES = {"prediction", "code-trap", "challenge", "surprise", "mistake", "comparison", "real-world",
+              "mystery", "myth-busting", "visual-transformation"}
+ENDINGS = {"takeaway", "contrast", "challenge", "application", "series", "cta"}
+CRITERIA = ("stop", "curiosity", "clarity", "visual", "relevance")
+GAP_QUESTIONS = ("curiosity_gap", "viewer_wants", "answered_in_video", "works_standalone", "silent_first_frame")
+BANNED_OPENERS = [r"^today\b", r"^in python\b", r"^in programming\b", r"^let'?s (understand|learn|talk)",
+                  r"^have you ever wondered", r"^welcome\b", r"^hi\b", r"^hello\b", r"^hey\b",
+                  r"^(a|an) \w+ is (a|an|the)\b"]
+MAX_SCREEN_WORDS = 12          # one on-screen text line: no paragraphs
+
+
+def total(c): return sum(int(c["scores"][k]) for k in CRITERIA)
+
+
+def standard(ep, eps):
+    """Problems with an episode's brief against the production standard; [] if it passes."""
+    if ep["id"] < STANDARD_FROM: return []
+    b = ep.get("brief"); p = []
+    if not b: return ["no brief (docs/PRODUCTION_STANDARD.md section 10)"]
+    for k in ("objective", "payoff", "archetype", "ending"):
+        if not b.get(k): p.append(f"brief.{k} missing")
+    for k in GAP_QUESTIONS:
+        if not b.get(k): p.append(f"brief.{k} missing (hook readiness question)")
+    c = b.get("hooks", [])
+    if len(c) < 3: p.append("fewer than 3 hook candidates")
+    arch = [h.get("archetype") for h in c]
+    if len(set(arch)) < len(arch): p.append("hook candidates must use different archetypes")
+    for h in c:
+        if h.get("archetype") not in ARCHETYPES: p.append(f"unknown archetype {h.get('archetype')}")
+        if set(h.get("scores", {})) != set(CRITERIA) or not all(1 <= int(v) <= 5 for v in h["scores"].values()):
+            p.append(f"hook '{h.get('line', '')[:30]}' needs scores 1-5 for {', '.join(CRITERIA)}")
+    if c and not p:
+        best = max(c, key=lambda h: (total(h), h["scores"]["clarity"]))
+        chosen = [h for h in c if h.get("chosen")]
+        if len(chosen) != 1: p.append("mark exactly one hook candidate as chosen")
+        elif total(chosen[0]) < total(best) and not b.get("override_reason"):
+            p.append("chosen hook isn't the highest score (add brief.override_reason)")
+        elif chosen[0]["archetype"] != b.get("archetype"): p.append("brief.archetype must match the chosen hook")
+    if b.get("ending") not in ENDINGS: p.append(f"brief.ending must be one of {sorted(ENDINGS)}")
+    # rotation: no archetype from the two previous episodes, no same opening scene as the previous one
+    prev = [e for e in eps if e["id"] < ep["id"]]; prev.sort(key=lambda e: e["id"])
+    for e in prev[-2:]:
+        if e.get("brief", {}).get("archetype") == b.get("archetype"):
+            p.append(f"archetype {b.get('archetype')} repeats EP{e['id']} (rotate hooks)")
+    if prev and prev[-1]["id"] >= STANDARD_FROM and prev[-1]["scenes"][0]["type"] == ep["scenes"][0]["type"]:
+        p.append(f"opens with the same scene type as EP{prev[-1]['id']} ({ep['scenes'][0]['type']})")
+    if prev and prev[-1].get("brief", {}).get("ending") == b.get("ending"):
+        p.append(f"ending {b.get('ending')} repeats EP{prev[-1]['id']}")
+    first = ep["scenes"][0]["vo"].strip().lower()
+    for pat in BANNED_OPENERS:
+        if re.search(pat, first): p.append(f"opener matches a banned pattern ({pat}): hook before explanation")
+    for s in ep["scenes"]:
+        for k in ("sub", "note", "question", "answer", "stamp"):
+            v = s.get(k)
+            if isinstance(v, str) and len(re.sub(r"\{[co]:|\}", "", v).split()) > MAX_SCREEN_WORDS:
+                p.append(f"{s['type']}.{k} is over {MAX_SCREEN_WORDS} words on screen")
+        if s["type"] == "statement" and "follow" in s["vo"].lower():
+            p.append("no 'follow' asks in the ending (section 7)")
+    return p
+
+
+def lint(ep, eps=None):
     hook = ep["scenes"][0]["vo"]
     script = "\n".join(s["vo"] + (" " + s["vo_answer"] if "vo_answer" in s else "") for s in ep["scenes"])
     hs = tool("ig-reel/hookscore.py", "--json", text=hook)
@@ -107,6 +170,8 @@ def lint(ep):
     sp_fail, sp_warn = spoken(ep)
     if re.search(r"#(learn)?python\b", ep["caption"], re.I): problems.append("caption has a Python hashtag (concepts, not a language)")
     if sp_fail: problems.append(f"{len(sp_fail)} narration line(s) Kokoro would misread")
+    if eps is None: eps = json.load(open(os.path.join(ROOT, "content", "topics.json"), encoding="utf-8"))
+    problems += standard(ep, eps)
     report = (f"EP {ep['id']}: hook score {score}\n\n--- CAPTION ---\n{cap}\n--- SCRIPT (humanizer) ---\n{hum}"
               f"\n--- SPOKEN CLARITY (Kokoro) ---\n" + ("\n".join(["FAIL " + x for x in sp_fail] + ["WARN " + x for x in sp_warn]) or "OK"))
     d = os.path.join(ROOT, "output", f"ep{ep['id']}"); os.makedirs(d, exist_ok=True)
@@ -116,7 +181,7 @@ def lint(ep):
 
 
 if __name__ == "__main__":
-    eps = json.load(open(os.path.join(ROOT, "content", "topics.json"), encoding="utf-8"))
-    if len(sys.argv) > 1: eps = [e for e in eps if e["id"] == int(sys.argv[1])]
-    else: eps = [e for e in eps if "posted" not in e]        # posted reels can't change any more
-    sys.exit(0 if all([lint(e) for e in eps]) else 1)
+    every = json.load(open(os.path.join(ROOT, "content", "topics.json"), encoding="utf-8"))
+    if len(sys.argv) > 1: eps = [e for e in every if e["id"] == int(sys.argv[1])]
+    else: eps = [e for e in every if "posted" not in e]      # posted reels can't change any more
+    sys.exit(0 if all([lint(e, every) for e in eps]) else 1)

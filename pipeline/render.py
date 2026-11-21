@@ -454,8 +454,64 @@ def scene_ask(L, s, t):
         a, dy = reveal(t, rev + .3); draw_rich_center(L, yb + 40, s["answer"], F_BODY(50), a, dy)
 
 
+def scene_run(L, s, t):
+    """Code that runs on screen: the code card, then an OUTPUT panel where lines appear as the code
+    produces them. Optional: kicker (label above), question + countdown before it runs, meter (a bar
+    whose value follows the number in each output line), forever (output keeps coming and scrolls),
+    stamp (big label once output stops), note (line under everything at the end).
+    "open": fully visible on frame 0."""
+    d = ImageDraw.Draw(L, "RGBA")
+    opening = s.get("open", False)
+    a, dy = (1.0, 0) if opening else reveal(t, 0)
+    if s.get("kicker"): draw_rich_center(L, 300 + dy, s["kicker"], F_HEAD(60), a)
+    run_at = s["_run_at"]; gap = float(s.get("out_gap", .7)); outs = s["output"]
+    run_p = ease_out((t - run_at) / APPEAR)
+    y1 = draw_code_card(L, s, t, a, dy, None, s.get("active", []), run_p, y0=390)
+    # countdown / question before the code runs
+    if s.get("countdown") and run_at - COUNTDOWN <= t < run_at:
+        k = t - (run_at - COUNTDOWN); num = 3 - int(k); frac = k - int(k); cy = y1 + 150
+        d.ellipse([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], outline=(255, 255, 255, 40), width=10)
+        d.arc([W / 2 - 80, cy - 80, W / 2 + 80, cy + 80], -90, -90 + 360 * ease_io(frac), fill=ORANGE, width=10)
+        d.text((W / 2, cy), str(num), font=F_HEAD(int(100 * (1.25 - .25 * ease_out(frac / .4)))), fill=WHITE, anchor="mm")
+        return
+    if t < run_at:
+        if s.get("question"): draw_rich_center(L, y1 + 80, s["question"], F_BODY(52), a, dy)
+        return
+    # how many output lines have appeared
+    k = int((t - run_at) / gap) + 1
+    n = k if s.get("forever") else min(len(outs), k)
+    shown = [outs[i % len(outs)] for i in range(n)]
+    rows = int(s.get("rows", 4)); vis = shown[-rows:]
+    ty = y1 + 40; th = 80 + rows * 64
+    d.rounded_rectangle([80, ty, W - 80, ty + th], 24, fill=(2, 6, 14, 240), outline=(60, 220, 120, 120), width=3)
+    d.text((110, ty + 22), "OUTPUT", font=F_CODE(28), fill=MUTED + (255,))
+    for i, line in enumerate(vis):
+        fresh = i == len(vis) - 1 and (t - run_at) % gap < .25
+        d.text((110, ty + 70 + i * 64), line, font=F_CODE(46), fill=(GREEN if fresh else WHITE) + (255,))
+    yb = ty + th + 40
+    m = s.get("meter")
+    if m:
+        nums = [int(x) for x in re.findall(r"-?\d+", shown[-1])] if shown else []
+        val = nums[-1] if nums else m.get("start", 0)
+        frac = max(0, min(1, (val - m.get("min", 0)) / (m["max"] - m.get("min", 0))))
+        d.rounded_rectangle([120, yb, W - 220, yb + 90], 22, outline=WHITE + (200,), width=5)
+        d.rectangle([W - 220, yb + 28, W - 196, yb + 62], fill=WHITE + (200,))
+        col = GREEN if frac >= 1 else ORANGE if frac < .3 else CYAN
+        if frac > 0: d.rounded_rectangle([132, yb + 12, 132 + (W - 364) * frac, yb + 78], 14, fill=col + (230,))
+        d.text((W / 2 - 50, yb + 45), f"{val}{m.get('unit', '')}", font=F_HEAD(52), fill=NAVY + (255,) if frac > .55 else WHITE + (255,), anchor="mm")
+        yb += 130
+    done_at = run_at + gap * len(outs)
+    if s.get("stamp") and (s.get("forever") and t > run_at + gap * (len(outs) + 1) or not s.get("forever") and t > done_at):
+        st0 = run_at + gap * ((len(outs) + 1) if s.get("forever") else len(outs))
+        pa = ease_out((t - st0) / .35); sc = 1.3 - .3 * back_out((t - st0) / .5)
+        draw_rich_center(L, yb + 30, s["stamp"], F_HEAD(int(64 * sc)), pa)
+        yb += 110
+    if s.get("note") and t > done_at + .6:
+        aa, ddy = reveal(t, done_at + .6); draw_rich_center(L, yb + 20, s["note"], F_BODY(46), aa, ddy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run}
 
 
 # ---------- voiceover (Kokoro, female) ----------
@@ -594,6 +650,18 @@ def make_vo(ep):
             dur = max(dur, 4.0)
         if s["type"] == "analogy":
             dur = max(dur, 2.2 + len(s["items"]) * float(s.get("item_gap", 1.6)) + 2.0)
+        if s["type"] == "run":
+            n_out = len(s["output"]) + (2 if s.get("forever") else 0)
+            gap = float(s.get("out_gap", .7))
+            if s.get("countdown"):
+                s["_run_at"] = LEAD + spoken + .4 + COUNTDOWN
+            else:
+                s["_run_at"] = float(s.get("run_at", .8))
+            end = s["_run_at"] + n_out * gap
+            if s.get("vo_answer"):
+                b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((end + .3, b))
+                end = end + .3 + len(b) / 24000
+            dur = max(dur, end + TAIL + (1.0 if s.get("note") else 0))
         if s["type"] in ("quiz", "ask"):
             s["_reveal_at"] = LEAD + spoken + .4 + COUNTDOWN
             b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((s["_reveal_at"] + .3, b))

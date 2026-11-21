@@ -35,11 +35,11 @@ python3 scripts/setup_account.py --check.
       topics.json with json.dumps(indent=1, ensure_ascii=False); commit, push.
 2) PREPARE the next unposted episode: render it, check the contact sheet, run its code examples in
    Python to confirm what the narration says they print.
-3) ADD new episodes if fewer than 4 unposted remain: convert the next videos from
-   content/scripts/programming-fundamentals-7-55.md in the question-first format (content/voice.md
-   rules 5-7: real-life A/B question + countdown, the same situation in code, recap card with an
-   A/B question), 30-45 s, every line in simple words (CLAUDE.md). Code lines 26 characters or
-   fewer. pipeline/lint_content.py and QA must pass.
+3) ADD new episodes if fewer than 4 unposted remain: take the next topics from docs/PLAN_NEXT_10.md
+   and follow docs/PRODUCTION_STANDARD.md section 10: write the brief first (three hooks, different
+   archetypes, scored), then the scenes, 25-50 s, every line in simple words (CLAUDE.md,
+   content/voice.md). Code lines 26 characters or fewer. pipeline/lint_content.py and QA must pass.
+   Move the plan forward so it always holds 10 episodes.
 4) Schedule the next run of this same message for the next posting time (posting_times_utc in
    config/account.json) with send_later.
 End with a short summary: links to the Instagram reel and the YouTube Short.

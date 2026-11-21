@@ -743,8 +743,24 @@
      5,
      6
     ],
-    "note": "{c:and} needs {o:both} to be True.",
-    "vo": "Here's the same check in code. Age is eighteen, but ticket is False. The word and needs both to be True, so the code prints Sorry."
+    "note": "One check is {o:False}, so the else runs.",
+    "vo": "Here's the same check in code. Age is eighteen, so that part is True. Ticket is False. The word and needs both to be True, so the code prints Sorry."
+   },
+   {
+    "type": "compare",
+    "kicker": "SWAP ONE WORD",
+    "left": {
+     "head": "AND",
+     "body": "both needed",
+     "color": "c"
+    },
+    "right": {
+     "head": "OR",
+     "body": "one is enough",
+     "color": "o"
+    },
+    "sub": "With {o:or}, the 18-year-old gets in.",
+    "vo": "Now swap it for the word or. Or needs just one check to be True. Age is True, so with or, they get in."
    },
    {
     "type": "statement",
@@ -752,11 +768,60 @@
      "{c:AND} NEEDS BOTH.",
      "{o:OR} NEEDS ONE."
     ],
-    "sub": "Swap and for or: {o:A} Come in  {c:B} Sorry",
-    "vo": "The word and needs both. The word or needs just one. Your turn: swap the word and for the word or. Now what prints? A, come in. Or B, sorry. Comment your answer."
+    "sub": "One word changes the decision.",
+    "vo": "The word and needs both. The word or needs just one."
    }
   ],
-  "caption": "You're 18 but forgot your ticket. Can you get in? Code makes this exact decision with one word. 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both sides are True\n→ OR is True when at least one side is True\n→ one False side makes the whole AND False\n\nYour turn: swap AND for OR. Now what prints? A) Come in B) Sorry. Comment A or B. I reply to every one.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie"
+  "caption": "You're 18 but you forgot your ticket. Can you get in? Code makes this exact decision with one word. 🚪\n\nLogical operators and boolean logic, explained:\n→ AND is True only when both checks are True\n→ OR is True when at least one check is True\n→ swapping one word changes who gets in\n\nQuick check: age 15, has a ticket, using AND. In or out? Comment your answer.\n\n#LearnToCode #BooleanLogic #Operators #TechEducation #CodeNewbie",
+  "brief": {
+   "cluster": "Logic",
+   "objective": "The word and needs both checks to be True; the word or needs only one.",
+   "payoff": "AND needs both. OR needs one.",
+   "archetype": "real-world",
+   "ending": "contrast",
+   "curiosity_gap": "You're old enough, so why can't you get in?",
+   "viewer_wants": "Whether the answer is yes or no, and why.",
+   "answered_in_video": "Yes: the reveal at about 10 s, then the code at 12 to 22 s.",
+   "works_standalone": "Yes: it only needs everyday knowledge of tickets.",
+   "silent_first_frame": "Yes: the question and both choices are on screen as text.",
+   "hooks": [
+    {
+     "line": "You're 18, but you forgot your ticket. Can you get in?",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 5,
+      "visual": 4,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "One condition is True. So why does the code still say no?",
+     "archetype": "mystery",
+     "scores": {
+      "stop": 4,
+      "curiosity": 5,
+      "clarity": 3,
+      "visual": 3,
+      "relevance": 5
+     }
+    },
+    {
+     "line": "3 seconds. Will this code print YES or NO?",
+     "archetype": "challenge",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 2,
+      "visual": 4,
+      "relevance": 4
+     }
+    }
+   ],
+   "scenes_plan": "ask (A/B + countdown) → code typed, the else lines light up → compare AND vs OR cards → contrast card"
+  }
  },
  {
   "id": 23,
@@ -768,41 +833,73 @@
   ],
   "scenes": [
    {
-    "type": "ask",
-    "kicker": "{c:FOR LOOP}",
-    "question": [
-     "You hand one card",
-     "to each of 3 kids.",
-     "How many cards?"
-    ],
-    "options": [
-     "2 cards",
-     "3 cards"
-    ],
-    "correct": 1,
-    "answer": "{c:B}. One card for {o:each} kid.",
-    "vo": "You hand one card to each of three kids. How many cards do you give out? A, two. Or B, three.",
-    "vo_answer": "B, three! One card for each kid. In code, a for loop repeats like this, once for each item."
-   },
-   {
-    "type": "code",
+    "type": "quiz",
+    "open": true,
+    "badge": "FOR LOOP",
     "label": "cards.py",
     "lines": [
      "kids = [\"Ana\",\"Bo\",\"Sam\"]",
      "",
      "for kid in kids:",
-     "    print(\"Card for\", kid)",
-     "",
-     "# Card for Ana",
-     "# Card for Bo",
-     "# Card for Sam"
+     "    print(\"Card for\", kid)"
     ],
     "active": [
      2,
      3
     ],
-    "note": "It runs once for {c:each} kid.",
-    "vo": "Here's the same idea in code. A list holds three kids. The for loop runs once for each kid, so it prints three times. Card for Ana, card for Bo, card for Sam."
+    "question": "How many lines will this print?",
+    "answer": "{o:3 lines}. One for each kid.",
+    "vo": "Two lines of code. How many lines will this print? Guess before the timer ends.",
+    "vo_answer": "Three! One line for each kid in the list."
+   },
+   {
+    "type": "run",
+    "label": "cards.py",
+    "run_at": 0.9,
+    "out_gap": 0.9,
+    "rows": 3,
+    "lines": [
+     "kids = [\"Ana\",\"Bo\",\"Sam\"]",
+     "",
+     "for kid in kids:",
+     "    print(\"Card for\", kid)"
+    ],
+    "active": [
+     2,
+     3
+    ],
+    "output": [
+     "Card for Ana",
+     "Card for Bo",
+     "Card for Sam"
+    ],
+    "note": "The loop runs {c:once} for each item.",
+    "vo": "Here's why. A for loop takes the items one by one. Ana, then Bo, then Sam. Each time, it runs the print line once."
+   },
+   {
+    "type": "run",
+    "label": "cards.py",
+    "run_at": 2.2,
+    "out_gap": 0.7,
+    "rows": 4,
+    "lines": [
+     "kids = [\"Ana\",\"Bo\",\"Sam\"]",
+     "kids.append(\"Dee\")",
+     "",
+     "for kid in kids:",
+     "    print(\"Card for\", kid)"
+    ],
+    "active": [
+     1
+    ],
+    "output": [
+     "Card for Ana",
+     "Card for Bo",
+     "Card for Sam",
+     "Card for Dee"
+    ],
+    "stamp": "{c:4 LINES.} Same loop.",
+    "vo": "Add a fourth kid, and it prints four lines. You didn't write a single new print."
    },
    {
     "type": "statement",
@@ -810,11 +907,60 @@
      "ONCE FOR",
      "{c:EACH ITEM}."
     ],
-    "sub": "Add a 4th kid: {o:A} 3 prints  {c:B} 4 prints",
-    "vo": "A for loop repeats once for each item. Your turn: add a fourth kid to the list. How many times does it print? A, three. Or B, four. Comment your answer."
+    "sub": "Next: a loop that stops on its own.",
+    "vo": "A for loop runs once for each item. Next, a loop that keeps going until something changes."
    }
   ],
-  "caption": "You hand one card to each of 3 kids. How many cards? That's exactly how a for loop thinks. 🃏\n\nThe for loop, explained:\n→ it runs once for each item in a list\n→ 3 items in the list means 3 runs\n→ it stops on its own when the items run out\n\nYour turn: add a 4th kid. How many prints? A) 3 B) 4. Comment A or B. I reply to every one.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie"
+  "caption": "Two lines of code. How many lines will this print? 🃏\n\nThe for loop, explained:\n→ it runs its code once for each item in a list\n→ 3 items means 3 runs\n→ add an item and it runs once more, with no new code\n\nQuick check: 5 kids in the list. How many cards get printed? Comment your answer.\n\n#LearnToCode #ForLoop #Loops #TechEducation #CodeNewbie",
+  "brief": {
+   "cluster": "Loops",
+   "objective": "A for loop runs its code once for each item in a list.",
+   "payoff": "3 items, 3 runs. Add an item and it runs once more, with no new code.",
+   "archetype": "prediction",
+   "ending": "series",
+   "curiosity_gap": "Two lines of code. How many lines of output?",
+   "viewer_wants": "To check their guess.",
+   "answered_in_video": "Yes: the countdown reveal at about 10 s, then the code runs on screen.",
+   "works_standalone": "Yes: for kid in kids reads like English; the list of names is visible.",
+   "silent_first_frame": "Yes: the code card and the question are on screen as text.",
+   "hooks": [
+    {
+     "line": "Two lines of code. How many lines will this print?",
+     "archetype": "prediction",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 4,
+      "visual": 5,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "Most beginners copy the same line 3 times. There's a better way.",
+     "archetype": "mistake",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 3,
+      "relevance": 4
+     }
+    },
+    {
+     "line": "Watch one line of code deal a card to every kid.",
+     "archetype": "visual-transformation",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 4,
+      "visual": 4,
+      "relevance": 4
+     }
+    }
+   ],
+   "scenes_plan": "quiz (code + question + countdown, loop lines light up) → run: output appears line by line → run: append a 4th kid, 4 lines → series card"
+  }
  },
  {
   "id": 24,
@@ -826,40 +972,68 @@
   ],
   "scenes": [
    {
-    "type": "ask",
+    "type": "run",
+    "open": true,
     "kicker": "{c:WHILE LOOP}",
-    "question": [
-     "You stir the soup",
-     "and check the pot.",
-     "When do you stop?"
-    ],
-    "options": [
-     "After 10 stirs",
-     "When it boils"
-    ],
-    "correct": 1,
-    "answer": "{c:B}. Keep going {o:while} it's not boiling.",
-    "vo": "You're stirring soup and checking the pot. When do you stop? A, after ten stirs. Or B, when it boils.",
-    "vo_answer": "B! You keep going while it's not boiling yet. In code, that's a while loop."
-   },
-   {
-    "type": "code",
-    "label": "countdown.py",
+    "label": "charge.py",
+    "countdown": true,
+    "out_gap": 0.8,
+    "rows": 4,
     "lines": [
-     "x = 3",
-     "while x > 0:",
-     "    print(x)",
-     "    x = x - 1",
-     "",
-     "# 3 2 1"
+     "battery = 96",
+     "while battery < 100:",
+     "    battery = battery + 1",
+     "    print(battery)"
     ],
     "active": [
      1,
      2,
      3
     ],
-    "note": "When x is {c:0}, the loop {o:stops}.",
-    "vo": "Here's a while loop in code. X starts at three. While x is greater than zero, it prints x, then takes one away. It prints three, two, one, then stops."
+    "output": [
+     "97",
+     "98",
+     "99",
+     "100"
+    ],
+    "question": "Where does it stop charging?",
+    "meter": {
+     "min": 0,
+     "max": 100,
+     "unit": "%",
+     "start": 96
+    },
+    "stamp": "{c:STOPS AT 100}",
+    "vo": "The battery is at ninety six. Watch this while loop charge it. Where does it stop?",
+    "vo_answer": "One hundred! There's no stop command. The loop stops by itself."
+   },
+   {
+    "type": "eval",
+    "kicker": "UNDER THE HOOD",
+    "step_gap": 1.2,
+    "steps": [
+     "96 < 100 → True → charge",
+     "99 < 100 → True → charge",
+     "100 < 100 → False → stop"
+    ],
+    "note": "It checks {c:before} every round.",
+    "vo": "Before every round, the loop asks: is the battery below one hundred? True, it charges once more. At one hundred, the answer is False, so it stops."
+   },
+   {
+    "type": "analogy",
+    "title": "STIRRING SOUP",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "cross",
+      "label": "{o:Not boiling}\nkeep stirring"
+     },
+     {
+      "icon": "check",
+      "label": "{c:Boiling}\nstop"
+     }
+    ],
+    "vo": "You do this in real life too. You keep stirring while the soup isn't boiling. You never count the stirs."
    },
    {
     "type": "statement",
@@ -867,10 +1041,60 @@
      "REPEAT WHILE",
      "IT'S {c:TRUE}."
     ],
-    "sub": "Delete x = x - 1: {o:A} 3 2 1  {c:B} never stops",
-    "vo": "A while loop repeats while its condition is True. Your turn: delete the last line. What happens? A, it prints three, two, one. Or B, it never stops. Comment your answer."
+    "sub": "It stops the moment it's False.",
+    "vo": "A while loop repeats while its condition is True, and stops the moment it's False."
    }
   ],
-  "caption": "You stir soup until it boils. You don't count stirs. That's a while loop. 🍲\n\nThe while loop, explained:\n→ it checks a condition before every round\n→ the body runs while the condition is True\n→ something inside must make it False, or it never stops\n\nYour turn: delete the last line. A) prints 3 2 1 B) never stops. Comment A or B. I reply to every one.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie"
+  "caption": "The battery is at 96. There's no stop command. So where does this loop stop? 🔋\n\nThe while loop, explained:\n→ it checks its condition before every round\n→ it repeats while the condition is True\n→ it stops the moment the condition is False\n\nQuick check: start the battery at 100. How many times does it charge? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
+  "brief": {
+   "cluster": "Loops",
+   "objective": "A while loop repeats while its condition is True, checks before every round, and stops when it's False.",
+   "payoff": "A while loop keeps going until its condition becomes False.",
+   "archetype": "visual-transformation",
+   "ending": "takeaway",
+   "curiosity_gap": "There's no stop command in the code. Where will it stop, and why?",
+   "viewer_wants": "To see the battery fill and where it stops.",
+   "answered_in_video": "Yes: the battery stops at 100 at about 12 s, then each check is shown.",
+   "works_standalone": "Yes: everyone knows a charging battery.",
+   "silent_first_frame": "Yes: code, question and a battery bar are on screen.",
+   "hooks": [
+    {
+     "line": "Watch this code charge the battery. Where does it stop?",
+     "archetype": "visual-transformation",
+     "scores": {
+      "stop": 5,
+      "curiosity": 4,
+      "clarity": 4,
+      "visual": 5,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "This loop never stops. Can you spot why?",
+     "archetype": "code-trap",
+     "scores": {
+      "stop": 5,
+      "curiosity": 5,
+      "clarity": 3,
+      "visual": 4,
+      "relevance": 3
+     }
+    },
+    {
+     "line": "You stir soup until it boils. How many stirs is that?",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 2,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 3,
+      "relevance": 4
+     }
+    }
+   ],
+   "override_note": "The code-trap hook is saved for EP26 (infinite loops).",
+   "scenes_plan": "run with a battery meter (question + countdown, 97 98 99 100, STOPS AT 100) → eval: each check True/False → analogy: stirring soup → takeaway card"
+  }
  }
 ]

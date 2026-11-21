@@ -20,12 +20,15 @@ More detail: content/voice.md (teaching rules, writing for the ear, pronunciatio
 - The user decides the order. When they insert a topic, renumber the unposted episodes after it
   and re-render them (the EP number is drawn into every video).
 
-## Reel format (from EP22, 20 Nov 2026)
-Start with a real-life question anyone can answer, with two choices (A / B) and the concept name on
-screen from frame 0; a 3-2-1 countdown with "Comment A or B"; the reveal; then the same situation in
-code, explained line by line; then a recap card ending on an A/B question about the code.
-30 to 45 seconds, one concept. Never open on a code puzzle or an unexplained setup: the user found
-both confusing. Details: content/voice.md rules 5 to 7.
+## Production standard (permanent, from EP22)
+Every reel follows **docs/PRODUCTION_STANDARD.md**: hook (0-3 s) → challenge → reveal and
+explanation → application → payoff, 25 to 50 s. Before production each episode gets a `brief` in
+topics.json: objective, payoff, answers to the five hook-readiness questions, three hook candidates
+of different archetypes scored /25, the chosen hook, and the ending type. `pipeline/lint_content.py`
+enforces it (banned openers, archetype rotation, no repeated opening scene or ending, short
+on-screen text). Plan ahead with **docs/PLAN_NEXT_10.md** (rolling 10 episodes).
+- Hooks must be understood by a beginner in 2 seconds; never ask about code not yet taught.
+- Consistent brand, varied scenes: rotate archetypes, openings and endings.
 - Render once, publish once, then evaluate. Never delete and repost to fix low reach.
 - At least 5 hours between posts.
 

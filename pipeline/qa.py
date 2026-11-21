@@ -30,7 +30,10 @@ def contact_sheet(path, dur, dest):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", filt, "-frames:v", "1", dest], check=True)
 
 
-def MAX_LEN(ep_id): return 45 if int(ep_id) >= 22 else 65
+def MAX_LEN(ep_id): return 50 if int(ep_id) >= 22 else 65
+
+
+def MIN_LEN(ep_id): return 25 if int(ep_id) >= 22 else 15
 
 
 def run(ep_id):
@@ -45,8 +48,8 @@ def run(ep_id):
         ("30 fps", abs(fps - 30) < .01),
         ("h264 video", v["codec_name"] == "h264"),
         ("aac audio present", a is not None and a["codec_name"] == "aac"),
-        # from EP22 reels are 30-45 s (content/voice.md rule 6)
-        (f"duration 15-{MAX_LEN(ep_id)}s ({dur:.1f}s)", 15 <= dur <= MAX_LEN(ep_id)),
+        # from EP22: 25-50 s (docs/PRODUCTION_STANDARD.md section 1)
+        (f"duration {MIN_LEN(ep_id)}-{MAX_LEN(ep_id)}s ({dur:.1f}s)", MIN_LEN(ep_id) <= dur <= MAX_LEN(ep_id)),
         (f"loudness about -14 LUFS ({i:.1f})", -16.5 <= i <= -11.5),
         (f"true peak <= -1 dBTP ({tp:.1f})", tp <= -0.5),
         ("caption.txt present", os.path.exists(os.path.join(d, "caption.txt"))),

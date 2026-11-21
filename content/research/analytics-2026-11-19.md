@@ -185,3 +185,13 @@ The 26 Nov review compares these with EP20 and EP21 (same teaching order, 60 s).
 understand it and wants to answer it. EP22 to EP24 now open on a real-life A/B question (ticket,
 dealing cards, stirring soup) with a countdown, then show the same situation in code, then end on an
 A/B question about the code. 40 to 43 s. Ideas and sources: attention-ideas-2026-11-20.md.
+
+---
+
+# Decision 3 (21 Nov): a permanent production standard
+
+The user set a permanent standard for every reel (docs/PRODUCTION_STANDARD.md) and a rolling
+10-episode plan (docs/PLAN_NEXT_10.md), so hooks, pacing and endings aren't decided from scratch.
+EP22 to EP24 were rebuilt under it with three different hook archetypes (real-world, prediction,
+visual-transformation), three different openings (ask, quiz, run with a battery meter) and three
+different endings (contrast, series, takeaway). 37 to 44 s.

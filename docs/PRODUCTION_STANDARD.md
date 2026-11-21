@@ -1,0 +1,192 @@
+# Production standard (permanent, from EP22, 21 Nov 2026)
+
+Every reel follows this standard. The goal isn't "a Python video": it's a repeatable format that
+makes a viewer stop scrolling, stay, understand, and want the next episode. Nothing here is decided
+from scratch per episode; what changes per episode is the hook, the visual story and the scenes.
+
+The standard works together with `CLAUDE.md` (Rule 1: every line understandable by a beginner) and
+`content/voice.md` (writing for the ear, pronunciation). Where they overlap, the stricter rule wins.
+
+---
+
+## 1. The framework (about 35 to 45 s; the concept decides the pacing)
+
+| Time | Beat | Job |
+|---|---|---|
+| 0 to 3 s | **Hook** | Interrupt the scroll and open a curiosity gap. |
+| 3 to 8 s | **Challenge / problem** | Give the viewer something to predict, solve or understand. |
+| 8 to 20 s | **Reveal / explanation** | Show what actually happens, then why, visually. |
+| 20 to 32 s | **Application** | Connect it to code, a real situation, or a second example. |
+| 32 to 40 s | **Payoff** | One memorable takeaway and a satisfying ending. |
+
+Hard limits: 25 to 50 s (QA fails outside that from EP22 on).
+
+## 2. Hooks: the most important rule
+
+**Never start with** "Today we're going to learn…", "In Python, there is…", "In programming, …",
+"Let's understand…", "Have you ever wondered…", a definition, a long introduction, or branding that
+uses up the first seconds. The content check rejects these openers.
+
+**Every episode picks one archetype:**
+
+| Archetype | Formula | Example |
+|---|---|---|
+| `prediction` | Predict the output | "How many lines will this print?" |
+| `code-trap` | Code looks right, something unexpected happens | "This loop looks fine. It never ends." |
+| `challenge` | A short task | "You have 3 seconds. Which line runs?" |
+| `surprise` | An unexpected outcome | "Python just turned 10 into False. How?" |
+| `mistake` | A common error | "Most beginners make this mistake." |
+| `comparison` | Two things that look alike, behave differently | "These two lines look the same. They're not." |
+| `real-world` | A relatable situation | "You're 18, but you forgot your ticket. Can you get in?" |
+| `mystery` | A result without the explanation | "Why did this loop run 3 times?" |
+| `myth-busting` | Challenge a misconception | "No, = and == are not the same." |
+| `visual-transformation` | Watch something change | "Watch the battery. The code stops it at 100." |
+
+**Rotation:** an episode can't use the same archetype as either of the two episodes before it, and
+its opening scene type must differ from the previous episode's (so the template never shows).
+
+**A hook is ready only when all five have an answer** (written in the episode's `brief`):
+1. What is the curiosity gap?
+2. What does the viewer want to know after the first 2 seconds?
+3. Is it answered within this video?
+4. Does it work for someone who hasn't seen earlier episodes?
+5. Is the first frame interesting with the sound off?
+
+**And it passes our clarity rule** (19 to 20 Nov): a beginner must understand the question the first
+time they see it. A code question is fine only when the code reads like plain English
+(`for kid in kids:`) or the reel teaches it before asking. Never ask about something not yet taught.
+
+## 3. Three hook candidates, scored, before production
+
+Write three hooks with **three different archetypes** (not three rewrites of one). Score each 1 to 5:
+
+| Criterion | Meaning |
+|---|---|
+| `stop` | Scroll-stopping potential |
+| `curiosity` | How much the viewer wants the answer |
+| `clarity` | Understood in 2 seconds by a beginner |
+| `visual` | Can be shown, not just said |
+| `relevance` | Leads straight into the lesson |
+
+Pick the highest total (out of 25). If two tie, pick the higher `clarity`. Record all three in the
+episode's `brief` so we can later compare what we chose with how it performed. The score is a
+selection tool, not a prediction: audience data decides.
+
+## 4. Visual and editing standard
+
+**Stays the same (the brand):** colours, fonts, code card style, narration voice, 1080×1920,
+caption style, transition quality, the header with the EP number.
+
+**Changes every episode:** the hook structure, the visual metaphor, the scene composition and
+order, the movement, the problem shown, and how the answer is revealed. If two episodes in a row
+would look the same with the sound off, change one of them.
+
+**Motion has a reason.** Things move when the concept changes: code lines appear when explained,
+conditions light up when evaluated, values change on screen when they change in the code, output
+appears when the code runs, a wrong answer shows its consequence, a right answer gets a clear
+confirmation. No decorative motion; no scene that sits still with nothing new for more than 3 s.
+
+Scene types available (`pipeline/render.py`): `ask` (real-life A/B question with countdown),
+`run` (code + live output, optional value meter and stamp), `quiz` (code + question + countdown),
+`code`, `eval` (step-by-step evaluation), `compare`, `analogy`, `chars`, `statement`, `hook`.
+
+## 5. Teaching progression
+
+1. **Show the problem.** A situation to think about.
+2. **Let them predict.** Before the answer.
+3. **Reveal the result.** What actually happens.
+4. **Explain the mechanism.** Why it happens, not just what.
+5. **Apply it.** A new example, code, or real situation.
+6. **Reinforce it.** One takeaway they can remember.
+
+Cover at least: what it is, how it works, and one of (why it exists / a common mistake / where it's
+used). Never only the definition. Technically exact, beginner-friendly, every number on screen
+matching the narration.
+
+## 6. Retention
+
+| Time | Objective |
+|---|---|
+| 0 to 2 s | Stop the scroll |
+| 2 to 5 s | Establish curiosity |
+| 5 to 10 s | Keep the question open, but make progress |
+| 10 to 20 s | A meaningful reveal |
+| 20 to 30 s | Explanation or one more interesting layer |
+| 30 to 40 s | The payoff |
+| last seconds | A satisfying close |
+
+**Don't:** greet; repeat the hook in the explanation; leave a scene unchanged with no purpose; show
+paragraphs of text (on-screen lines stay short); explain what the viewer can already see; delay the
+answer for its own sake; end with an outro that eats the last seconds; force a call to action.
+Every few seconds the viewer should learn something, see something change, expect something, or
+get an answer.
+
+## 7. Endings
+
+Pick one per episode (`brief.ending`), and rotate them:
+- `takeaway`: "The word and needs both checks to be True."
+- `contrast`: "The word and needs both. The word or needs one."
+- `challenge`: "Now change False to True. What prints?"
+- `application`: "This is how every login check decides."
+- `series`: "Next, a loop that doesn't know when to stop."
+- `cta`: a comment or follow ask, only when it genuinely fits.
+
+No "follow for more". The ending is part of the lesson. A challenge ending must be answerable from
+what the reel just taught; A/B choices make it a one-letter comment.
+
+## 8. Planning: a learning journey, not single videos
+
+Episodes are planned in clusters (see `docs/PLAN_NEXT_10.md`, a rolling 10-episode plan). Each
+video stands on its own; the series builds knowledge. We can refer to an earlier episode, but never
+assume the viewer has seen it.
+
+## 9. Performance review
+
+Track per reel (`content/research/metrics.csv`, from Instagram and YouTube via Composio): views,
+skip rate (viewed vs swiped away), average watch time, % watched, likes, comments, shares, saves,
+follows. Retention graphs are only in the apps: check them by hand for outliers.
+
+| What we see | Where to look |
+|---|---|
+| People swipe away fast (high skip rate) | The hook and the first frame |
+| They stay at first but leave early | Pacing and setup |
+| They leave during the explanation | Simplify or improve the teaching |
+| They leave before the ending | Shorten the middle, add progression |
+| High views, few follows | The value and the series identity |
+| Strong saves and shares | What made it useful or relatable: do more of it |
+
+Compare against our own baseline (the median of our last 10 reels), not generic benchmarks.
+Record the hook archetype with each reel, so archetypes can be compared once each has 3+ reels.
+
+## 10. Workflow (every episode)
+
+1. **Topic:** concept, what the viewer already knows, the learning objective.
+2. **Payoff:** exactly what they should understand by the end.
+3. **Three hooks**, different archetypes.
+4. **Score and select.**
+5. **Storyline:** hook → challenge → reveal → explanation → application → payoff.
+6. **Narration:** natural, short, no wasted words (content/voice.md).
+7. **Scenes:** the visual for every narration line, decided before rendering.
+8. **Motion:** what moves, why, when.
+9. **Produce:** brand identity, varied visual story.
+10. **Quality check:** `lint_content.py` (brief, openers, rotation, pronunciation), `qa.py`
+    (format, length, loudness), contact sheet + frame grid by eye, run every code example.
+11. **Publish:** caption (first line = the hook), at least 5 h after the last post. Render once,
+    publish once: never delete and repost to fix reach.
+12. **Analyse:** after 48 h, update metrics.csv and the plan.
+
+## 11. Constitution
+
+- Hook before explanation. Never a generic introduction.
+- At least three hook concepts, of different archetypes, before production.
+- Every hook creates curiosity, a challenge, a problem, a surprise or a prediction, and a beginner
+  understands it in 2 seconds.
+- Every video works for someone who hasn't seen the earlier ones.
+- Teach by showing, not by text slides. Meaningful motion, not decoration.
+- Reveal without padding the suspense.
+- Technically accurate and beginner-friendly.
+- A clear payoff.
+- Consistent brand, varied scenes.
+- No forced calls to action.
+- Review published performance; change the strategy on evidence, not taste.
+- The viewer's understanding and retention come before fitting a template.
