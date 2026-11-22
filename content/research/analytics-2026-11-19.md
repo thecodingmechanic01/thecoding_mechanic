@@ -163,3 +163,26 @@ lacks the comment permission.
 4. **Retention after the reveal is still the gap.** Even EP22 averages 9 s of 77.5 s (11.6%):
    people stay through the question and the answer, then leave around 10 to 12 s.
 5. **YouTube moves separately:** a steady 40 to 200 views per Short whatever the format.
+
+---
+
+# Update, 22 Nov 16:24 UTC
+
+Instagram: 12 followers. Comments counted below are viewers' only (our replies excluded).
+
+| Reel | Opening | Age | IG views | Skip rate | Avg watch | Watch % | Likes | Comments | Saves | Shares | YouTube views |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| EP24 While loop | result first, then "how did it know?" | 8 h | **900** | **52%** | **10.8 s** | **16.9%** | 16 | 1 | **4** | 1 | **145** |
+| EP22 And / Or | fair guess question + countdown | 31 h | **1,170** | 64% | 9.3 s | 11.9% | **22** | **2** | 3 | **2** | 69 |
+| EP23 For loop | guess about an untaught concept | 26 h | 117 | 78% | 3.7 s | 5.4% | 3 | 0 | 1 | 0 | 46 |
+| EP21 = vs == | older 60 s format | 48 h | 128 | 69% | 8.1 s | 13.5% | 5 | 0 | 1 | 0 | 111 |
+
+**What it shows**
+1. **Two of three production-standard reels broke out** (EP22 and EP24, 900 to 1,170 views against a
+   previous best of 189). The one that didn't (EP23) broke the "fair question" rule.
+2. **Result-first (EP24) beats every opener so far on holding people:** the lowest skip rate ever
+   (52%), the longest average watch (10.8 s) and the best watch % of the new format (16.9%), and the
+   best YouTube start (145 views in 8 h).
+3. **Comments come from questions people can answer:** EP24's commenter pointed at the `<` as the
+   reason the loop stops (correct). EP22's came from the YES/NO guess.
+4. **Retention is improving but still the gap:** 16.9% against the 35% target.
