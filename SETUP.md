@@ -54,7 +54,7 @@ python3 pipeline/run_daily.py --id 20   # renders output/ep20/ep20.mp4 and runs 
 Look at `output/ep20/contact_sheet.png`, watch the video, then ask Claude to post it ("post ep20").
 Episodes live in `content/topics.json`; replace them with your own topics (format: docs/WORKFLOW.md).
 
-## 7. Post automatically, twice a day
+## 7. Post automatically, once a day
 Copy the prompt in `docs/SCHEDULE_PROMPTS.md` into a cloud session. Each run posts the next
 episode to Instagram and YouTube, prepares the one after, writes new episodes from
 `content/scripts/` when the queue runs low, and schedules the next run. Set your posting times in

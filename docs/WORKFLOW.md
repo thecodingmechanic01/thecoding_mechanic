@@ -66,7 +66,7 @@ The exact steps, including the double-post check, are in `docs/SCHEDULE_PROMPTS.
    category 27). Titles and tags name the concept, not a language.
 5. Add `"posted": {date, media_id, time_utc, slot, permalink, youtube_id}` to the episode and push.
 
-Rules: two slots a day (07:17 and 13:17 UTC), at least 5 hours apart; render once, publish once;
+Rules: one reel a day at 07:17 UTC (12:47 pm IST); render once, publish once;
 never delete and repost. Posting waits for the user's yes unless they have authorized the scheduled
 runs (SCHEDULE_PROMPTS.md).
 
