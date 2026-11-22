@@ -131,3 +131,35 @@ format (code challenge + 5 s countdown + analogy + application + mistake, 77.5 s
    target. More people stop, but most leave around the reveal (about 10 to 12 s in).
 4. **More engagement than any reel so far:** 12 likes and 3 saves; still no comments on Instagram.
 5. One reel, 5 hours old: a strong early signal, not a verdict. Judge at 48 h and at the 26 Nov review.
+
+---
+
+# Update, 22 Nov 01:41 UTC
+
+Instagram: 12 followers (8 on 19 Nov). YouTube comments can't be read: the YouTube connection
+lacks the comment permission.
+
+| Reel | Age | IG views | Reach | Skip rate | Avg watch | Watch % | Likes | Comments | Saves | Shares | YouTube views |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| EP22 And / Or (guess question) | 17 h | **1,117** | **879** | 64% | **9.0 s** | 11.6% | **22** | **3** | **3** | **2** | 64 |
+| EP23 For loop (predict an untaught concept) | 12 h | 109 | 68 | **78%** | **3.8 s** | 5.6% | 3 | 0 | 1 | 0 | 42 |
+| EP21 = vs == | 34 h | 127 | 76 | 68% | 8.2 s | 13.7% | 5 | 0 | 1 | 0 | 102 |
+| EP20 Switch | 41 h | 47 | 44 | 82% | 3.2 s | 5.0% | 0 | 0 | 0 | 0 | 135 |
+| EP19 Else-if | 59 h | 26 | 12 | 63% | 7.9 s | 12.1% | 0 | 0 | 0 | 0 | 110 |
+| EP18 If / else | 66 h | 126 | 96 | 76% | 7.2 s | 18.0% | 0 | 0 | 1 | 0 | 122 |
+| EP17 Type conversion | 59 h | 48 | 31 | 74% | 5.9 s | 10.3% | 1 | 0 | 0 | 0 | 156 |
+| EP16 Booleans | 85 h | 30 | 14 | 73% | 6.1 s | 10.0% | 0 | 0 | 0 | 0 | 67 |
+| EP15 Strings | 100 h | 134 | 113 | 72% | 6.1 s | 10.4% | 2 | 0 | 1 | 0 | 199 |
+
+**What it shows**
+1. **EP22 is a real breakout, not a blip:** 561 views at 5 h became 1,117 at 17 h (6 times the
+   account's previous best). First shares ever (2), first Instagram comments (3, including a
+   conversation after our reply), most likes and saves.
+2. **A fair guess question gets comments.** EP22's YES/NO could be worked out from everyday
+   English, so people answered. Our warm reply to a wrong answer brought a second comment.
+3. **EP23 is the worst opener of the new format:** the highest skip rate since Switch (78%) and
+   3.8 s average watch. It asked beginners to predict a for loop before teaching it (the problem the
+   user spotted). It also went up 5 h after EP22 while EP22 was being pushed, so both causes overlap.
+4. **Retention after the reveal is still the gap.** Even EP22 averages 9 s of 77.5 s (11.6%):
+   people stay through the question and the answer, then leave around 10 to 12 s.
+5. **YouTube moves separately:** a steady 40 to 200 views per Short whatever the format.
