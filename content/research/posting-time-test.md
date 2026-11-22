@@ -1,4 +1,9 @@
-# Posting-time test (2 reels a day)
+# Posting-time test (2 reels a day): closed 22 Nov
+
+> **Closed on 22 Nov:** the user moved to one reel a day at 07:17 UTC (12:47 pm IST), see
+> docs/DECISIONS.md. Only week A ran, with late and moved posts and format changes in between, so
+> no slot result can be read from it. The best reel so far (EP22, 1,117 views) went out at 08:57 UTC
+> on its own day's first slot.
 
 Goal: find the posting times that get the most views in the first 24 hours.
 Instagram gives no "when your followers are online" data below 100 followers, so we test.

@@ -41,7 +41,7 @@ A beginner must understand every line the first time they hear it.
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
 
 ## Posting
-- Two slots a day (07:17 and 13:17 UTC), at least 5 hours apart. Render once, publish once.
+- **One reel a day**, at 07:17 UTC (12:47 pm IST). Render once, publish once.
   **Never delete and repost** to fix low reach.
 - Instagram and YouTube Shorts through Composio: [docs/SCHEDULE_PROMPTS.md](docs/SCHEDULE_PROMPTS.md).
 

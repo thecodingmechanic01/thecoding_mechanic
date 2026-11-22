@@ -1,6 +1,6 @@
 # Scheduled posting prompts
 
-Paste these into a Claude Code cloud session (or create them as scheduled tasks) to post two reels a
+Paste these into a Claude Code cloud session (or create them as scheduled tasks) to post one reel a
 day. They read every account-specific value from `config/account.json`, so they work for any account
 that has been set up with SETUP.md. Replace `<BRANCH>` with your working branch (or `main`).
 
