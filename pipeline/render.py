@@ -340,7 +340,8 @@ def scene_compare(L, s, t):
         if p <= 0: continue
         c = COL[side["color"]]; y0 = 640 + (1 - p) * 60
         d.rounded_rectangle([x0, y0, x0 + 440, y0 + 420], 30, fill=c + (int(30 * p),), outline=c + (int(220 * p),), width=4)
-        d.text((x0 + 220, y0 + 110), side["head"], font=F_HEAD(84), fill=c + (int(255 * p),), anchor="mm")
+        hs = fit_size(d, [side["head"]], F_HEAD, 84, 400)       # long words (CONTINUE) shrink to fit the card
+        d.text((x0 + 220, y0 + 110), side["head"], font=F_HEAD(hs), fill=c + (int(255 * p),), anchor="mm")
         d.text((x0 + 220, y0 + 215), "↓", font=F_BODY(70), fill=WHITE + (int(200 * p),), anchor="mm")
         d.text((x0 + 220, y0 + 320), side["body"], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
     a, dy = (1.0, 0) if opening else reveal(t, 2.8)

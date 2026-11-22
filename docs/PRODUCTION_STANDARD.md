@@ -21,6 +21,11 @@ The standard works together with `CLAUDE.md` (Rule 1: every line understandable 
 | 45 to 55 s | **Common mistake or second layer** | The bug beginners hit, or one more useful twist. |
 | 55 to 65 s | **Payoff** | One memorable takeaway and a satisfying ending. |
 
+**Not too much code (22 Nov):** at most **two scenes that show code** per reel (`code`, `run`, `quiz`;
+lint enforces from EP25). Show where you'd use it and the common mistake as pictures and plain words
+(`analogy`, `compare`, `statement`), not as more code. The new keyword is named clearly ("the word
+break") and explained in plain words the moment it appears.
+
 Length: **at least a minute of valuable content**, 55 to 90 s (QA fails outside that from EP22 on).
 Every second has to teach: length comes from more value (application, a mistake, a second example),
 never from padding. Why this replaced the shorter formats: docs/DECISIONS.md.

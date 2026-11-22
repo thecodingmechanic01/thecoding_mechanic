@@ -23,6 +23,7 @@ Last cleaned up: 21 Nov 2026.
 | Variety | Rotate hook archetypes (no repeat within 2 episodes), opening scene type and ending type (no repeat from the previous episode). Consistent brand, varied scenes. | `PRODUCTION_STANDARD.md` §2, §4 |
 | Endings | Part of the lesson (takeaway, contrast, challenge, application, series). No "follow for more", no forced call to action. | `PRODUCTION_STANDARD.md` §7 |
 | Audio | **Voice only, no music.** | `docs/STYLE.md` |
+| Code on screen | **At most two code scenes per reel** (from EP25); uses and mistakes are shown as pictures and plain words. Keywords are always "the word break", explained in plain words the moment they appear. | `PRODUCTION_STANDARD.md` §1, `content/voice.md` |
 | Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
@@ -68,6 +69,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 22 Nov | At most two code scenes per reel; keywords named as "the word X" and explained in plain words straight away | **current** | EP25's draft had four code scenes and slipped break and continue into sentences without saying clearly what they do |
 | 22 Nov | No music: voice only (the lo-fi tune is switched off) | **current** | The user's call: the narration teaches, music adds nothing |
 | 22 Nov | One reel a day at 07:17 UTC (12:47 pm IST); the two-slot posting-time test is closed | **current** | EP22 broke out while it had the feed to itself (1,117 views); EP23, posted 5 h later, got 109. A second daily reel competes with the first while it's being pushed |
 | 21 Nov | Reply to every comment, warmly; a wrong answer gets praise for trying, the answer and reason, and what was right about it | **current** | First Instagram comment ("Yes?" on EP22) was a wrong answer; we want commenters to feel good and come back |
