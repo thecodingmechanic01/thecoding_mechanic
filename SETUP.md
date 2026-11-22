@@ -58,7 +58,7 @@ Episodes live in `content/topics.json`; replace them with your own topics (forma
 Copy the prompt in `docs/SCHEDULE_PROMPTS.md` into a cloud session. Each run posts the next
 episode to Instagram and YouTube, prepares the one after, writes new episodes from
 `content/scripts/` when the queue runs low, and schedules the next run. Set your posting times in
-`posting_times_utc` in the config.
+`posting_times_utc` (reels) and `carousel_times_utc` (carousels) in the config.
 
 ## What each file is for
 | File | What it does |

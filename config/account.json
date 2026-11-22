@@ -7,6 +7,7 @@
   "youtube_category_id": "27",
   "timezone": "Asia/Kolkata",
   "posting_times_utc": ["07:17"],
+  "carousel_times_utc": ["14:00"],
   "voice": "af_heart",
   "voice_speed": 0.9
 }

@@ -1,7 +1,7 @@
 # Scheduled posting prompts
 
-Paste these into a Claude Code cloud session (or create them as scheduled tasks) to post one reel a
-day. They read every account-specific value from `config/account.json`, so they work for any account
+Paste these into a Claude Code cloud session (or create them as scheduled tasks) to post one reel and
+one carousel a day. They read every account-specific value from `config/account.json`, so they work for any account
 that has been set up with SETUP.md. Replace `<BRANCH>` with your working branch (or `main`).
 
 ## Daily post (use once per posting time)
@@ -46,4 +46,27 @@ python3 scripts/setup_account.py --check.
 4) Schedule the next run of this same message for the next posting time (posting_times_utc in
    config/account.json) with send_later.
 End with a short summary: links to the Instagram reel and the YouTube Short.
+```
+
+## Evening carousel (once a day, carousel_times_utc in config/account.json)
+
+```
+Evening carousel run for this repo. The account owner has authorized building and posting one
+carousel a day to Instagram. Read CLAUDE.md, docs/DECISIONS.md and docs/CAROUSEL_STANDARD.md first.
+Repo: git pull on <BRANCH>.
+1) PICK the topic: the cheat sheet for the concept of today's reel (or, on the last reel of a
+   cluster in docs/PLAN_NEXT_10.md, a recap of the whole cluster). Skip a topic already in
+   content/carousels/posted.md.
+2) WRITE content/carousels/<name>.html (10 slides, copy the structure of how-code-decides.html),
+   following CAROUSEL_STANDARD.md. Run every code line on the slides in Python.
+3) BUILD: node scripts/build_carousel.js content/carousels/<name>.html output/carousels/<name>,
+   convert the PNGs to JPEG, look at every slide (nothing cut off, nothing over 25 words).
+4) POST with Composio (steps in content/carousels/posted.md): check the latest media first so a
+   restarted run never double-posts; upload each slide with scripts/upload_to_composio.sh; one
+   carousel item per slide (alt text on the cover); the CAROUSEL container in slide order with the
+   caption; publish. At least 5 h after today's reel.
+5) RECORD the post in content/carousels/posted.md, commit, push. Reply to new comments
+   (content/voice.md "Replying to comments").
+6) Schedule the next run of this same message for the next carousel time with send_later.
+End with the carousel link.
 ```
