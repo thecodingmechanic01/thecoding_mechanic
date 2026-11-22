@@ -134,7 +134,8 @@ def standard(ep, eps):
     for e in prev[-2:]:
         if e.get("brief", {}).get("archetype") == b.get("archetype"):
             p.append(f"archetype {b.get('archetype')} repeats EP{e['id']} (rotate hooks)")
-    if prev and prev[-1]["id"] >= STANDARD_FROM and prev[-1]["scenes"][0]["type"] == ep["scenes"][0]["type"]:
+    if prev and prev[-1]["id"] >= STANDARD_FROM and prev[-1]["scenes"][0]["type"] == ep["scenes"][0]["type"] \
+            and not b.get("user_override"):     # the user can ask for a repeat; record why in brief.user_override
         p.append(f"opens with the same scene type as EP{prev[-1]['id']} ({ep['scenes'][0]['type']})")
     if prev and prev[-1].get("brief", {}).get("ending") == b.get("ending"):
         p.append(f"ending {b.get('ending')} repeats EP{prev[-1]['id']}")
