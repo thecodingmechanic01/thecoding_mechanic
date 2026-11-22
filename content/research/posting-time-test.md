@@ -31,3 +31,5 @@ Decision 1). Compare slots using short-format reels only; EP15 to EP17 (long for
 **21 Nov:** EP22 (Slot A) went out at 08:57 UTC instead of 07:17 because the session worker restarted twice. Count it as Slot A, but treat its 24 h number with care. EP22 is the first reel in the production-standard format (77.5 s).
 
 **21 Nov:** EP23 (Slot B) went out at 14:06 UTC instead of 13:17, to keep 5 h after the late EP22.
+
+**22 Nov:** EP24 (Slot A) went out at 08:13 UTC instead of 07:17 (worker restart). First reel with a result-first curiosity hook (no countdown).
