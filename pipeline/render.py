@@ -685,7 +685,7 @@ def resample(a, sr_in, sr_out):
 # The channel tune: a soft lo-fi loop (Am - F - C - G, 92 BPM) with a plucked pentatonic melody,
 # bass, light kick and hat, low-passed. Generated here, so no licensing. MUSIC_LEVEL sets how loud
 # it sits under the voice (the voice peaks at 0.85); it is also ducked while she speaks.
-MUSIC_LEVEL = .04   # very low: a light texture under the voice, never competing with it
+MUSIC_LEVEL = 0.0   # 22 Nov: no music, voice only (docs/DECISIONS.md). The tune code stays for later.
 TUNE_BPM = 92
 TUNE_PROG = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
 TUNE_SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76]
@@ -744,7 +744,7 @@ def make_tune(sr, total):
 def make_audio(ep, path, plan):
     sr = 44100; total = sum(s["dur"] for s in ep["scenes"]); n = int(sr * total)
     tt = np.arange(n) / sr
-    music = make_tune(sr, total) * MUSIC_LEVEL
+    music = make_tune(sr, total) * MUSIC_LEVEL if MUSIC_LEVEL > 0 else np.zeros(n)
     vo = np.zeros(n); cur = 0
     for s, cues in zip(ep["scenes"], plan):
         for st, clip in cues:

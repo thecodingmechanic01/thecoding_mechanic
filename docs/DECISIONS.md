@@ -22,6 +22,7 @@ Last cleaned up: 21 Nov 2026.
 | Analogy | **Every episode has a real-world analogy**, right after the reveal, mapping one-to-one onto the code. | `PRODUCTION_STANDARD.md` §1 |
 | Variety | Rotate hook archetypes (no repeat within 2 episodes), opening scene type and ending type (no repeat from the previous episode). Consistent brand, varied scenes. | `PRODUCTION_STANDARD.md` §2, §4 |
 | Endings | Part of the lesson (takeaway, contrast, challenge, application, series). No "follow for more", no forced call to action. | `PRODUCTION_STANDARD.md` §7 |
+| Audio | **Voice only, no music.** | `docs/STYLE.md` |
 | Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
@@ -67,6 +68,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 22 Nov | No music: voice only (the lo-fi tune is switched off) | **current** | The user's call: the narration teaches, music adds nothing |
 | 22 Nov | One reel a day at 07:17 UTC (12:47 pm IST); the two-slot posting-time test is closed | **current** | EP22 broke out while it had the feed to itself (1,117 views); EP23, posted 5 h later, got 109. A second daily reel competes with the first while it's being pushed |
 | 21 Nov | Reply to every comment, warmly; a wrong answer gets praise for trying, the answer and reason, and what was right about it | **current** | First Instagram comment ("Yes?" on EP22) was a wrong answer; we want commenters to feel good and come back |
 | 21 Nov | Ask viewers to guess only what they can work out without the new concept (everyday logic, earlier episodes). For a new concept, show the result first and ask how or why, with no countdown. `brief.guessable_because` required when the opening has a countdown | **current** | EP23 asked beginners to predict a for loop's output before teaching what a for loop is |
@@ -86,5 +88,6 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 | 19 Nov | Short puzzle-first reels, 30 to 45 s, comment ask in the first 5 s (EP18, EP19 first version) | superseded (19 Nov evening) | Confusing: opened on code not yet explained |
 | 18 Nov | Posting-time test: two slots a day, 18 Nov to 1 Dec, compare 24 h views | superseded (22 Nov) by one reel a day | `content/research/posting-time-test.md` |
 | 17 Nov | Voiced reels (Kokoro af_heart), blueprint visual style, one idea per reel | **current** | |
+| 17 Nov | A generated lo-fi tune under the voice (later mixed very low, 0.04) | superseded (22 Nov) by voice only | |
 | 17 Nov | 7-scene formula ending on a FOLLOW outro card, 70 to 120 s; quiz scene "Your turn, mechanic"; a compare scene in every episode | superseded | Replaced by the production standard; FOLLOW outro dropped (no "follow for more") |
 | 17 Nov | Posting by Claude in Chrome or Windsor.ai | superseded (18 Nov) | Composio posts to Instagram and YouTube without a public file link |

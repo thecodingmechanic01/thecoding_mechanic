@@ -69,7 +69,7 @@ episode to Instagram and YouTube, prepares the one after, writes new episodes fr
 | `content/topics.json` | Every episode: scenes, narration, caption, posting record |
 | `content/scripts/` | Source scripts that new episodes are built from |
 | `content/pronunciations.json` | Respellings so Kokoro says tech words correctly |
-| `pipeline/render.py` | Builds the reel: visuals, Kokoro voice, music |
+| `pipeline/render.py` | Builds the reel: visuals and the Kokoro voice (no music) |
 | `pipeline/lint_content.py` | Clarity, pronunciation and caption checks before rendering |
 | `pipeline/run_daily.py` | Lint, render and QA for one episode |
 | `scripts/upload_to_composio.sh` | Uploads a finished reel to Composio storage for posting |

@@ -30,7 +30,7 @@ strings or comments. At most two text levels per scene (title + one line), short
 
 **Safe zone:** all text between y = 110 and y = 1590, clear of Instagram's UI at the top and bottom.
 
-**Audio:** female narration (Kokoro `af_heart`, speed 0.9, 0.45 s pause after each sentence) on top
-of the channel tune, a soft lo-fi loop (92 BPM, generated, no licence needed) mixed very low
-(0.04) and ducked while she speaks. No whooshes or sound effects. Loudness normalised to about
+**Audio:** voice only: female narration (Kokoro `af_heart`, speed 0.9, 0.45 s pause after each
+sentence). **No music** (since 22 Nov; the generated lo-fi tune is switched off with
+`MUSIC_LEVEL = 0` in `render.py`). No whooshes or sound effects. Loudness normalised to about
 −14 LUFS, true peak at or below −1 dBTP.
