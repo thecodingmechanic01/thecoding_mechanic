@@ -1313,5 +1313,205 @@
    "permalink": "https://www.instagram.com/reel/DgCWTQ6EToG/",
    "youtube_id": "7Ie9Sg-qNx4"
   }
+ },
+ {
+  "id": 25,
+  "slug": "break-continue",
+  "title": "Break and continue",
+  "keywords": [
+   "break and continue",
+   "loop"
+  ],
+  "brief": {
+   "cluster": "Loops",
+   "objective": "break leaves a loop completely; continue skips just the current round and carries on.",
+   "payoff": "break = stop. continue = skip.",
+   "archetype": "comparison",
+   "ending": "challenge",
+   "question_kind": "curiosity: shows both results first (1 2 vs 1 2 4 5); a beginner can't predict break or continue yet, so no countdown",
+   "curiosity_gap": "Same loop, one word changed: why does one stop at 2 and the other skip only 3?",
+   "viewer_wants": "To know what the two words do.",
+   "answered_in_video": "Yes: the cookie analogy, then each loop runs on screen.",
+   "works_standalone": "Yes: counting 1 to 5 needs no earlier episode.",
+   "silent_first_frame": "Yes: 'ONE WORD DIFFERENT', the two outputs 1 2 and 1 2 4 5, and 'Same loop. Why?' are on screen from frame 0.",
+   "hooks": [
+    {
+     "line": "Same loop, one word changed. One stops at 2, the other skips 3. Why?",
+     "archetype": "comparison",
+     "scores": {
+      "stop": 4,
+      "curiosity": 5,
+      "clarity": 4,
+      "visual": 4,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "Where did the 3 go?",
+     "archetype": "mystery",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 3,
+      "visual": 3,
+      "relevance": 4
+     }
+    },
+    {
+     "line": "You're eating cookies and one is burnt. Do you stop, or skip it?",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 3,
+      "relevance": 4
+     }
+    }
+   ],
+   "analogy": "Eating cookies from a box, one at a time: full means stop eating; a burnt one means skip it and take the next.",
+   "analogy_maps": "the cookies = the items the loop goes through; full, stop eating = break; burnt one, skip it = continue; taking the next cookie = the next round",
+   "application": "Searching a list for a name (stop with break when found); skipping empty answers (continue).",
+   "extra_layer": "Common mistake: print before the check, and 3 gets printed before break stops the loop. Where you put break decides what happens.",
+   "scenes_plan": "compare (open: 1 2 vs 1 2 4 5) → cookies analogy → run: break prints 1 2 → run: continue prints 1 2 4 5 → code: search and skip examples → run: the print-before-break mistake prints 1 2 3 → challenge card"
+  },
+  "scenes": [
+   {
+    "type": "compare",
+    "open": true,
+    "kicker": "ONE WORD DIFFERENT",
+    "left": {
+     "head": "1 2",
+     "body": "with break",
+     "color": "c"
+    },
+    "right": {
+     "head": "1 2 4 5",
+     "body": "with continue",
+     "color": "o"
+    },
+    "sub": "Same loop. Why?",
+    "vo": "Same loop. One word changed. One stops at two. The other only skips three. Why?"
+   },
+   {
+    "type": "analogy",
+    "title": "EATING COOKIES",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "cross",
+      "label": "{c:Full?}\nstop eating"
+     },
+     {
+      "icon": "check",
+      "label": "{o:Burnt one?}\nskip, take next"
+     }
+    ],
+    "vo": "Think of eating cookies from a box, one at a time. If you're full, you stop eating. That's break. If one cookie is burnt, you skip just that one and take the next. That's continue."
+   },
+   {
+    "type": "run",
+    "label": "stop.py",
+    "run_at": 1.0,
+    "out_gap": 0.9,
+    "rows": 2,
+    "lines": [
+     "for n in [1, 2, 3, 4, 5]:",
+     "    if n == 3:",
+     "        break",
+     "    print(n)"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "output": [
+     "1",
+     "2"
+    ],
+    "stamp": "{c:break} leaves the loop.",
+    "vo": "Here's break in code. The loop prints one, then two. At three, break runs, and the whole loop ends. Four and five never happen."
+   },
+   {
+    "type": "run",
+    "label": "skip.py",
+    "run_at": 1.0,
+    "out_gap": 0.8,
+    "rows": 4,
+    "lines": [
+     "for n in [1, 2, 3, 4, 5]:",
+     "    if n == 3:",
+     "        continue",
+     "    print(n)"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "output": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "stamp": "{o:continue} skips one round.",
+    "vo": "Now continue. At three, continue skips the rest of that round, so three isn't printed. Then the loop carries on with four and five."
+   },
+   {
+    "type": "code",
+    "label": "real_life.py",
+    "lines": [
+     "# Search: stop when found",
+     "for name in names:",
+     "    if name == \"Sam\":",
+     "        break",
+     "",
+     "# Skip empty answers",
+     "for reply in replies:",
+     "    if reply == \"\":",
+     "        continue"
+    ],
+    "active": [
+     3,
+     8
+    ],
+    "note": "Stop when found. Skip what's {o:empty}.",
+    "vo": "You'll use both all the time. Searching a list for a name? Stop with break the moment you find it. Reading answers where some are empty? Skip those with continue, and keep going."
+   },
+   {
+    "type": "run",
+    "label": "mistake.py",
+    "run_at": 1.2,
+    "out_gap": 0.8,
+    "rows": 3,
+    "lines": [
+     "for n in [1, 2, 3, 4, 5]:",
+     "    print(n)",
+     "    if n == 3:",
+     "        break"
+    ],
+    "active": [
+     1
+    ],
+    "output": [
+     "1",
+     "2",
+     "3"
+    ],
+    "stamp": "Order matters: {o:3} printed.",
+    "vo": "A common mistake: put the print before the check, and three gets printed before break stops the loop. Where you put break decides what happens."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "{c:BREAK} = STOP.",
+     "{o:CONTINUE} = SKIP."
+    ],
+    "sub": "Last loop, with continue: what prints?",
+    "vo": "Break means stop. Continue means skip. Your turn: in that last loop, swap break for continue. What prints now? Comment your answer."
+   }
+  ],
+  "caption": "Same loop. Change one word and it stops at 2. Change it to another and it skips 3. 🍪\n\nbreak and continue, explained:\n→ break leaves the loop completely\n→ continue skips just the current round\n→ where you put them changes what prints\n\nYour turn: in the last loop, swap break for continue. What prints? Comment your answer.\n\n#LearnToCode #Loops #ControlFlow #TechEducation #CodeNewbie"
  }
 ]
