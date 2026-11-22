@@ -1,0 +1,11 @@
+# Carousels posted
+
+| Date (UTC) | Carousel | Slides | Instagram | Source |
+|---|---|---|---|---|
+| 2026-11-22 17:53 | How code makes decisions | 10 | https://www.instagram.com/p/DgDYwuHCXKF/ (media 18230932837335499) | `how-code-decides.html` |
+
+Build: `node scripts/build_carousel.js content/carousels/<name>.html output/carousels/<name>`, then
+convert the PNGs to JPEG (Instagram wants JPEG) and post through Composio: upload each slide with
+`scripts/upload_to_composio.sh`, create one `INSTAGRAM_POST_IG_USER_MEDIA` item per slide with
+`is_carousel_item: true` (alt text on the cover), then a `media_type: CAROUSEL` container with the
+children in slide order and the caption, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.

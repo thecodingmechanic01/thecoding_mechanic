@@ -76,8 +76,11 @@ for the ear, not for someone reading.
 
 1. **No symbols in narration.** Say the words: "equals", "double equals", "greater than",
    "times", "percent", "an empty list". Code belongs on screen, not in the vo line.
-2. **Code words that are also everyday words** (and, or, not, if, in, is, for, while): say "the word
-   and", "the word or", never "and and or" or a sentence that starts with a bare "And". Heard aloud,
+2. **Code words that are also everyday words** (and, or, not, if, in, is, for, while, break,
+   continue): say "the word and", "the word break", never "and and or" or a sentence that starts with
+   a bare "And". **Every time a keyword is introduced, say in the same or the next sentence what it
+   does, in plain words** ("The word break. It stops the loop right now."). Don't slip it into the
+   middle of a sentence (EP25 draft, 22 Nov). Heard aloud,
    those sound like a stumble or a half sentence. In captions, write them in capitals: AND, OR, NOT.
 3. **No abbreviations.** "for example", not "e.g."; "versus", not "vs"; "input and output", not
    "I/O"; "and so on", not "etc."

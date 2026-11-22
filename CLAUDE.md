@@ -40,7 +40,8 @@ A beginner must understand every line the first time they hear it.
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
 
 ## Posting
-- **One reel a day**, at 07:17 UTC (12:47 pm IST). Render once, publish once.
+- **Every day: a reel at 07:17 UTC (12:47 pm IST) and a carousel at 14:00 UTC (7:30 pm IST).**
+  Carousels follow docs/CAROUSEL_STANDARD.md. Render once, publish once.
   **Never delete and repost** to fix low reach.
 - Instagram and YouTube Shorts through Composio: [docs/SCHEDULE_PROMPTS.md](docs/SCHEDULE_PROMPTS.md).
 

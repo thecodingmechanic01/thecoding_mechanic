@@ -26,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # once
 |---|---|
 | `content/topics.json` | every episode: scenes, voiceover lines, caption |
 | `content/research/` | analytics notes, research, `metrics.csv` (numbers per reel) |
-| `pipeline/render.py` | renderer (PIL frames → ffmpeg), Kokoro narration, music, mix |
+| `pipeline/render.py` | renderer (PIL frames → ffmpeg), Kokoro narration (voice only, no music) |
 | `pipeline/lint_content.py` | content gate using the Instagram skills |
 | `pipeline/qa.py` | quality gate + contact sheet |
 | `pipeline/run_daily.py` | daily job: next episode → render → QA → post package |

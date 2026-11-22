@@ -134,7 +134,8 @@ def standard(ep, eps):
     for e in prev[-2:]:
         if e.get("brief", {}).get("archetype") == b.get("archetype"):
             p.append(f"archetype {b.get('archetype')} repeats EP{e['id']} (rotate hooks)")
-    if prev and prev[-1]["id"] >= STANDARD_FROM and prev[-1]["scenes"][0]["type"] == ep["scenes"][0]["type"]:
+    if prev and prev[-1]["id"] >= STANDARD_FROM and prev[-1]["scenes"][0]["type"] == ep["scenes"][0]["type"] \
+            and not b.get("user_override"):     # the user can ask for a repeat; record why in brief.user_override
         p.append(f"opens with the same scene type as EP{prev[-1]['id']} ({ep['scenes'][0]['type']})")
     if prev and prev[-1].get("brief", {}).get("ending") == b.get("ending"):
         p.append(f"ending {b.get('ending')} repeats EP{prev[-1]['id']}")
@@ -154,6 +155,10 @@ def standard(ep, eps):
     real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask") or s.get("real_life")]
     if not real: p.append("no real-world analogy scene (analogy, chars, ask, or real_life: true)")
     elif real[0] > 2: p.append("the real-world analogy must come within the first three scenes")
+    # not too much code (22 Nov): at most 2 scenes that show code; the rest is pictures and plain words
+    if ep["id"] >= 25:
+        n_code = sum(1 for s in ep["scenes"] if s["type"] in ("code", "run", "quiz"))
+        if n_code > 2: p.append(f"{n_code} code scenes: at most 2 (show uses and mistakes as pictures, not more code)")
     first = ep["scenes"][0]["vo"].strip().lower()
     for pat in BANNED_OPENERS:
         if re.search(pat, first): p.append(f"opener matches a banned pattern ({pat}): hook before explanation")

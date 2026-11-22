@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How code makes decisions (carousel)</title>
+<style>
+  :root {
+    --navy: #081124; --navy2: #0E1E3A; --cyan: #2EC5FF; --orange: #FF8A1F;
+    --white: #F0F6FF; --muted: #8298B9; --green: #3CDC78; --card: rgba(4,10,22,.88);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden; color: var(--white);
+    background:
+      radial-gradient(ellipse at 50% 42%, var(--navy2) 0%, var(--navy) 70%),
+      var(--navy);
+    padding: 150px 120px 140px;
+    display: flex; flex-direction: column; justify-content: center; gap: 44px;
+  }
+  .slide::before {            /* blueprint grid */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(46,197,255,.07) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(46,197,255,.07) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+  .slide > * { position: relative; }
+  .badge {
+    position: absolute; top: 56px; left: 60px; font-weight: 700; font-size: 26px; letter-spacing: 1px;
+    color: var(--cyan); border: 2px solid rgba(46,197,255,.6); border-radius: 30px; padding: 10px 24px;
+    background: rgba(46,197,255,.10);
+  }
+  .num { position: absolute; top: 64px; right: 64px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 30px; color: var(--orange); }
+  .handle { position: absolute; bottom: 56px; right: 64px; font-weight: 700; font-size: 30px; color: var(--muted); }
+  .gear { position: absolute; bottom: -90px; left: -90px; width: 300px; height: 300px; border-radius: 50%;
+          border: 3px dashed rgba(255,138,31,.25); }
+  .kicker { font-weight: 700; font-size: 34px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; }
+  h1 { font-family: "DejaVu Sans", sans-serif; font-weight: 800; font-size: 92px; line-height: 1.05; letter-spacing: -1px; }
+  h2 { font-weight: 800; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; }
+  p { font-size: 42px; line-height: 1.35; font-weight: 600; }
+  .sub { font-size: 44px; color: var(--muted); font-weight: 600; line-height: 1.3; }
+  .c { color: var(--cyan); } .o { color: var(--orange); } .g { color: var(--green); }
+  .code {
+    font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 46px; line-height: 1.55;
+    background: var(--card); border: 3px solid rgba(46,197,255,.45); border-radius: 26px; padding: 36px 44px 34px;
+    white-space: pre;
+  }
+  .code .dots { display: block; margin-bottom: 14px; font-size: 26px; letter-spacing: 6px; }
+  .code .cm { color: var(--muted); }
+  .row { display: flex; gap: 28px; }
+  .card { flex: 1; border-radius: 26px; padding: 34px 32px; border: 3px solid; }
+  .card.c { border-color: var(--cyan); background: rgba(46,197,255,.10); color: var(--white); }
+  .card.o { border-color: var(--orange); background: rgba(255,138,31,.10); color: var(--white); }
+  .card .h { font-weight: 800; font-size: 56px; margin-bottom: 14px; }
+  .card.c .h { color: var(--cyan); } .card.o .h { color: var(--orange); }
+  .card .b { font-size: 36px; line-height: 1.3; font-weight: 600; }
+  .icon { font-size: 120px; line-height: 1; }
+  ol.recap { list-style: none; counter-reset: r; display: flex; flex-direction: column; gap: 22px; }
+  ol.recap li { counter-increment: r; font-size: 44px; font-weight: 700; line-height: 1.25;
+                background: var(--card); border: 2px solid rgba(46,197,255,.35); border-radius: 20px; padding: 20px 28px 20px 96px; position: relative; }
+  ol.recap li::before { content: counter(r); position: absolute; left: 28px; top: 50%; transform: translateY(-50%);
+                        font-family: "DejaVu Sans Mono", monospace; color: var(--orange); font-size: 46px; font-weight: 800; }
+  .save { display: inline-block; align-self: flex-start; background: var(--orange); color: var(--navy);
+          font-weight: 800; font-size: 54px; border-radius: 60px; padding: 26px 56px; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide" id="s1">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">1/10</div>
+  <div class="kicker">Coding foundations</div>
+  <h1>HOW CODE MAKES <span class="c">DECISIONS</span></h1>
+  <p class="sub"><span class="c">True</span>, <span class="o">False</span>, if, else, AND, OR.<br>In 8 swipes. →</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 2 STAKE -->
+<section class="slide" id="s2">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">2/10</div>
+  <h2>Every app decides things <span class="o">all day</span>.</h2>
+  <p>Let you in. Give you a discount. Send an alert.</p>
+  <p class="sub">It all comes down to one question with only two answers.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 3 TRUE OR FALSE -->
+<section class="slide" id="s3">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">3/10</div>
+  <div class="kicker">Step 1</div>
+  <h2>Everything starts with <span class="c">True</span> or <span class="o">False</span></h2>
+  <p>A check has only two answers, like a light switch: on or off.</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span>10 &gt; 3   <span class="cm">→</span> <span class="c">True</span>
+3 &gt; 10   <span class="cm">→</span> <span class="c">False</span></div>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 4 IF -->
+<section class="slide" id="s4">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">4/10</div>
+  <div class="kicker">Step 2 · if</div>
+  <h2>Do this only when it's <span class="c">True</span></h2>
+  <p>Raining? Take an umbrella. ☂️<br>The code inside the if runs only when the answer is True.</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span><span class="o">if</span> raining:
+    print("Umbrella")</div>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 5 ELSE -->
+<section class="slide" id="s5">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">5/10</div>
+  <div class="kicker">Step 3 · else</div>
+  <h2>else is the <span class="o">plan B</span></h2>
+  <p>Not raining? Wear sunglasses. 🕶️<br>The word else runs when the answer is False.</p>
+  <div class="row">
+    <div class="card c"><div class="h">if</div><div class="b">runs when it's True</div></div>
+    <div class="card o"><div class="h">else</div><div class="b">runs when it's False</div></div>
+  </div>
+  <p class="sub">Exactly one of the two runs. Never both.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 6 ELSE IF -->
+<section class="slide" id="s6">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">6/10</div>
+  <div class="kicker">Step 4 · else if</div>
+  <h2>More than two choices?</h2>
+  <p>A grade can be A, B, C or F. The code checks from <span class="c">top to bottom</span>.</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span><span class="o">if</span> score &gt;= 90:   <span class="cm"># A</span>
+<span class="o">elif</span> score &gt;= 80: <span class="cm"># B</span>
+<span class="o">elif</span> score &gt;= 70: <span class="cm"># C</span>
+<span class="o">else</span>:             <span class="cm"># F</span></div>
+  <p class="sub">The first <span class="c">True</span> wins. The rest are skipped.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 7 = vs == -->
+<section class="slide" id="s7">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">7/10</div>
+  <div class="kicker">Don't mix these up</div>
+  <h2><span class="c">=</span> stores. <span class="o">==</span> asks.</h2>
+  <p>One equals sign puts a value in a box. Two equals signs ask a question.</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span>x <span class="c">=</span> 5    <span class="cm"># stores 5 in x</span>
+x <span class="o">==</span> 5   <span class="cm"># asks: is x 5?</span></div>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 8 AND / OR -->
+<section class="slide" id="s8">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">8/10</div>
+  <div class="kicker">Step 5 · two checks at once</div>
+  <h2><span class="c">AND</span> needs both. <span class="o">OR</span> needs one.</h2>
+  <div class="row">
+    <div class="card c"><div class="h">AND 🎟️</div><div class="b">A concert needs age 18 AND a ticket.</div></div>
+    <div class="card o"><div class="h">OR 🏷️</div><div class="b">A discount needs a membership OR a coupon.</div></div>
+  </div>
+  <p class="sub">One False makes the whole AND False.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 9 RECAP -->
+<section class="slide" id="s9">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">9/10</div>
+  <div class="kicker">Recap · screenshot this</div>
+  <h2>How code decides</h2>
+  <ol class="recap">
+    <li>Every check is <span class="c">True</span> or <span class="o">False</span></li>
+    <li><span class="o">if</span> runs when it's True</li>
+    <li><span class="o">else</span> runs when it's False</li>
+    <li><span class="o">else if</span>: the first True wins</li>
+    <li><span class="c">=</span> stores, <span class="o">==</span> asks</li>
+    <li><span class="c">AND</span> needs both, <span class="o">OR</span> needs one</li>
+  </ol>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+<!-- 10 CTA -->
+<section class="slide" id="s10">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">10/10</div>
+  <h2>Save this for the next time you write an <span class="o">if</span>.</h2>
+  <div class="save">SAVE 🔖</div>
+  <p class="sub">A new coding concept every day, explained simply.<br><span class="c">@thecoding_mechanic</span></p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+</body>
+</html>

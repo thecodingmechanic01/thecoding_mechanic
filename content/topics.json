@@ -1313,5 +1313,185 @@
    "permalink": "https://www.instagram.com/reel/DgCWTQ6EToG/",
    "youtube_id": "7Ie9Sg-qNx4"
   }
+ },
+ {
+  "id": 25,
+  "slug": "break-continue",
+  "title": "Break and continue",
+  "keywords": [
+   "break and continue",
+   "loop"
+  ],
+  "brief": {
+   "cluster": "Loops",
+   "objective": "break leaves a loop completely; continue skips just the current round and carries on.",
+   "payoff": "break = stop. continue = skip.",
+   "archetype": "mystery",
+   "ending": "challenge",
+   "question_kind": "curiosity: shows the result first (the search stops at box 3); a beginner can't predict break yet, so no countdown",
+   "curiosity_gap": "The keys were in box 3 and the code stopped. Boxes 4 and 5 were never opened. Which word made it stop?",
+   "viewer_wants": "To know which word stopped the search, and how.",
+   "answered_in_video": "Yes: the drawer analogy, then break and continue each run on screen.",
+   "works_standalone": "Yes: everyone has searched for their keys.",
+   "silent_first_frame": "Yes: the code, 'Searching 5 boxes for your keys.' and the search output start within a second.",
+   "hooks": [
+    {
+     "line": "Watch this code search 5 boxes for your keys. It stops at box 3. Which word made it stop?",
+     "archetype": "mystery",
+     "scores": {
+      "stop": 5,
+      "curiosity": 4,
+      "clarity": 5,
+      "visual": 5,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "Same loop, one word changed. One stops at 2, the other skips 3. Why?",
+     "archetype": "comparison",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 2,
+      "visual": 3,
+      "relevance": 5
+     }
+    },
+    {
+     "line": "You're eating cookies and one is burnt. Do you stop, or skip it?",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 3,
+      "relevance": 4
+     }
+    }
+   ],
+   "analogy": "Searching drawers for your keys: found them, stop searching; a locked drawer, skip it and try the next.",
+   "analogy_maps": "the drawers = the items the loop goes through; found the keys, stop = break; locked drawer, skip to the next = continue",
+   "application": "Searching contacts for one name (break once found); reading form answers and skipping the empty ones (continue). Shown as a picture, not code.",
+   "extra_layer": "The mix-up: use continue where you meant break, and the search keeps going even after it finds the keys (shown in the difference card, no extra code).",
+   "scenes_plan": "run (open: the code searches 5 boxes, stops at box 3, 'the word break') → drawers analogy naming both words → run: continue skips locked box 2 → THE DIFFERENCE card → where you'll use them (picture) → challenge card. Two code scenes only.",
+   "user_override": "22 Nov: the user asked for an everyday, watch-it-happen opening like EP24's charging battery, so EP25 also opens on code running live (run scene).",
+   "user_note": "22 Nov: the user found too much code and the two words not clearly named or explained. Cut from four code scenes to two; every mention is 'the word break' / 'the word continue', each followed by what it does in plain words."
+  },
+  "scenes": [
+   {
+    "type": "run",
+    "open": true,
+    "kicker": "{c:BREAK} AND {o:CONTINUE}",
+    "label": "keys.py",
+    "run_at": 1.2,
+    "out_gap": 0.9,
+    "rows": 4,
+    "lines": [
+     "for box in [1,2,3,4,5]:",
+     "    print(\"Box\", box)",
+     "    if box == 3:",
+     "        print(\"Keys!\")",
+     "        break"
+    ],
+    "active": [
+     4
+    ],
+    "output": [
+     "Box 1",
+     "Box 2",
+     "Box 3",
+     "Keys!"
+    ],
+    "question": "Searching 5 boxes for your keys.",
+    "stamp": "Box 4 and 5? {o:Never opened.}",
+    "note": "The word {c:break}: stop the loop right now.",
+    "vo": "Watch this code look for your keys in five boxes.",
+    "vo_answer": "Keys in box three, and it stopped. Boxes four and five were never opened. One word did that. The word break."
+   },
+   {
+    "type": "analogy",
+    "title": "SEARCHING DRAWERS",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "check",
+      "label": "{c:Found the keys?}\nstop searching"
+     },
+     {
+      "icon": "cross",
+      "label": "{o:Drawer locked?}\nskip, try the next"
+     }
+    ],
+    "vo": "Think of looking for your keys in drawers. Found them? You stop looking. In code, that's the word break. A drawer is locked? You skip it, and check the next one. That's the word continue."
+   },
+   {
+    "type": "run",
+    "label": "skip.py",
+    "run_at": 1.0,
+    "out_gap": 0.8,
+    "rows": 4,
+    "lines": [
+     "for box in [1,2,3,4,5]:",
+     "    if box == 2:  # locked",
+     "        continue",
+     "    print(\"Box\", box)"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "output": [
+     "Box 1",
+     "Box 3",
+     "Box 4",
+     "Box 5"
+    ],
+    "stamp": "Box 2 {o:skipped}. The rest checked.",
+    "vo": "Here's the word continue in code. Box two is locked, so continue skips just that box. The search carries on with three, four and five."
+   },
+   {
+    "type": "compare",
+    "kicker": "THE DIFFERENCE",
+    "left": {
+     "head": "BREAK",
+     "body": "stops the whole loop",
+     "color": "c"
+    },
+    "right": {
+     "head": "CONTINUE",
+     "body": "skips one round",
+     "color": "o"
+    },
+    "sub": "Mix them up: the search never stops.",
+    "vo": "So, the word break stops the whole loop. The word continue skips just one round, and keeps going. Mix them up, and your search keeps going, even after it finds the keys."
+   },
+   {
+    "type": "analogy",
+    "title": "WHERE YOU'LL USE THEM",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "check",
+      "label": "{c:Found the name?}\nbreak"
+     },
+     {
+      "icon": "cross",
+      "label": "{o:Empty answer?}\ncontinue"
+     }
+    ],
+    "vo": "You'll use them whenever code searches through a list. Looking for one name in your contacts? Stop with the word break once you find it. Reading form answers where some are empty? Skip those with the word continue."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "{c:BREAK} = STOP.",
+     "{o:CONTINUE} = SKIP."
+    ],
+    "sub": "Swap break for continue. How many boxes?",
+    "vo": "The word break means stop. The word continue means skip. Your turn: in the keys code, swap break for continue. How many boxes get checked now? Comment your answer."
+   }
+  ],
+  "caption": "This code searches 5 boxes for your keys and stops at box 3. One word did that. 🔑\n\nBREAK and CONTINUE, explained:\n→ the word BREAK stops the whole loop right away\n→ the word CONTINUE skips just one round and keeps going\n→ mix them up and your search never stops\n\nYour turn: swap BREAK for CONTINUE in the keys code. How many boxes get checked? Comment your answer.\n\n#LearnToCode #Loops #ControlFlow #TechEducation #CodeNewbie"
  }
 ]

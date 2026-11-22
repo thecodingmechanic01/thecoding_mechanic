@@ -267,11 +267,11 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
         code_part, hsh, comment = show.partition("#")
         toks = []
         for k, part in enumerate(re.split(r'("[^"]*"?)', code_part)):
-            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
+            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
         if hsh: toks.append((hsh + comment, True))
         for tok, plain in toks:
             if not tok: continue
-            c = WHITE if plain else ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            c = WHITE if plain else ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
             d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
         if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
             d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
@@ -331,16 +331,21 @@ def scene_statement(L, s, t):
 
 def scene_compare(L, s, t):
     d = ImageDraw.Draw(L, "RGBA")
-    if s.get("kicker"): a, dy = reveal(t, .1); draw_rich_center(L, 470, "{o:" + s["kicker"] + "}", F_HEAD(44), a, dy)
+    opening = s.get("open", False)     # an opening comparison is fully visible on frame 0
+    if s.get("kicker"):
+        a, dy = (1.0, 0) if opening else reveal(t, .1)
+        draw_rich_center(L, 470, "{o:" + s["kicker"] + "}", F_HEAD(44), a, dy)
     for k, (side, x0) in enumerate([(s["left"], 80), (s["right"], 560)]):
-        p = ease_out((t - .2 - k * 1.2) / APPEAR)
+        p = 1.0 if opening else ease_out((t - .2 - k * 1.2) / APPEAR)
         if p <= 0: continue
         c = COL[side["color"]]; y0 = 640 + (1 - p) * 60
         d.rounded_rectangle([x0, y0, x0 + 440, y0 + 420], 30, fill=c + (int(30 * p),), outline=c + (int(220 * p),), width=4)
-        d.text((x0 + 220, y0 + 110), side["head"], font=F_HEAD(84), fill=c + (int(255 * p),), anchor="mm")
+        hs = fit_size(d, [side["head"]], F_HEAD, 84, 400)       # long words (CONTINUE) shrink to fit the card
+        d.text((x0 + 220, y0 + 110), side["head"], font=F_HEAD(hs), fill=c + (int(255 * p),), anchor="mm")
         d.text((x0 + 220, y0 + 215), "↓", font=F_BODY(70), fill=WHITE + (int(200 * p),), anchor="mm")
         d.text((x0 + 220, y0 + 320), side["body"], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
-    a, dy = reveal(t, 2.8); draw_rich_center(L, 1140, s["sub"], F_HEAD(56), a, dy)
+    a, dy = (1.0, 0) if opening else reveal(t, 2.8)
+    draw_rich_center(L, 1140, s["sub"], F_HEAD(56), a, dy)
 
 
 def scene_quiz(L, s, t):
@@ -681,7 +686,7 @@ def resample(a, sr_in, sr_out):
 # The channel tune: a soft lo-fi loop (Am - F - C - G, 92 BPM) with a plucked pentatonic melody,
 # bass, light kick and hat, low-passed. Generated here, so no licensing. MUSIC_LEVEL sets how loud
 # it sits under the voice (the voice peaks at 0.85); it is also ducked while she speaks.
-MUSIC_LEVEL = .04   # very low: a light texture under the voice, never competing with it
+MUSIC_LEVEL = 0.0   # 22 Nov: no music, voice only (docs/DECISIONS.md). The tune code stays for later.
 TUNE_BPM = 92
 TUNE_PROG = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
 TUNE_SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76]
@@ -740,7 +745,7 @@ def make_tune(sr, total):
 def make_audio(ep, path, plan):
     sr = 44100; total = sum(s["dur"] for s in ep["scenes"]); n = int(sr * total)
     tt = np.arange(n) / sr
-    music = make_tune(sr, total) * MUSIC_LEVEL
+    music = make_tune(sr, total) * MUSIC_LEVEL if MUSIC_LEVEL > 0 else np.zeros(n)
     vo = np.zeros(n); cur = 0
     for s, cues in zip(ep["scenes"], plan):
         for st, clip in cues:
