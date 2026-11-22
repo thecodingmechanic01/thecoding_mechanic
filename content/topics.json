@@ -1304,6 +1304,14 @@
    "application": "A game loop (while lives > 0) and a phone asking for a pin until it's right.",
    "extra_layer": "Common mistake: forget the line that changes the battery, and the loop never stops.",
    "question_kind": "curiosity: shows the result first; a beginner can't predict a while loop yet, so no countdown"
+  },
+  "posted": {
+   "date": "2026-11-22",
+   "media_id": "18182082955443635",
+   "time_utc": "2026-11-22T08:13:22Z",
+   "slot": "A-1247IST (late: 13:43 IST, worker restart)",
+   "permalink": "https://www.instagram.com/reel/DgCWTQ6EToG/",
+   "youtube_id": "7Ie9Sg-qNx4"
   }
  }
 ]
