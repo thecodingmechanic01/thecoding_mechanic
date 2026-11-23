@@ -22,8 +22,8 @@ Last cleaned up: 21 Nov 2026.
 | Analogy | **Every episode has a real-world analogy**, right after the reveal, mapping one-to-one onto the code. | `PRODUCTION_STANDARD.md` §1 |
 | Variety | Rotate hook archetypes (no repeat within 2 episodes), opening scene type and ending type (no repeat from the previous episode). Consistent brand, varied scenes. | `PRODUCTION_STANDARD.md` §2, §4 |
 | Endings | Part of the lesson (takeaway, contrast, challenge, application, series). No "follow for more", no forced call to action. | `PRODUCTION_STANDARD.md` §7 |
-| Audio | **Teaching reels: voice only, no music.** Evening carousel reels: music only (no voice). | `docs/STYLE.md` |
-| Carousels | One every evening at 7:30 pm IST: 10 slides (1080×1350), **posted as a reel with music** (the slides played in order on a 9:16 canvas, the generated lo-fi tune underneath). | `docs/CAROUSEL_STANDARD.md` |
+| Audio | **Teaching reels: voice only, no music.** Evening carousel posts: a music track, added by the user in the Instagram app. | `docs/STYLE.md` |
+| Carousels | One every evening at 7:30 pm IST: a normal **carousel post with music** (10 slides, 1080×1350). The API can't add music, so Claude prepares the slides, caption and a music mood and sends them; the user posts from the Instagram app and picks the track. | `docs/CAROUSEL_STANDARD.md` |
 | Code on screen | **At most two code scenes per reel** (from EP25); uses and mistakes are shown as pictures and plain words. Keywords are always "the word break", explained in plain words the moment they appear. | `PRODUCTION_STANDARD.md` §1, `content/voice.md` |
 | Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
@@ -70,7 +70,8 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
-| 23 Nov | The evening carousel is posted as a reel with music (slides played in order, generated tune, no voice) | **current** | The user's call: a reel reaches people a carousel post doesn't, and the Instagram API can't add music to a carousel post |
+| 23 Nov | The evening carousel is a carousel post with music: Claude prepares it, the user posts it from the Instagram app with a track | **current** | The user wants music on the carousel itself; Instagram's API can't attach music, only the app can |
+| 23 Nov | The evening carousel posted as a slideshow reel with music (`carousel_reel.py`) | superseded (same day) | A misunderstanding: the user meant a carousel post with music, not a reel | The user's call: a reel reaches people a carousel post doesn't, and the Instagram API can't add music to a carousel post |
 | 22 Nov | A carousel every evening at 14:00 UTC (7:30 pm IST); the reel stays at 07:17 UTC (12:47 pm IST) | **current** | The user's plan after the first carousel; the reel slot is where EP22 and EP24 broke out |
 | 22 Nov | At most two code scenes per reel; keywords named as "the word X" and explained in plain words straight away | **current** | EP25's draft had four code scenes and slipped break and continue into sentences without saying clearly what they do |
 | 22 Nov | No music: voice only (the lo-fi tune is switched off) | **current** | The user's call: the narration teaches, music adds nothing |

@@ -41,8 +41,10 @@ A beginner must understand every line the first time they hear it.
 
 ## Posting
 - **Every day: a reel at 07:17 UTC (12:47 pm IST) and a carousel at 14:00 UTC (7:30 pm IST).**
-  The evening carousel is posted **as a reel with music** (its slides played in order,
-  `pipeline/carousel_reel.py`). Carousels follow docs/CAROUSEL_STANDARD.md. Render once, publish once.
+  The evening carousel is a normal **carousel post with music**. The Instagram API can't add music,
+  so Claude prepares it (slides, caption, music mood) and sends it to the user, who posts it from the
+  Instagram app and picks the track there. Carousels follow docs/CAROUSEL_STANDARD.md.
+  Render once, publish once.
   **Never delete and repost** to fix low reach.
 - Instagram and YouTube Shorts through Composio: [docs/SCHEDULE_PROMPTS.md](docs/SCHEDULE_PROMPTS.md).
 
