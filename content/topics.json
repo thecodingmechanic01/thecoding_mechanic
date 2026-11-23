@@ -1501,5 +1501,196 @@
    "permalink": "https://www.instagram.com/reel/DgE7Q7VFuQE/",
    "youtube_id": "jxIch62VkyU"
   }
+ },
+ {
+  "id": 26,
+  "slug": "infinite-loops",
+  "title": "Infinite loops",
+  "keywords": [
+   "infinite loop",
+   "while loop"
+  ],
+  "brief": {
+   "cluster": "Loops",
+   "objective": "A loop that never changes its own condition never stops: something inside must make the check False.",
+   "payoff": "Something inside the loop must change, or it never ends.",
+   "archetype": "code-trap",
+   "ending": "takeaway",
+   "user_override": "22 Nov: the user asked for watch-it-happen openings like EP24's charging battery; EP26 also opens on code running live (run scene).",
+   "question_kind": "curiosity: shows the result first (the battery stuck at 96, the loop never ending); no countdown",
+   "curiosity_gap": "The code looks like it charges the phone, but the battery is stuck at 96 forever. What's missing?",
+   "viewer_wants": "To find what's wrong and how to fix it.",
+   "answered_in_video": "Yes: the cancelled-bus analogy, why the check stays True, then the one-line fix.",
+   "works_standalone": "Yes: everyone knows a phone that won't finish charging.",
+   "silent_first_frame": "Yes: the code, 'Watch this phone charge.' and the battery bar stuck at 96% while 'Charging...' keeps scrolling.",
+   "hooks": [
+    {
+     "line": "This code should charge the phone. The battery is stuck at 96, forever. Why?",
+     "archetype": "code-trap",
+     "scores": {
+      "stop": 5,
+      "curiosity": 5,
+      "clarity": 4,
+      "visual": 5,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "The loading circle never stops spinning. Here's the line of code behind it.",
+     "archetype": "mystery",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 3,
+      "visual": 3,
+      "relevance": 4
+     }
+    },
+    {
+     "line": "You wait at a stop for a bus that was cancelled. When do you leave?",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 3,
+      "relevance": 4
+     }
+    }
+   ],
+   "analogy": "Waiting at a bus stop for a bus that was cancelled: is the bus here? No. Keep waiting. Nothing changes, so you wait forever.",
+   "analogy_maps": "checking for the bus = the while check; 'no, keep waiting' = the check staying True; nothing ever changes = nothing inside the loop changes the battery; waiting forever = the infinite loop",
+   "application": "A frozen app with a loading circle that never stops: often a loop that never ends.",
+   "extra_layer": "Second layer: infinite loops on purpose. A game keeps looping until you press quit; something inside (quit) finally stops it.",
+   "scenes_plan": "run (open: battery stuck at 96, 'Charging...' scrolling forever) → cancelled-bus analogy → why: the check stays True every round → run: add the missing line, it stops at 100 → BUG vs ON PURPOSE card → takeaway card. Two code scenes."
+  },
+  "scenes": [
+   {
+    "type": "run",
+    "open": true,
+    "kicker": "{o:INFINITE LOOP}",
+    "label": "charge.py",
+    "run_at": 1.2,
+    "out_gap": 0.45,
+    "rows": 4,
+    "forever": true,
+    "lines": [
+     "battery = 96",
+     "while battery < 100:",
+     "    print(\"Charging...\")"
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "output": [
+     "Charging..."
+    ],
+    "meter": {
+     "min": 0,
+     "max": 100,
+     "unit": "%",
+     "start": 96
+    },
+    "question": "Watch this phone charge.",
+    "stamp": "Stuck at 96. {o:Forever.}",
+    "note": "So what's {o:missing}?",
+    "vo": "This code should charge a phone. Watch.",
+    "vo_answer": "It never stops. Charging, charging, forever, and the battery is stuck at ninety six. So what's missing?"
+   },
+   {
+    "type": "analogy",
+    "title": "THE CANCELLED BUS",
+    "fork_icon": "question",
+    "items": [
+     {
+      "icon": "cross",
+      "label": "{o:Bus here?}\nnot yet"
+     },
+     {
+      "icon": "question",
+      "label": "{c:Keep waiting}\nforever"
+     }
+    ],
+    "vo": "It's like waiting at a bus stop for a bus that was cancelled. Is the bus here? Not yet. So you keep waiting. Nothing ever changes, so you wait forever. In code, that's called an infinite loop."
+   },
+   {
+    "type": "eval",
+    "kicker": "WHY IT NEVER STOPS",
+    "step_gap": 2.0,
+    "steps": [
+     "96 < 100 → True → charging",
+     "96 < 100 → True → charging",
+     "96 < 100 → True → forever"
+    ],
+    "note": "Nothing inside {o:changes} the battery.",
+    "vo": "The word while checks: is the battery below one hundred? Ninety six is below one hundred, so it's True. But nothing inside the loop changes the battery. So the answer is True, again, and again, forever."
+   },
+   {
+    "type": "run",
+    "label": "charge.py",
+    "run_at": 1.6,
+    "out_gap": 0.8,
+    "rows": 4,
+    "lines": [
+     "battery = 96",
+     "while battery < 100:",
+     "    battery = battery + 1",
+     "    print(battery)"
+    ],
+    "active": [
+     2
+    ],
+    "output": [
+     "97",
+     "98",
+     "99",
+     "100"
+    ],
+    "meter": {
+     "min": 0,
+     "max": 100,
+     "unit": "%",
+     "start": 96
+    },
+    "stamp": "One line. {c:Stops at 100.}",
+    "vo": "The fix is one line. Add one to the battery every round. Now the check finally turns False at one hundred, and the loop stops."
+   },
+   {
+    "type": "compare",
+    "kicker": "WHERE YOU'LL SEE IT",
+    "left": {
+     "head": "BUG",
+     "body": "app freezes",
+     "color": "o"
+    },
+    "right": {
+     "head": "ON PURPOSE",
+     "body": "game runs till quit",
+     "color": "c"
+    },
+    "sub": "Something inside must stop it.",
+    "vo": "When an app freezes, and the loading circle never stops spinning, a loop like this is often the reason. But sometimes it's on purpose. A game keeps looping until you press quit. Then something inside finally stops it."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "SOMETHING INSIDE",
+     "MUST {c:CHANGE}."
+    ],
+    "sub": "Or the loop never ends.",
+    "vo": "Every loop needs something inside that changes, so the check can turn False. Otherwise, it never ends."
+   }
+  ],
+  "caption": "This code should charge the phone. The battery is stuck at 96, forever. One line is missing. 🔋\n\nInfinite loops, explained:\n→ the word WHILE keeps going as long as its check is True\n→ if nothing inside changes, the check stays True forever\n→ one missing line can freeze a whole app\n\nQuick check: what one line stops this loop at 100? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-23",
+   "media_id": "17973542402961417",
+   "time_utc": "2026-11-23T16:14:20Z",
+   "slot": "extra evening reel (user asked to release now; 8 h after EP25)",
+   "permalink": "https://www.instagram.com/reel/DgFyJO9jsND/",
+   "youtube_id": "eLNc2OeeYeg"
+  }
  }
 ]
