@@ -667,7 +667,7 @@ def make_vo(ep):
             end = s["_run_at"] + n_out * gap
             if s.get("vo_answer"):
                 # the answer waits for the output AND for the first line to finish (EP26: they overlapped)
-                start = max(end, LEAD + spoken) + .3
+                start = max(end, LEAD + spoken + 1.0) + .3     # at least a full second's breath
                 b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((start, b))
                 end = start + len(b) / 24000
             dur = max(dur, end + TAIL + (1.0 if s.get("note") else 0))
@@ -781,7 +781,7 @@ def render(ep):
     for i, (s, cues) in enumerate(zip(ep["scenes"], plan)):
         spans = sorted((st, st + len(c) / 24000) for st, c in cues)
         for (a0, a1), (b0, _) in zip(spans, spans[1:]):
-            if a1 > b0: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): narration lines overlap by {a1 - b0:.2f} s")
+            if b0 - a1 < .8: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): only {b0 - a1:.2f} s between two lines (need 0.8 s)")
         if spans[-1][1] > s["dur"]: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): narration runs past the scene")
     make_audio(ep, wav, plan)
     total = sum(s["dur"] for s in ep["scenes"]); nf = int(total * FPS)
