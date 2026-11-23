@@ -51,8 +51,8 @@ End with a short summary: links to the Instagram reel and the YouTube Short.
 ## Evening carousel (once a day, carousel_times_utc in config/account.json)
 
 ```
-Evening carousel run for this repo. The account owner has authorized building and posting one
-carousel a day to Instagram. Read CLAUDE.md, docs/DECISIONS.md and docs/CAROUSEL_STANDARD.md first.
+Evening carousel run for this repo. The account owner posts the carousel from the Instagram
+app (with music); this run prepares it. Read CLAUDE.md, docs/DECISIONS.md and docs/CAROUSEL_STANDARD.md first.
 Repo: git pull on <BRANCH>.
 1) PICK the topic: the cheat sheet for the concept of today's reel (or, on the last reel of a
    cluster in docs/PLAN_NEXT_10.md, a recap of the whole cluster). Skip a topic already in
@@ -61,15 +61,13 @@ Repo: git pull on <BRANCH>.
    following CAROUSEL_STANDARD.md. Run every code line on the slides in Python.
 3) BUILD: node scripts/build_carousel.js content/carousels/<name>.html output/carousels/<name>,
    convert the PNGs to JPEG, look at every slide (nothing cut off, nothing over 25 words).
-4) MAKE IT A REEL with music: python3 pipeline/carousel_reel.py output/carousels/<name> (writes
-   <name>_reel.mp4, about 60 s); watch a frame grid and check the loudness is about -14 LUFS.
-5) POST it as a reel with Composio, the same steps as the daily reel: check the latest media first
-   so a restarted run never double-posts; upload <name>_reel.mp4 with scripts/upload_to_composio.sh;
-   INSTAGRAM_POST_IG_USER_MEDIA (REELS, caption, share_to_feed true) then
-   INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH; YOUTUBE_MULTIPART_UPLOAD_VIDEO once (#Shorts, category 27).
-   At least 5 h after today's reel.
-6) RECORD the post in content/carousels/posted.md, commit, push. Reply to new comments
+4) SEND it to the user (the Instagram API can't add music, so the user posts it from the app):
+   SendUserFile the 10 JPEGs in order, the caption, the cover alt text and a suggested music mood
+   (calm instrumental), with the note: "Post at 7:30 pm IST from the Instagram app: select the 10
+   slides in order, Add music, paste the caption, share." Don't post it through Composio.
+5) LATER (next run): find the carousel in the latest Instagram media and record it.
+6) RECORD the post in content/carousels/posted.md once it's live, commit, push. Reply to new comments
    (content/voice.md "Replying to comments").
 7) Schedule the next run of this same message for the next carousel time with send_later.
-End with the links to the Instagram reel and the YouTube Short.
+End with what was sent to the user and when to post it.
 ```
