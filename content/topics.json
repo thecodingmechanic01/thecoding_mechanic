@@ -1521,10 +1521,10 @@
    "viewer_wants": "To see why the countdown goes the wrong way and how to fix it.",
    "answered_in_video": "Yes: the escalator analogy, the + vs - card, then the fixed countdown launching.",
    "works_standalone": "Yes: everyone knows 3, 2, 1, liftoff.",
-   "silent_first_frame": "Yes: '3... 2... 1... LIFTOFF?' in big letters, then the code counting up.",
+   "silent_first_frame": "Yes: 'ROCKET COUNTDOWN 3... 2... 1...' and 'Written in code. Should be easy.', then the code counting up.",
    "hooks": [
     {
-     "line": "3, 2, 1, liftoff. Except this code never launches the rocket.",
+     "line": "Here's a rocket countdown, written in code. It should count 3, 2, 1, then launch. Watch what it actually does.",
      "archetype": "surprise",
      "scores": {
       "stop": 5,
@@ -1562,18 +1562,18 @@
    "analogy_maps": "each step = one round of the loop; the escalator moving down = count + 1 moving away from zero; the top = the stop (count reaching 0); never reaching it = the infinite loop",
    "application": "How an app freezes: a loop that never reaches its stop (said in the takeaway).",
    "extra_layer": "The common mistake: changing the value in the wrong direction (+ 1 instead of - 1). It looks like it changes something, but it moves away from the stop.",
-   "user_note": "23 Nov: the user asked for a fresh script (no battery, no bus) and a different flow from the recent episodes. Opens on a big title card, not on running code.",
+   "user_note": "23 Nov: the user asked for a fresh script (no battery, no bus) and a different flow from the recent episodes. Opens on a big title card, not on running code. Then: the first version rushed '3 2 1 liftoff' with no context; the opening now says what it is (a rocket countdown in code) and counts slowly before the twist.",
    "scenes_plan": "hook title (3... 2... 1... LIFTOFF?) → run: the countdown counts up → escalator analogy → compare count + 1 vs count - 1 → run: the fixed countdown, Liftoff! → takeaway. Two code scenes."
   },
   "scenes": [
    {
     "type": "hook",
     "title": [
-     "3... 2... 1...",
-     "{o:LIFTOFF?}"
+     "ROCKET COUNTDOWN",
+     "{c:3... 2... 1...}"
     ],
-    "sub": "This code never launches the rocket.",
-    "vo": "Three, two, one, liftoff. Except this code never launches the rocket."
+    "sub": "Written in code. Should be easy.",
+    "vo": "Here's a rocket countdown, written in code. It should count. [pause] Three. [pause] Two. [pause] One. [pause] Then launch."
    },
    {
     "type": "run",
@@ -1623,7 +1623,7 @@
      "30"
     ],
     "stamp": "It counts {o:up}. Forever.",
-    "vo": "Here's the countdown. Watch the numbers. Four, five, six. It's counting up, not down. So it never reaches zero, and the loop never ends."
+    "vo": "Now watch what the code actually does. [pause] Three. Four. Five. It's counting up, not down. So it never reaches zero, and the rocket never launches."
    },
    {
     "type": "analogy",

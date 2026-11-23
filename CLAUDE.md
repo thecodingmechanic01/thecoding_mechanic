@@ -40,6 +40,12 @@ A beginner must understand every line the first time they hear it.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
 
+## Quality gate (23 Nov)
+- **Nothing posts until the user has watched the final video.** Render a day ahead; send the video
+  and its review sheet (every narration line with its start time). "Release now" still means the
+  user has seen it first.
+- New example every episode; never reuse an earlier episode's example or analogy.
+
 ## Posting
 - **Every day: a reel at 07:17 UTC (12:47 pm IST) and a carousel at 14:00 UTC (7:30 pm IST).**
   The evening carousel is a normal **carousel post with music**. The Instagram API can't add music,

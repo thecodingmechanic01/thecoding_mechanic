@@ -102,8 +102,15 @@ for the ear, not for someone reading.
    output/say_check.wav. Spell reversed strings out letter by letter ("O, L, L, E, H").
    Words with two pronunciations (read, live, close, record, object) are flagged so the line can
    be listened to or reworded.
-9. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
-10. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
+9. **Set the scene before the twist.** The first sentence says plainly what the viewer is looking
+   at ("Here's a rocket countdown, written in code.") before anything surprising happens. Never open
+   on a fast run of words the viewer has no context for (EP26 draft: "Three, two, one, liftoff.
+   Except this code never..." in one breath).
+10. **`[pause]` for a deliberate beat.** Writing `[pause]` in a narration line adds a 0.9 s silence
+   there (a normal full stop gives only 0.45 s). Use it for countdowns ("Three. [pause] Two.") and
+   before a reveal. The renderer also refuses lines closer than 0.8 s apart.
+11. **Numbers as words when they'd be ambiguous:** "six point oh", "one hundred", not "6.0" or "100".
+12. Listen to the rendered reel before posting. If a line is hard to follow, rewrite it.
 
 `pipeline/lint_content.py` enforces rules 1 to 4: symbols, brackets, slashes and abbreviations
 fail the check, and em dashes or long sentences are flagged as warnings in content_report.txt.

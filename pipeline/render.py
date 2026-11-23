@@ -627,7 +627,20 @@ def speakable(text, extra=None):
     return text.strip()
 
 
-def tts(say, text, extra=None): return say(speakable(text, extra))
+PAUSE_MARK, PAUSE_S = "[pause]", .9     # "[pause]" in a narration line = a deliberate 0.9 s beat
+
+
+def tts(say, text, extra=None):
+    """Narration audio for one line. "[pause]" splits it into parts with a 0.9 s silence between
+    (for a countdown or a dramatic beat), since the voice only pauses 0.45 s after a full stop."""
+    parts = [x.strip() for x in text.split(PAUSE_MARK) if x.strip()]
+    if len(parts) <= 1: return say(speakable(text.replace(PAUSE_MARK, " "), extra))
+    gap = np.zeros(int(24000 * PAUSE_S), np.float32)
+    clips = []
+    for i, x in enumerate(parts):
+        clips.append(say(speakable(x, extra)))
+        if i < len(parts) - 1: clips.append(gap)
+    return np.concatenate(clips)
 
 
 def make_vo(ep):
