@@ -1683,6 +1683,14 @@
     "vo": "Every loop needs something inside that changes, so the check can turn False. Otherwise, it never ends."
    }
   ],
-  "caption": "This code should charge the phone. The battery is stuck at 96, forever. One line is missing. 🔋\n\nInfinite loops, explained:\n→ the word WHILE keeps going as long as its check is True\n→ if nothing inside changes, the check stays True forever\n→ one missing line can freeze a whole app\n\nQuick check: what one line stops this loop at 100? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie"
+  "caption": "This code should charge the phone. The battery is stuck at 96, forever. One line is missing. 🔋\n\nInfinite loops, explained:\n→ the word WHILE keeps going as long as its check is True\n→ if nothing inside changes, the check stays True forever\n→ one missing line can freeze a whole app\n\nQuick check: what one line stops this loop at 100? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-23",
+   "media_id": "17973542402961417",
+   "time_utc": "2026-11-23T16:14:20Z",
+   "slot": "extra evening reel (user asked to release now; 8 h after EP25)",
+   "permalink": "https://www.instagram.com/reel/DgFyJO9jsND/",
+   "youtube_id": "eLNc2OeeYeg"
+  }
  }
 ]
