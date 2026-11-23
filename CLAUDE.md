@@ -34,8 +34,8 @@ A beginner must understand every line the first time they hear it.
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: up to **EP24** (while loop). Next: **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP25
-  (break and continue), from `content/scripts/programming-fundamentals-7-55.md` 10.3 onward.
+- Live: up to **EP25** (break and continue). Next: **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from
+  EP26 (infinite loops), from `content/scripts/programming-fundamentals-7-55.md` 10.4 onward.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
 
