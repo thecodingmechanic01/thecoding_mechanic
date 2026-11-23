@@ -1,8 +1,12 @@
 # Carousels posted
 
-| Date (UTC) | Carousel | Slides | Instagram | Source |
-|---|---|---|---|---|
-| 2026-11-22 17:53 | How code makes decisions | 10 | https://www.instagram.com/p/DgDYwuHCXKF/ (media 18230932837335499) | `how-code-decides.html` |
+| Date (UTC) | Carousel | Slides | Posted as | Instagram | Source |
+|---|---|---|---|---|---|
+| 2026-11-22 17:53 | How code makes decisions | 10 | carousel post | https://www.instagram.com/p/DgDYwuHCXKF/ (media 18230932837335499) | `how-code-decides.html` |
+
+From 23 Nov carousels are posted **as reels with music**: build the slides, then
+`python3 pipeline/carousel_reel.py output/carousels/<name>` and post the `<name>_reel.mp4` like any reel.
+The carousel-post route below is kept for reference.
 
 Build: `node scripts/build_carousel.js content/carousels/<name>.html output/carousels/<name>`, then
 convert the PNGs to JPEG (Instagram wants JPEG) and post through Composio: upload each slide with

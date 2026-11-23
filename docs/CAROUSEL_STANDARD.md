@@ -1,4 +1,4 @@
-# Carousel standard (one every evening, 7:30 pm IST)
+# Carousel standard (one every evening, 7:30 pm IST, posted as a reel with music)
 
 The reel teaches a concept by showing it; the evening carousel is what people **save and send**:
 the same foundations, laid out to re-read. All of `CLAUDE.md` Rule 1 and `content/voice.md`
@@ -25,6 +25,14 @@ The reels' blueprint brand (docs/STYLE.md): navy grid, cyan and orange, DejaVu S
 1080×1350 (4:5). Type at least 32 px. Slide number (n/10) top right, "THE CODING MECHANIC" badge
 top left, @thecoding_mechanic bottom right on every slide. Build from HTML with
 `scripts/build_carousel.js`; post as JPEG.
+
+## Posting it as a reel with music (from 23 Nov)
+The evening carousel goes out as a **reel**, not a carousel post:
+`python3 pipeline/carousel_reel.py output/carousels/<name>` plays the slides in order on a 9:16
+(1080×1920) blueprint canvas, holds each long enough to read (3.5 to 6.5 s by word count, 8 s for
+the recap), cross-fades between them, and lays the channel's generated lo-fi tune underneath
+(no licence needed, no voice). About 60 s. It's posted like any reel (Instagram Reels + YouTube
+Shorts). Teaching reels stay voice-only; only the carousel reel has music.
 
 ## Caption
 First line = the hook (under 125 characters), three "→" bullets, one quick-check question people

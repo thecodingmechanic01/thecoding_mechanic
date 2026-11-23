@@ -61,12 +61,15 @@ Repo: git pull on <BRANCH>.
    following CAROUSEL_STANDARD.md. Run every code line on the slides in Python.
 3) BUILD: node scripts/build_carousel.js content/carousels/<name>.html output/carousels/<name>,
    convert the PNGs to JPEG, look at every slide (nothing cut off, nothing over 25 words).
-4) POST with Composio (steps in content/carousels/posted.md): check the latest media first so a
-   restarted run never double-posts; upload each slide with scripts/upload_to_composio.sh; one
-   carousel item per slide (alt text on the cover); the CAROUSEL container in slide order with the
-   caption; publish. At least 5 h after today's reel.
-5) RECORD the post in content/carousels/posted.md, commit, push. Reply to new comments
+4) MAKE IT A REEL with music: python3 pipeline/carousel_reel.py output/carousels/<name> (writes
+   <name>_reel.mp4, about 60 s); watch a frame grid and check the loudness is about -14 LUFS.
+5) POST it as a reel with Composio, the same steps as the daily reel: check the latest media first
+   so a restarted run never double-posts; upload <name>_reel.mp4 with scripts/upload_to_composio.sh;
+   INSTAGRAM_POST_IG_USER_MEDIA (REELS, caption, share_to_feed true) then
+   INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH; YOUTUBE_MULTIPART_UPLOAD_VIDEO once (#Shorts, category 27).
+   At least 5 h after today's reel.
+6) RECORD the post in content/carousels/posted.md, commit, push. Reply to new comments
    (content/voice.md "Replying to comments").
-6) Schedule the next run of this same message for the next carousel time with send_later.
-End with the carousel link.
+7) Schedule the next run of this same message for the next carousel time with send_later.
+End with the links to the Instagram reel and the YouTube Short.
 ```
