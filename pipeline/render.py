@@ -627,7 +627,20 @@ def speakable(text, extra=None):
     return text.strip()
 
 
-def tts(say, text, extra=None): return say(speakable(text, extra))
+PAUSE_MARK, PAUSE_S = "[pause]", .9     # "[pause]" in a narration line = a deliberate 0.9 s beat
+
+
+def tts(say, text, extra=None):
+    """Narration audio for one line. "[pause]" splits it into parts with a 0.9 s silence between
+    (for a countdown or a dramatic beat), since the voice only pauses 0.45 s after a full stop."""
+    parts = [x.strip() for x in text.split(PAUSE_MARK) if x.strip()]
+    if len(parts) <= 1: return say(speakable(text.replace(PAUSE_MARK, " "), extra))
+    gap = np.zeros(int(24000 * PAUSE_S), np.float32)
+    clips = []
+    for i, x in enumerate(parts):
+        clips.append(say(speakable(x, extra)))
+        if i < len(parts) - 1: clips.append(gap)
+    return np.concatenate(clips)
 
 
 def make_vo(ep):
@@ -666,8 +679,10 @@ def make_vo(ep):
                 s["_run_at"] = float(s.get("run_at", .8))
             end = s["_run_at"] + n_out * gap
             if s.get("vo_answer"):
-                b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((end + .3, b))
-                end = end + .3 + len(b) / 24000
+                # the answer waits for the output AND for the first line to finish (EP26: they overlapped)
+                start = max(end, LEAD + spoken + 1.0) + .3     # at least a full second's breath
+                b = tts(pipe, s["vo_answer"], ep.get("say")); cues.append((start, b))
+                end = start + len(b) / 24000
             dur = max(dur, end + TAIL + (1.0 if s.get("note") else 0))
         if s["type"] in ("quiz", "ask"):
             s["_reveal_at"] = LEAD + spoken + .4 + COUNTDOWN
@@ -775,6 +790,12 @@ def render(ep):
     d = ep_dir(ep["id"]); os.makedirs(d, exist_ok=True)
     wav = os.path.join(d, "voice_mix.wav"); mp4 = os.path.join(d, f"ep{ep['id']}.mp4")
     plan = make_vo(ep)
+    # never let two narration lines overlap, or a line run past its scene (EP26, 23 Nov)
+    for i, (s, cues) in enumerate(zip(ep["scenes"], plan)):
+        spans = sorted((st, st + len(c) / 24000) for st, c in cues)
+        for (a0, a1), (b0, _) in zip(spans, spans[1:]):
+            if b0 - a1 < .8: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): only {b0 - a1:.2f} s between two lines (need 0.8 s)")
+        if spans[-1][1] > s["dur"]: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): narration runs past the scene")
     make_audio(ep, wav, plan)
     total = sum(s["dur"] for s in ep["scenes"]); nf = int(total * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

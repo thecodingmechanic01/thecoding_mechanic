@@ -25,6 +25,7 @@ Last cleaned up: 21 Nov 2026.
 | Audio | **Teaching reels: voice only, no music.** Evening carousel posts: a music track, added by the user in the Instagram app. | `docs/STYLE.md` |
 | Carousels | One every evening at 7:30 pm IST: a normal **carousel post with music** (10 slides, 1080×1350). The API can't add music, so Claude prepares the slides, caption and a music mood and sends them; the user posts from the Instagram app and picks the track. | `docs/CAROUSEL_STANDARD.md` |
 | Code on screen | **At most two code scenes per reel** (from EP25); uses and mistakes are shown as pictures and plain words. Keywords are always "the word break", explained in plain words the moment they appear. | `PRODUCTION_STANDARD.md` §1, `content/voice.md` |
+| Review | **Nothing posts until the user has watched the final video.** Render a day ahead and send the video with its review sheet (`output/ep<id>/review_sheet.md`: every line and when it starts). Never reuse an earlier episode's example. | this file, `content/voice.md` |
 | Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
@@ -70,6 +71,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 23 Nov | Quality first: nothing posts without the user watching the final video (rendered a day ahead, with a review sheet of every narration line and its time); at least 0.8 s between narration lines (renderer enforces); set the scene before the twist; `[pause]` for deliberate beats; no reused examples | **current** | EP26 was written and posted in 20 minutes: colliding narration, a rushed opening, the battery example reused from EP24. The user called the drop in quality a failure |
 | 23 Nov | The evening carousel is a carousel post with music: Claude prepares it, the user posts it from the Instagram app with a track | **current** | The user wants music on the carousel itself; Instagram's API can't attach music, only the app can |
 | 23 Nov | The evening carousel posted as a slideshow reel with music (`carousel_reel.py`) | superseded (same day) | A misunderstanding: the user meant a carousel post with music, not a reel | The user's call: a reel reaches people a carousel post doesn't, and the Instagram API can't add music to a carousel post |
 | 22 Nov | A carousel every evening at 14:00 UTC (7:30 pm IST); the reel stays at 07:17 UTC (12:47 pm IST) | **current** | The user's plan after the first carousel; the reel slot is where EP22 and EP24 broke out |

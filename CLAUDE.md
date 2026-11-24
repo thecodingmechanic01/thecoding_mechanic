@@ -34,11 +34,17 @@ A beginner must understand every line the first time they hear it.
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: up to **EP26** (infinite loops; the Loops cluster is done). Next:
+- Live: up to **EP26** (infinite loops, the rocket countdown; the Loops cluster is done). Next:
   **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP27 (why functions exist), from
   `content/scripts/programming-fundamentals-7-55.md` 11.1 onward.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
+
+## Quality gate (23 Nov)
+- **Nothing posts until the user has watched the final video.** Render a day ahead; send the video
+  and its review sheet (every narration line with its start time). "Release now" still means the
+  user has seen it first.
+- New example every episode; never reuse an earlier episode's example or analogy.
 
 ## Posting
 - **Every day: a reel at 07:17 UTC (12:47 pm IST) and a carousel at 14:00 UTC (7:30 pm IST).**

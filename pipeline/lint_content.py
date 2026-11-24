@@ -72,7 +72,7 @@ def spoken(ep):
     for i, sc in enumerate(ep["scenes"]):
         for key in ("vo", "vo_answer"):
             if not sc.get(key): continue
-            said = speakable(sc[key], ep.get("say"))
+            said = speakable(sc[key].replace("[pause]", " "), ep.get("say"))   # [pause] = a deliberate beat
             where = f"scene {i + 1} {key}"
             for pat, what in SPOKEN_FAIL:
                 if re.search(pat, said): fails.append(f"{where}: {what}: {said!r}")
@@ -173,8 +173,8 @@ def standard(ep, eps):
 
 
 def lint(ep, eps=None):
-    hook = ep["scenes"][0]["vo"]
-    script = "\n".join(s["vo"] + (" " + s["vo_answer"] if "vo_answer" in s else "") for s in ep["scenes"])
+    hook = ep["scenes"][0]["vo"].replace("[pause]", " ")
+    script = "\n".join(s["vo"] + (" " + s["vo_answer"] if "vo_answer" in s else "") for s in ep["scenes"]).replace("[pause]", " ")
     hs = tool("ig-reel/hookscore.py", "--json", text=hook)
     try:
         j = json.loads(hs); score = (j[0] if isinstance(j, list) else j)["score"]
