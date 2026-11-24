@@ -1513,7 +1513,7 @@
   "brief": {
    "cluster": "Loops",
    "objective": "A loop only ends if each round moves it toward its stop. Move the wrong way and it never ends: an infinite loop.",
-   "payoff": "Every loop must move toward its stop.",
+   "payoff": "A loop must move toward its end, or it never stops.",
    "archetype": "surprise",
    "ending": "takeaway",
    "question_kind": "curiosity: shows the surprising result (the countdown goes up) first; no countdown question",
@@ -1562,8 +1562,8 @@
    "analogy_maps": "each step = one round of the loop; the escalator moving down = count + 1 moving away from zero; the top = the stop (count reaching 0); never reaching it = the infinite loop",
    "application": "How an app freezes: a loop that never reaches its stop (said in the takeaway).",
    "extra_layer": "The common mistake: changing the value in the wrong direction (+ 1 instead of - 1). It looks like it changes something, but it moves away from the stop.",
-   "user_note": "23 Nov: the user asked for a fresh script (no battery, no bus) and a different flow from the recent episodes. Opens on a big title card, not on running code. Then: the first version rushed '3 2 1 liftoff' with no context; the opening now says what it is (a rocket countdown in code) and counts slowly before the twist.",
-   "scenes_plan": "hook title (3... 2... 1... LIFTOFF?) → run: the countdown counts up → escalator analogy → compare count + 1 vs count - 1 → run: the fixed countdown, Liftoff! → takeaway. Two code scenes."
+   "user_note": "23 Nov: the user asked for a fresh script (no battery, no bus) and a different flow from the recent episodes. Opens on a big title card, not on running code. Then: the first version rushed '3 2 1 liftoff' with no context; the opening now says what it is (a rocket countdown in code) and counts slowly before the twist. Then (24 Nov): 'make it simpler and more understandable': cut to five scenes, dropped the comparison card, plain words (no 'count above zero'), short sentences with pauses.",
+   "scenes_plan": "hook title (rocket countdown, counted slowly) → run: it counts up forever → escalator analogy, named 'infinite loop' → run: plus becomes minus, liftoff → takeaway. Five scenes, two code scenes, short sentences, pauses."
   },
   "scenes": [
    {
@@ -1573,13 +1573,13 @@
      "{c:3... 2... 1...}"
     ],
     "sub": "Written in code. Should be easy.",
-    "vo": "Here's a rocket countdown, written in code. It should count. [pause] Three. [pause] Two. [pause] One. [pause] Then launch."
+    "vo": "Here's a rocket countdown, written in code. [pause] It should count. [pause] Three. [pause] Two. [pause] One. [pause] Then launch."
    },
    {
     "type": "run",
     "label": "rocket.py",
-    "run_at": 1.0,
-    "out_gap": 0.35,
+    "run_at": 1.4,
+    "out_gap": 0.45,
     "rows": 4,
     "lines": [
      "count = 3",
@@ -1622,8 +1622,8 @@
      "29",
      "30"
     ],
-    "stamp": "It counts {o:up}. Forever.",
-    "vo": "Now watch what the code actually does. [pause] Three. Four. Five. It's counting up, not down. So it never reaches zero, and the rocket never launches."
+    "stamp": "It goes {o:up}. It never stops.",
+    "vo": "But watch the code. [pause] Three. [pause] Four. [pause] Five. [pause] It goes up, not down. It never gets to zero. So it never stops."
    },
    {
     "type": "analogy",
@@ -1632,36 +1632,20 @@
     "items": [
      {
       "icon": "cross",
-      "label": "{o:Step up}\nit pulls you down"
+      "label": "{o:You walk up}\nit moves down"
      },
      {
       "icon": "question",
       "label": "{c:The top?}\nnever"
      }
     ],
-    "vo": "It's like walking up an escalator that's moving down. You keep stepping. But you never reach the top. That's an infinite loop."
-   },
-   {
-    "type": "compare",
-    "kicker": "ONE SIGN DECIDES",
-    "left": {
-     "head": "count + 1",
-     "body": "3, 4, 5... forever",
-     "color": "o"
-    },
-    "right": {
-     "head": "count - 1",
-     "body": "3, 2, 1, liftoff",
-     "color": "c"
-    },
-    "sub": "Move {c:toward} zero, or never stop.",
-    "vo": "The word while keeps asking: is count above zero? Adding one moves away from zero. So the answer stays True, forever. Taking one away moves toward zero. So the loop can end."
+    "vo": "It's like walking up an escalator that moves down. [pause] You keep walking. But you never get to the top. [pause] In code, this is called an infinite loop. A loop that never ends."
    },
    {
     "type": "run",
     "label": "rocket.py",
-    "run_at": 1.6,
-    "out_gap": 0.8,
+    "run_at": 2.4,
+    "out_gap": 1.0,
     "rows": 4,
     "lines": [
      "count = 3",
@@ -1679,20 +1663,20 @@
      "1",
      "Liftoff!"
     ],
-    "stamp": "One sign. {c:Liftoff.}",
-    "vo": "Change one sign. Now it counts three, two, one. And liftoff."
+    "stamp": "Plus became {c:minus}. Liftoff!",
+    "vo": "The fix is one tiny change. [pause] Plus one becomes minus one. [pause] Now it counts down. Three. Two. One. Liftoff!"
    },
    {
     "type": "statement",
     "title": [
-     "MOVE TOWARD",
-     "THE {c:STOP}."
+     "A LOOP MUST",
+     "MOVE TO ITS {c:END}."
     ],
-    "sub": "Or the loop never ends.",
-    "vo": "Every loop has to move toward its stop. Move the wrong way, and it never ends. That's often why an app freezes."
+    "sub": "If it never gets there, it never stops.",
+    "vo": "So remember. [pause] A loop must move toward its end. If it never gets there, it never stops. [pause] That's often why an app freezes."
    }
   ],
-  "caption": "3, 2, 1, liftoff. Except this code never launches the rocket. One sign is wrong. 🚀\n\nInfinite loops, explained:\n→ the word WHILE keeps going as long as its check is True\n→ count + 1 moves away from zero, so the check never turns False\n→ count - 1 moves toward zero, and the rocket launches\n\nQuick check: what does this countdown print if it starts at 5? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
+  "caption": "Here's a rocket countdown in code. It should count 3, 2, 1. Watch what it does instead. 🚀\n\nInfinite loops, explained simply:\n→ this loop counts UP, so it never gets to zero\n→ a loop that never ends is called an infinite loop\n→ one tiny fix: plus one becomes minus one\n\nQuick check: if the countdown starts at 5, what does it print? Comment your answer.\n\n#LearnToCode #WhileLoop #Loops #TechEducation #CodeNewbie",
   "deleted_post": {
    "date": "2026-11-23",
    "media_id": "17973542402961417",
@@ -1701,7 +1685,7 @@
    "permalink": "https://www.instagram.com/reel/DgFyJO9jsND/",
    "youtube_id": "eLNc2OeeYeg",
    "youtube_deleted": "2026-11-23T16:16Z",
-   "instagram": "to be deleted by the user in the app",
+   "instagram": "deleted by the user in the app (gone by 24 Nov)",
    "why": "voice-over lines collided at 3 s; script reused EP24's battery"
   }
  }
