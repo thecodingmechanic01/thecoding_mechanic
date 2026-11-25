@@ -40,8 +40,8 @@ word is explained in plain words the moment it appears.
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: up to **EP26** (infinite loops, the rocket countdown; the Loops cluster is done). Next:
-  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP27 (why functions exist), from
+- Live: up to **EP27** (why functions exist, the tea recipe card; Functions cluster started). Next:
+  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP28 (parameters vs arguments), from
   `content/scripts/programming-fundamentals-7-55.md` 11.1 onward.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
