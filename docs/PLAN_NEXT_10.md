@@ -1,5 +1,9 @@
 # Rolling 10-episode plan (EP22 to EP31, written 21 Nov 2026)
 
+**From EP27, teach from zero (25 Nov):** everyday life and the problem first, then the analogy, the
+concept, a tiny code example with every new word explained, and a visual recap
+(docs/PRODUCTION_STANDARD.md section 1). Hook ideas for EP28 onward get rewritten that way.
+
 Follows `docs/PRODUCTION_STANDARD.md`. Hook archetypes, opening scenes and endings rotate on purpose
 so we can compare them with real data and the audience never sees a fixed template. The chosen hook
 for EP25 onward is a starting point: each episode still gets three scored candidates in its `brief`
@@ -15,7 +19,7 @@ Order follows the series order in `CLAUDE.md` (the user decides it). Topics afte
 | 24 | Loops | while loop | It repeats while the condition is True, checks every round | visual-transformation | "Watch this code charge a phone. It stops at exactly 100. How does it know?" | Stirring soup while it isn't boiling yet | `run` + meter, result first (no countdown) | takeaway |
 | 25 | Loops | break and continue | break leaves the loop, continue skips one round | comparison | "These two loops differ by one word. One stops, one skips." | Eating cookies from a box: you're full, stop (break); a burnt one, skip it (continue) | `compare` | challenge |
 | 26 | Loops | infinite loops | Something inside must make the condition False | code-trap | "This loop looks fine. It never ends." | Waiting at a bus stop for a cancelled bus: nothing changes, so you wait forever | `run` (forever) | application |
-| 27 | Functions | why functions exist | Write it once, call it many times; fix a bug in one place | mistake | "Most beginners copy the same code 5 times. Then they find a bug." | A recipe card: write it once, cook it any time | `code` | contrast |
+| 27 | Functions | why functions exist | Write it once, use it whenever you need; fix it in one place | mistake | "Imagine writing the same tea steps for five friends. And every copy has the same mistake." (user's outline, 25 Nov) | A recipe card: write it once, use it any time | `card` (five copies) | contrast (without vs with) |
 | 28 | Functions | parameters vs arguments | The parameter is the name in the function; the argument is the value you pass | myth-busting | "Parameters and arguments are NOT the same thing." | A coffee order form: the 'size' box (parameter) vs the 'large' you write in it (argument) | `hook` | takeaway |
 | 29 | Functions | return values | return hands the answer back; print only shows it | surprise | "This function did the math. So why is the answer None?" | A vending machine hands you the can (return); a price screen only shows it (print) | `run` | application |
 | 30 | Functions | functions with no return | Some functions do a job instead of giving an answer | real-world | "You ask a friend to post a letter. Do you get anything back?" | Asking a friend to post a letter: the job gets done, nothing comes back | `ask` | challenge |

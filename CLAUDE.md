@@ -17,10 +17,16 @@ A beginner must understand every line the first time they hear it.
 - Before a reel is posted, read every line and ask: would a beginner understand this, exactly as
   heard? If not, rewrite it in simpler words.
 
+## Teach from zero (25 Nov)
+Assume the viewer has never written a single line of code. We teach coding from zero, not coding
+words: never assume a viewer knows a word because programmers use it every day. Every new coding
+word is explained in plain words the moment it appears.
+
 ## How every reel is made (from EP22)
 **[docs/PRODUCTION_STANDARD.md](docs/PRODUCTION_STANDARD.md)** is permanent. In short:
-- **Structure:** hook → challenge or curiosity question → reveal → **real-world analogy** →
-  explanation → where you'd use it → a common mistake or second layer → payoff.
+- **Structure (from EP27):** everyday life + the problem → **real-world analogy** → introduce the
+  concept → a very small code example → explain every new word → a second layer or common mistake →
+  a simple visual recap.
 - **Fair questions:** ask viewers to guess (with a 5-second countdown) only what they can work out
   without the new concept. For a new concept, show the surprising result first and ask how.
 - **Length:** about a minute of real teaching, 55 to 90 s. Never padding.

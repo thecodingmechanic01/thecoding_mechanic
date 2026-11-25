@@ -193,6 +193,10 @@ def icon(d, kind, cx, cy, r, a):
         for k, c in enumerate((RED, YELLOW, GREEN)):
             yy = cy - r * .7 + k * r * .7
             d.ellipse([cx - r * .28, yy - r * .28, cx + r * .28, yy + r * .28], fill=(c + (A,)) if k == on else (60, 70, 90, A))
+    elif kind == "cup":
+        d.polygon([(cx - r * .6, cy - r * .4), (cx + r * .6, cy - r * .4), (cx + r * .45, cy + r * .6), (cx - r * .45, cy + r * .6)], fill=C(WHITE))
+        d.arc([cx + r * .35, cy - r * .25, cx + r * .9, cy + r * .3], -90, 90, fill=C(WHITE), width=lw)
+        for k in (-1, 0, 1): d.arc([cx + k * r * .3 - r * .12, cy - r * 1.05, cx + k * r * .3 + r * .12, cy - r * .55], 100, 260, fill=C(MUTED), width=max(3, lw // 2))
     elif kind == "check":
         d.line([cx - r * .6, cy, cx - r * .15, cy + r * .45, cx + r * .7, cy - r * .5], fill=C(GREEN), width=lw * 2)
     elif kind == "cross":
@@ -267,11 +271,11 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
         code_part, hsh, comment = show.partition("#")
         toks = []
         for k, part in enumerate(re.split(r'("[^"]*"?)', code_part)):
-            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
+            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bdef\b|\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
         if hsh: toks.append((hsh + comment, True))
         for tok, plain in toks:
             if not tok: continue
-            c = WHITE if plain else ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            c = WHITE if plain else ORANGE if tok in ("def", "if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
             d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
         if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
             d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
@@ -279,7 +283,22 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
     return y1
 
 
+def beat(s, t):
+    """Index of the narration beat playing at time t (-1 before the first); see "beats" in make_vo."""
+    return sum(1 for b in s.get("_beat_at", []) if t >= b) - 1
+
+
 def scene_code(L, s, t):
+    if s.get("beats"):
+        # explained line by line: each beat lights its lines and shows its caption under the card
+        a, dy = reveal(t, 0); k = beat(s, t)
+        b = s["beats"][k] if k >= 0 else s.get("first", {})      # "first": what shows during the scene's own vo
+        run_p = ease_out((t - (s["_beat_at"][k] if k >= 0 else .3)) / .4) if b.get("lines") else 0
+        y1 = draw_code_card(L, s, t, a, dy, None, b.get("lines", []), run_p)
+        if b.get("text"):
+            aa, ddy = reveal(t, s["_beat_at"][k] if k >= 0 else .3, .4); draw_rich_center(L, y1 + 80, b["text"], F_HEAD(54), aa, ddy)
+        elif s.get("note"): draw_rich_center(L, y1 + 80, s["note"], F_BODY(46), a, dy)
+        return
     a, dy = reveal(t, 0)
     total = sum(len(l) for l in s["lines"])
     # "instant": the viewer has already seen this code, so don't type it out again
@@ -517,8 +536,86 @@ def scene_run(L, s, t):
         aa, ddy = reveal(t, done_at + .6); draw_rich_center(L, yb + 20, s["note"], F_BODY(46), aa, ddy)
 
 
+def scene_card(L, s, t):
+    """REAL LIFE: a written card (a recipe), copied many times or used many times. State comes from
+    the scene fields, then each narration beat in "beats" can change it: copies (cards shown),
+    wrong (mark the line s["wrong"] as a mistake), fix (replace it with s["fix_to"]), uses (cups
+    under a single card), note (line at the bottom). "open": the first card is there on frame 0."""
+    d = ImageDraw.Draw(L, "RGBA")
+    keys = ("copies", "wrong_on", "fixed", "uses", "note")
+    st = {"copies": s.get("copies", 1), "wrong_on": s.get("wrong_on", False), "fixed": False, "uses": s.get("uses", 0), "note": ""}
+    since = {k: 0.0 for k in keys}; prev = dict(st)
+    starts = [0.0] + list(s.get("_beat_at", []))
+    hist = [(0.0, dict(st))]
+    for b0, b in zip(starts[1:], s.get("beats", [])):
+        nst = dict(hist[-1][1])
+        for k in keys:
+            if k in b: nst[k] = b[k]
+        hist.append((b0, nst))
+    cur_t, cur = max((h for h in hist if h[0] <= t), key=lambda h: h[0])
+    def first_time(pred):            # when a condition first became true (for animations)
+        for h0, h in hist:
+            if pred(h): return h0
+        return None
+    opening = s.get("open", False)
+    if s.get("kicker"):
+        a, dy = (1.0, 0) if opening else reveal(t, .1)
+        draw_rich_center(L, 290, s["kicker"], F_HEAD(58), a, dy)
+    lines = s["lines"]; wi = s.get("wrong")
+    PAPER = (250, 244, 228)
+    def tint(c, k):                  # paper mixed with a colour (drawing with alpha would cut through the card)
+        return tuple(int(PAPER[j] * (1 - k) + c[j] * k) for j in range(3))
+    def card(x0, y0, w, h, sc, alpha):
+        if alpha <= 0: return
+        A = lambda v: int(v * alpha)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], int(26 * sc), fill=PAPER + (A(255),), outline=ORANGE + (A(255),), width=max(3, int(5 * sc)))
+        d.text((x0 + 30 * sc, y0 + 24 * sc), s["title"], font=F_HEAD(int(54 * sc)), fill=(170, 80, 10, A(255)))
+        fl = F_BODY(int(48 * sc)); lh = 66 * sc
+        for i, ln in enumerate(lines):
+            ly = y0 + 100 * sc + i * lh; col = (30, 40, 60)
+            if i == wi and cur["fixed"]:
+                ft = first_time(lambda h: h["fixed"]); q = ease_out((t - ft) / .5)
+                ln = s["fix_to"]; col = (20, 140, 70)
+                d.rounded_rectangle([x0 + 16 * sc, ly - 6 * sc, x0 + w - 16 * sc, ly + lh - 8 * sc], int(10 * sc), fill=tint(GREEN, .35 * q) + (A(255),))
+            elif i == wi and cur["wrong_on"]:
+                ft = first_time(lambda h: h["wrong_on"]); q = ease_out((t - ft) / .4)
+                col = (200, 30, 30)
+                d.rounded_rectangle([x0 + 16 * sc, ly - 6 * sc, x0 + w - 16 * sc, ly + lh - 8 * sc], int(10 * sc), fill=tint(RED, .3 * q) + (A(255),))
+                icon(d, "cross", x0 + w - 50 * sc, ly + 26 * sc, 34 * sc * max(.01, back_out((t - ft) / .4)), alpha * q)
+            d.text((x0 + 34 * sc, ly), ln, font=fl, fill=col + (A(255),))
+    n = cur["copies"]
+    if n > 1:
+        # a grid of small copies: 2 per row, the odd one centred
+        w, h, sc = 450, 310, .74
+        for i in range(n):
+            t_in = first_time(lambda hh: hh["copies"] > i) or 0.0
+            appear = t_in + max(0, i - 1) * .35 if t_in > 0 else 0
+            q = 1.0 if (opening and i == 0) else ease_out((t - appear) / .45)
+            row, col = divmod(i, 2)
+            x0 = (W - w) / 2 if (i == n - 1 and n % 2 == 1) else (70 if col == 0 else W - 70 - w)
+            card(x0, 400 + row * 335 + (1 - q) * 40, w, h, sc, q)
+    else:
+        w, h, sc = 700, 420, 1.0
+        q = 1.0 if opening else ease_out((t - .2) / APPEAR)
+        card((W - w) / 2, 420 + (1 - q) * 40, w, h, sc, q)
+        u = cur["uses"]
+        if u:
+            t_u = first_time(lambda hh: hh["uses"] > 0)
+            xs = [W / 2 + (k - (u - 1) / 2) * 180 for k in range(u)]
+            for k, x in enumerate(xs):
+                st0 = t_u + k * .35; p = ease_out((t - st0) / .45)
+                if p <= 0: continue
+                d.line([(W / 2, 860), (x, 860 + 140 * p)], fill=WHITE + (int(70 * p),), width=4)
+                icon(d, "cup", x, 1080, 62 * max(.01, back_out((t - st0) / .45)), p)
+                if cur["fixed"]: icon(d, "check", x, 1210, 34, ease_out((t - first_time(lambda hh: hh["fixed"]) - .3 - k * .15) / .4))
+                elif cur["wrong_on"] and s.get("wrong") is not None: icon(d, "cross", x, 1210, 30, ease_out((t - first_time(lambda hh: hh["wrong_on"]) - k * .15) / .4))
+    if cur["note"]:
+        nt = first_time(lambda hh: hh["note"] == cur["note"]); a, dy = reveal(t, nt, .5)
+        draw_rich_center(L, 1400 if n > 1 else 1300, cur["note"], F_HEAD(54), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card}
 
 
 # ---------- voiceover (Kokoro, female) ----------
@@ -658,6 +755,14 @@ def make_vo(ep):
     for s in ep["scenes"]:
         a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]
         dur = LEAD + spoken + TAIL
+        if s.get("beats"):
+            # narration in beats: each beat's line starts 0.9 s after the previous one ends, and
+            # the picture changes when its line starts (scene_card, scene_code with beats)
+            at, s["_beat_at"] = LEAD + spoken + .9, []
+            for b in s["beats"]:
+                c = tts(pipe, b["vo"], ep.get("say")); s["_beat_at"].append(at); cues.append((at, c))
+                at += len(c) / 24000 + .9
+            dur = at - .9 + TAIL + float(s.get("hold", 0))
         if s["type"] == "code":
             type_end = 0 if s.get("instant") else .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
             s["_run_at"] = max(type_end + .6, LEAD + spoken * .55)
@@ -675,6 +780,8 @@ def make_vo(ep):
             gap = float(s.get("out_gap", .7))
             if s.get("countdown"):
                 s["_run_at"] = LEAD + spoken + .4 + COUNTDOWN
+            elif s.get("run_after_vo"):        # explain first, then run
+                s["_run_at"] = LEAD + spoken + .5
             else:
                 s["_run_at"] = float(s.get("run_at", .8))
             end = s["_run_at"] + n_out * gap
@@ -797,6 +904,16 @@ def render(ep):
             if b0 - a1 < .8: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): only {b0 - a1:.2f} s between two lines (need 0.8 s)")
         if spans[-1][1] > s["dur"]: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): narration runs past the scene")
     make_audio(ep, wav, plan)
+    # review sheet: every narration line with the second it starts (the user reviews this with the video)
+    rows, t0 = [], 0.0
+    for i, (s, cues) in enumerate(zip(ep["scenes"], plan)):
+        texts = [s["vo"]] + [b["vo"] for b in s.get("beats", [])] + ([s["vo_answer"]] if s.get("vo_answer") else [])
+        for (st, c), txt in zip(cues, texts):
+            rows.append(f"| {t0 + st:5.1f} s | {t0 + st + len(c) / 24000:5.1f} s | {i + 1} {s['type']} | {txt.replace('[pause]', '(pause)')} |")
+        t0 += s["dur"]
+    with open(os.path.join(d, "review_sheet.md"), "w", encoding="utf-8") as fh:
+        fh.write(f"# EP{ep['id']} review sheet: {ep['title']}\n\nLength {t0:.1f} s. Every narration line and when it is spoken.\n\n"
+                 "| Starts | Ends | Scene | Line |\n|---|---|---|---|\n" + "\n".join(rows) + "\n")
     total = sum(s["dur"] for s in ep["scenes"]); nf = int(total * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium",

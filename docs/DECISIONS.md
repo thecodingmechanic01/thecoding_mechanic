@@ -5,19 +5,20 @@ session has to piece it together from older notes. When a new decision is made: 
 history, mark what it replaces as superseded, and update the "Current rules" list. Don't append
 amendments to other docs.
 
-Last cleaned up: 21 Nov 2026.
+Last cleaned up: 25 Nov 2026.
 
 ---
 
-## Current rules (as of 21 Nov 2026)
+## Current rules (as of 25 Nov 2026)
 
 | Topic | Rule | Defined in |
 |---|---|---|
 | Understandable | A beginner understands every line the first time they hear it. Simple, everyday words. | `CLAUDE.md` Rule 1 |
 | Scope | Teach coding concepts, not the Python language. Python-style code only because it's easiest to read. No #python hashtags. | `content/voice.md` "Scope" |
-| Format | Hook → challenge or curiosity question (a **5-second countdown** only on a question a beginner can work out) → reveal → **real-world analogy** → explanation → where you'd use it → a common mistake or second layer → payoff. | `docs/PRODUCTION_STANDARD.md` §1 |
+| Teach from zero | **Assume viewers have never written a line of code.** Teach coding from zero, not coding words. Every new coding word is explained in plain words the moment it appears. | `PRODUCTION_STANDARD.md` §1 |
+| Format | Everyday life + the problem (the hook) → real-world analogy → introduce the concept → a very small code example → explain every new word → a second layer or common mistake → simple visual recap. A guess with a 5-second countdown only on everyday logic. | `docs/PRODUCTION_STANDARD.md` §1 |
 | Length | **About a minute of real teaching: 55 to 90 s** (QA enforces from EP22). Length comes from value, never padding. | `PRODUCTION_STANDARD.md` §1 |
-| Hooks | Challenge, code trap, surprising output or prediction first. Never start with an explanation, a definition, "In programming…", "Today…", or by announcing the countdown ("3 seconds…"). The spoken hook gives a reason to care. Three scored candidates of different archetypes per episode. | `PRODUCTION_STANDARD.md` §2–3 |
+| Hooks | Open on an everyday situation and its problem (from EP27); challenge, surprise or prediction only in everyday terms. Never start with an explanation, a definition, "In programming…", "Today…", or by announcing the countdown ("3 seconds…"). The spoken hook gives a reason to care. Three scored candidates of different archetypes per episode. | `PRODUCTION_STANDARD.md` §2–3 |
 | Clarity of hooks | A beginner understands the hook in 2 seconds, and someone who has never heard of the concept can have a go at it. Guess questions (with a countdown) only from everyday logic or earlier episodes; for a new concept, show the surprising result first and ask how. | `PRODUCTION_STANDARD.md` §2 |
 | Analogy | **Every episode has a real-world analogy**, right after the reveal, mapping one-to-one onto the code. | `PRODUCTION_STANDARD.md` §1 |
 | Variety | Rotate hook archetypes (no repeat within 2 episodes), opening scene type and ending type (no repeat from the previous episode). Consistent brand, varied scenes. | `PRODUCTION_STANDARD.md` §2, §4 |
@@ -71,9 +72,10 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 25 Nov | Teach from zero: assume viewers have never coded; every reel goes everyday life → the problem → the concept → a tiny code example → every new word explained → a simple visual recap | **current** | The user: "Our goal is to teach coding from zero, not to impress people with coding terminology." EP27 is the first made this way |
 | 23 Nov | Quality first: nothing posts without the user watching the final video (rendered a day ahead, with a review sheet of every narration line and its time); at least 0.8 s between narration lines (renderer enforces); set the scene before the twist; `[pause]` for deliberate beats; no reused examples | **current** | EP26 was written and posted in 20 minutes: colliding narration, a rushed opening, the battery example reused from EP24. The user called the drop in quality a failure |
 | 23 Nov | The evening carousel is a carousel post with music: Claude prepares it, the user posts it from the Instagram app with a track | **current** | The user wants music on the carousel itself; Instagram's API can't attach music, only the app can |
-| 23 Nov | The evening carousel posted as a slideshow reel with music (`carousel_reel.py`) | superseded (same day) | A misunderstanding: the user meant a carousel post with music, not a reel | The user's call: a reel reaches people a carousel post doesn't, and the Instagram API can't add music to a carousel post |
+| 23 Nov | The evening carousel posted as a slideshow reel with music (`carousel_reel.py`) | superseded (same day) | A misunderstanding: the user meant a carousel post with music, not a reel |
 | 22 Nov | A carousel every evening at 14:00 UTC (7:30 pm IST); the reel stays at 07:17 UTC (12:47 pm IST) | **current** | The user's plan after the first carousel; the reel slot is where EP22 and EP24 broke out |
 | 22 Nov | At most two code scenes per reel; keywords named as "the word X" and explained in plain words straight away | **current** | EP25's draft had four code scenes and slipped break and continue into sentences without saying clearly what they do |
 | 22 Nov | No music: voice only (the lo-fi tune is switched off) | **current** | The user's call: the narration teaches, music adds nothing |
@@ -82,7 +84,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 | 21 Nov | Ask viewers to guess only what they can work out without the new concept (everyday logic, earlier episodes). For a new concept, show the result first and ask how or why, with no countdown. `brief.guessable_because` required when the opening has a countdown | **current** | EP23 asked beginners to predict a for loop's output before teaching what a for loop is |
 | 21 Nov | About a minute of real teaching (55 to 90 s); every reel adds where you'd use it and a common mistake or second layer; 5-second countdown; spoken hook gives a reason to care, never announces the countdown | **current** | Reels had shrunk to 42 to 46 s and felt thin; "3 seconds, yes or no?" wasn't attractive |
 | 21 Nov | Every episode has a real-world analogy, right after the reveal | **current** | We're building foundations; it has to be easy |
-| 21 Nov | Hook preference: challenge, code trap, surprise, prediction. Teach only after the viewer predicts. EP22 opens on a code challenge | **current** | The real-life ticket question read like a classroom question, no tension |
+| 21 Nov | Hook preference: challenge, code trap, surprise, prediction. Teach only after the viewer predicts. EP22 opens on a code challenge | superseded (25 Nov) by teach from zero | The real-life ticket question read like a classroom question, no tension |
 | 21 Nov | Permanent production standard + rolling 10-episode plan; three scored hooks per episode; rotation; lint enforces the brief | **current** | Stop deciding hook, pacing and ending from scratch each episode |
 | 20 Nov | Open on a real-life A/B question with a countdown; A/B question at the end of every reel; 30 to 45 s | superseded (21 Nov) | No tension; forced CTA; too short |
 | 20 Nov | Narration says "the word and" / "the word or"; never "and and or" | **current** | "and and or" sounded like a stumble |

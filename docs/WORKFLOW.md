@@ -50,6 +50,12 @@ Episode fields: `id`, `slug`, `title`, `keywords` (2 search phrases that must ap
 | `compare` | two cards side by side | `kicker`, `left`/`right` {`head`, `body`, `color` c or o}, `sub`, `vo` |
 | `statement` | the payoff card | `title` [lines], `sub`, `vo` |
 | `hook` | big title card | `title`, `sub`, `vo` |
+| `card` | REAL LIFE: a written card (a recipe), copied many times or used many times; a mistake marked and fixed | `kicker`, `title`, `lines`, `copies`, `wrong` (line index), `wrong_on`, `fix_to`, `uses`, `beats`, `open` |
+
+**`beats`** (`card`, `code`): narration in short lines, each `{vo, ...}`; the picture changes when its
+line starts (copies, wrong_on, fixed, uses, note for `card`; `lines` lit + caption `text` for `code`,
+with `first` for what shows during the scene's own `vo`). `run_after_vo` on a `run` scene runs the code
+after the explanation. The renderer writes `output/ep<id>/review_sheet.md` (every line and its start time).
 
 `"open": true` makes a scene fully visible on frame 0 (for openings). Icons for `analogy`: umbrella,
 sun, box, scale, light_red/yellow/green, check, cross, question. Code lines: 26 characters or fewer.

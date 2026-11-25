@@ -1696,5 +1696,234 @@
    "permalink": "https://www.instagram.com/reel/DgHWqzUmoEX/",
    "youtube_id": "rFHgIIsgX9Y"
   }
+ },
+ {
+  "id": 27,
+  "slug": "why-functions",
+  "title": "Why do we need functions?",
+  "keywords": [
+   "functions explained",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "A function is a set of steps you write once and use whenever you need. Fix it once and every use is fixed.",
+   "payoff": "Write once. Use it whenever you need.",
+   "archetype": "mistake",
+   "ending": "contrast",
+   "question_kind": "no guess question: an everyday problem first (copying tea steps five times with the same mistake), then the answer",
+   "curiosity_gap": "Five copies of the same steps, all with the same mistake. There must be a better way.",
+   "viewer_wants": "To see the better way, and why it fixes the mistake.",
+   "answered_in_video": "Yes: one recipe card, then a function in code, then fixing the card once.",
+   "works_standalone": "Yes: everyone has made tea or followed a recipe; no code knowledge needed.",
+   "silent_first_frame": "Yes: 'WHY DO WE NEED FUNCTIONS?' and a tea recipe card, then four more copies, each with 'Add salt' marked wrong.",
+   "hooks": [
+    {
+     "line": "Imagine making tea for five friends. You write the same steps out five times, and every copy has the same mistake.",
+     "archetype": "mistake",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 5,
+      "visual": 5,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "Why do programmers never write the same steps twice?",
+     "archetype": "mystery",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 4,
+      "visual": 2,
+      "relevance": 4
+     }
+    },
+    {
+     "line": "You follow one recipe card every time you cook. Code does exactly the same.",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 4,
+      "relevance": 4
+     }
+    }
+   ],
+   "analogy": "One recipe card: you write the recipe once and cook from the same card whenever you want.",
+   "analogy_maps": "the recipe card = the function; the title on the card = the function's name; the steps on the card = the steps inside the function; making a cup from the card = running the function by its name; fixing the card once = fixing the function once",
+   "application": "Said in the caption, not the reel (cut for length, 25 Nov): the send button in a chat app runs one send function every time you tap it.",
+   "extra_layer": "Second layer: fix the steps in one place and every use is fixed (the salt mistake). Also: writing a function doesn't run it; you run it by its name with two round brackets.",
+   "words_explained": "function, def (short for define), the name (and why a little line joins two words), the pushed-in step, print, the name with two round brackets (run it now)",
+   "user_note": "25 Nov: the user's simplified outline: everyday copying problem, recipe card, introduce the word function, a tiny say_hello example with every part explained, then without vs with functions. Viewers are complete beginners; explain every coding word.",
+   "scenes_plan": "card: tea steps copied 5 times, same mistake → card: one recipe card, five cups → statement: what a function is → code: def, name, the step inside, explained line by line → run: three uses, Hello three times → card: fix the card once, every cup fixed → compare: without vs with a function"
+  },
+  "scenes": [
+   {
+    "type": "card",
+    "open": true,
+    "real_life": true,
+    "kicker": "WHY DO WE NEED {c:FUNCTIONS}?",
+    "title": "Make tea",
+    "lines": [
+     "1. Boil water",
+     "2. Add tea leaves",
+     "3. Add salt"
+    ],
+    "wrong": 2,
+    "vo": "Imagine writing the same tea steps for five friends.",
+    "beats": [
+     {
+      "copies": 5,
+      "vo": "Five copies."
+     },
+     {
+      "wrong_on": true,
+      "note": "Same mistake. {o:Five} places to fix.",
+      "vo": "And every copy has the same mistake. [pause] Salt, instead of sugar!"
+     }
+    ]
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: ONE RECIPE CARD",
+    "title": "Make tea",
+    "lines": [
+     "1. Boil water",
+     "2. Add tea leaves",
+     "3. Add sugar"
+    ],
+    "vo": "Now imagine one recipe card instead.",
+    "beats": [
+     {
+      "uses": 5,
+      "note": "Write it {o:once}. Use it {c:any time}.",
+      "vo": "You write it once, and use it whenever someone wants tea."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "A {c:FUNCTION}",
+     "is steps you write {o:once}",
+     "and use {o:any time}"
+    ],
+    "sub": "Like the recipe card",
+    "vo": "That's exactly what a function is. [pause] Steps you write once, and use whenever you need them."
+   },
+   {
+    "type": "code",
+    "label": "making a function",
+    "instant": true,
+    "lines": [
+     "def say_hello():",
+     "    print(\"Hello!\")"
+    ],
+    "active": [],
+    "note": "A tiny function",
+    "vo": "The word def, short for define, means: we're making a function.",
+    "beats": [
+     {
+      "lines": [
+       0
+      ],
+      "text": "{c:say_hello} = its name",
+      "vo": "Say hello is its name. [pause] Names can't have spaces, so a little line joins the words."
+     },
+     {
+      "lines": [
+       1
+      ],
+      "text": "pushed in = the step inside",
+      "vo": "Pushed in underneath is the step inside. [pause] The word print shows Hello on the screen."
+     }
+    ],
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = we're making a function"
+    }
+   },
+   {
+    "type": "run",
+    "label": "using it",
+    "run_after_vo": true,
+    "lines": [
+     "def say_hello():",
+     "    print(\"Hello!\")",
+     "",
+     "say_hello()",
+     "say_hello()",
+     "say_hello()"
+    ],
+    "active": [
+     3,
+     4,
+     5
+    ],
+    "output": [
+     "Hello!",
+     "Hello!",
+     "Hello!"
+    ],
+    "out_gap": 0.8,
+    "rows": 3,
+    "vo": "Writing it doesn't run it yet. [pause] To run it, write its name with two round brackets. Here, three times.",
+    "vo_answer": "Hello, three times. Written once, used three times.",
+    "note": "Written {o:once}. Used {c:3} times."
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:FIX IT ONCE}",
+    "title": "Make tea",
+    "lines": [
+     "1. Boil water",
+     "2. Add tea leaves",
+     "3. Add salt"
+    ],
+    "wrong": 2,
+    "fix_to": "3. Add sugar",
+    "uses": 5,
+    "vo": "And the salt mistake?",
+    "beats": [
+     {
+      "fixed": true,
+      "vo": "Fix the card once, and every cup is right."
+     },
+     {
+      "note": "Fix the function {o:once}. Every use is fixed.",
+      "vo": "Functions work the same way."
+     }
+    ],
+    "wrong_on": true
+   },
+   {
+    "type": "compare",
+    "kicker": "WITHOUT vs WITH A FUNCTION",
+    "left": {
+     "head": "WITHOUT",
+     "body": "write it 5 times",
+     "color": "o"
+    },
+    "right": {
+     "head": "WITH",
+     "body": "write it once",
+     "color": "c"
+    },
+    "sub": "Write once. Use any time.",
+    "vo": "Without functions, the same steps, again and again. [pause] With a function, write them once, and use them whenever you need. [pause] That's the power of functions."
+   }
+  ],
+  "caption": "Imagine writing the same tea recipe five times, with the same mistake in every copy. ☕\n\nFunctions explained simply, for anyone starting to learn to code:\n→ a function is a set of steps you write once\n→ you use it whenever you need, by its name\n→ fix it in one place, and every use is fixed\n→ every time you tap send in a chat app, one send function runs\n\nQuick check: if we write say_hello() five times, how many times does Hello show? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
  }
 ]

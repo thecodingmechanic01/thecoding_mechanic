@@ -70,9 +70,10 @@ def spoken(ep):
     from render import speakable
     fails, warns = [], []
     for i, sc in enumerate(ep["scenes"]):
-        for key in ("vo", "vo_answer"):
-            if not sc.get(key): continue
-            said = speakable(sc[key].replace("[pause]", " "), ep.get("say"))   # [pause] = a deliberate beat
+        lines = [(k, sc[k]) for k in ("vo", "vo_answer") if sc.get(k)]
+        lines += [(f"beat {j + 1}", b["vo"]) for j, b in enumerate(sc.get("beats", []))]
+        for key, text in lines:
+            said = speakable(text.replace("[pause]", " "), ep.get("say"))   # [pause] = a deliberate beat
             where = f"scene {i + 1} {key}"
             for pat, what in SPOKEN_FAIL:
                 if re.search(pat, said): fails.append(f"{where}: {what}: {said!r}")
@@ -167,6 +168,11 @@ def standard(ep, eps):
             v = s.get(k)
             if isinstance(v, str) and len(re.sub(r"\{[co]:|\}", "", v).split()) > MAX_SCREEN_WORDS:
                 p.append(f"{s['type']}.{k} is over {MAX_SCREEN_WORDS} words on screen")
+        for b in s.get("beats", []):
+            for k in ("text", "note"):
+                v = b.get(k)
+                if isinstance(v, str) and len(re.sub(r"\{[co]:|\}", "", v).split()) > MAX_SCREEN_WORDS:
+                    p.append(f"{s['type']} beat {k} is over {MAX_SCREEN_WORDS} words on screen")
         if s["type"] == "statement" and "follow" in s["vo"].lower():
             p.append("no 'follow' asks in the ending (section 7)")
     return p
@@ -174,7 +180,8 @@ def standard(ep, eps):
 
 def lint(ep, eps=None):
     hook = ep["scenes"][0]["vo"].replace("[pause]", " ")
-    script = "\n".join(s["vo"] + (" " + s["vo_answer"] if "vo_answer" in s else "") for s in ep["scenes"]).replace("[pause]", " ")
+    script = "\n".join(" ".join([s["vo"]] + [b["vo"] for b in s.get("beats", [])] + ([s["vo_answer"]] if "vo_answer" in s else []))
+                       for s in ep["scenes"]).replace("[pause]", " ")
     hs = tool("ig-reel/hookscore.py", "--json", text=hook)
     try:
         j = json.loads(hs); score = (j[0] if isinstance(j, list) else j)["score"]
