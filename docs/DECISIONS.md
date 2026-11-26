@@ -27,7 +27,7 @@ Last cleaned up: 25 Nov 2026.
 | Carousels | One every evening at 7:30 pm IST: a normal **carousel post with music** (10 slides, 1080×1350). The API can't add music, so Claude prepares the slides, caption and a music mood and sends them; the user posts from the Instagram app and picks the track. | `docs/CAROUSEL_STANDARD.md` |
 | Code on screen | **At most two code scenes per reel** (from EP25); uses and mistakes are shown as pictures and plain words. Keywords are always "the word break", explained in plain words the moment they appear. | `PRODUCTION_STANDARD.md` §1, `content/voice.md` |
 | Review | **Nothing posts until the user has watched the final video.** Render a day ahead and send the video with its review sheet (`output/ep<id>/review_sheet.md`: every line and when it starts). Never reuse an earlier episode's example. | this file, `content/voice.md` |
-| Narration | Written for the ear: no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
+| Narration | Written for the ear (if it feels rushed, say less; never slow the voice or stretch the gaps): no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
 | Posting | **Every day: one reel at 07:17 UTC (12:47 pm IST) and one carousel at 14:00 UTC (7:30 pm IST).** Never two reels within 24 h. Render once, publish once. **Never delete and repost** to fix reach. Instagram + YouTube Shorts via Composio. | `docs/SCHEDULE_PROMPTS.md`, `docs/WORKFLOW.md` |
@@ -73,6 +73,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 26 Nov | Pacing: a rushed reel gets fewer words, never a slower voice or longer silences | **current** | EP28: the user found a slower voice and longer gaps both unnatural |
 | 26 Nov | 14-day growth experiment (owner's master brief): timings, hook scoring /25, 24 h and 72 h tracking, daily carousel, posting at 12:47 | **current** (until 9 Dec review) | Skip rates of 74 to 78% and 4 to 10 s watch on most reels; follows under 1 per 1,000 views |
 | 25 Nov | Teach from zero: assume viewers have never coded; every reel goes everyday life → the problem → the concept → a tiny code example → every new word explained → a simple visual recap | **current** | The user: "Our goal is to teach coding from zero, not to impress people with coding terminology." EP27 is the first made this way |
 | 23 Nov | Quality first: nothing posts without the user watching the final video (rendered a day ahead, with a review sheet of every narration line and its time); at least 0.8 s between narration lines (renderer enforces); set the scene before the twist; `[pause]` for deliberate beats; no reused examples | **current** | EP26 was written and posted in 20 minutes: colliding narration, a rushed opening, the battery example reused from EP24. The user called the drop in quality a failure |

@@ -120,3 +120,6 @@ fail the check, and em dashes or long sentences are flagged as warnings in conte
 (saved exactly as supplied). When turning a video from it into a topics.json episode, rewrite each
 Narration line with the rules above (most need only their em dashes replaced) and keep the
 meaning the same.
+
+## Pacing (26 Nov, EP28)
+If a reel feels rushed, **say less**: cut words or a scene. Don't slow the voice (it sounds unnatural) and don't stretch the gaps between lines (it sounds like the voice stopping). Keep the voice at its normal speed and normal gaps.
