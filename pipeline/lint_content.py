@@ -164,6 +164,9 @@ def standard(ep, eps):
     if ep["id"] >= 25:
         n_code = sum(1 for s in ep["scenes"] if s["type"] in ("code", "run", "quiz"))
         if n_code > 2: p.append(f"{n_code} code scenes: at most 2 (show uses and mistakes as pictures, not more code)")
+    # 14-day experiment (26 Nov): something moves from frame one, so no static title card opening
+    if ep["id"] >= 28 and ep["scenes"][0]["type"] in ("hook", "statement"):
+        p.append("opens on a static title card: open on something happening (docs/EXPERIMENT_14DAY.md)")
     first = ep["scenes"][0]["vo"].strip().lower()
     for pat in BANNED_OPENERS:
         if re.search(pat, first): p.append(f"opener matches a banned pattern ({pat}): hook before explanation")
