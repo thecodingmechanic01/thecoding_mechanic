@@ -542,8 +542,9 @@ def scene_card(L, s, t):
     wrong (mark the line s["wrong"] as a mistake), fix (replace it with s["fix_to"]), uses (cups
     under a single card), note (line at the bottom). "open": the first card is there on frame 0."""
     d = ImageDraw.Draw(L, "RGBA")
-    keys = ("copies", "wrong_on", "fixed", "uses", "note")
-    st = {"copies": s.get("copies", 1), "wrong_on": s.get("wrong_on", False), "fixed": False, "uses": s.get("uses", 0), "note": ""}
+    keys = ("copies", "wrong_on", "fixed", "uses", "note", "fill", "labels")
+    st = {"copies": s.get("copies", 1), "wrong_on": s.get("wrong_on", False), "fixed": False, "uses": s.get("uses", 0), "note": s.get("note0", ""),
+          "fill": s.get("fill", ""), "labels": s.get("labels", [])}
     since = {k: 0.0 for k in keys}; prev = dict(st)
     starts = [0.0] + list(s.get("_beat_at", []))
     hist = [(0.0, dict(st))]
@@ -583,6 +584,19 @@ def scene_card(L, s, t):
                 d.rounded_rectangle([x0 + 16 * sc, ly - 6 * sc, x0 + w - 16 * sc, ly + lh - 8 * sc], int(10 * sc), fill=tint(RED, .3 * q) + (A(255),))
                 icon(d, "cross", x0 + w - 50 * sc, ly + 26 * sc, 34 * sc * max(.01, back_out((t - ft) / .4)), alpha * q)
             d.text((x0 + 34 * sc, ly), ln, font=fl, fill=col + (A(255),))
+        if s.get("field"):
+            # a form box: "Size: [ Large ]"; empty, filled, or marked wrong when left empty
+            fy = y0 + 100 * sc + len(lines) * lh + 10 * sc
+            d.text((x0 + 34 * sc, fy + 8 * sc), s["field"], font=fl, fill=(30, 40, 60, A(255)))
+            bx = x0 + 34 * sc + d.textlength(s["field"], font=fl) + 20 * sc
+            bad = cur["wrong_on"] and not cur["fill"]
+            edge = RED if bad else CYAN
+            d.rounded_rectangle([bx, fy - 4 * sc, x0 + w - 40 * sc, fy + 76 * sc], int(12 * sc), fill=(tint(RED, .2) if bad else (255, 255, 255)) + (A(255),), outline=edge + (A(255),), width=max(3, int(5 * sc)))
+            if cur["fill"]:
+                ft = first_time(lambda h: h["fill"] == cur["fill"]); q = ease_out((t - ft) / .4)
+                d.text((bx + 24 * sc, fy + 4 * sc), cur["fill"], font=F_HEAD(int(52 * sc)), fill=(20, 110, 170, A(255 * q)))
+            elif bad:
+                icon(d, "cross", x0 + w - 90 * sc, fy + 36 * sc, 30 * sc, alpha)
     n = cur["copies"]
     if n > 1:
         # a grid of small copies: 2 per row, the odd one centred
@@ -595,9 +609,12 @@ def scene_card(L, s, t):
             x0 = (W - w) / 2 if (i == n - 1 and n % 2 == 1) else (70 if col == 0 else W - 70 - w)
             card(x0, 400 + row * 335 + (1 - q) * 40, w, h, sc, q)
     else:
-        w, h, sc = 700, 420, 1.0
+        # the card is as tall as what's written on it (a form with one box stays short)
+        w, sc = 700, 1.0
+        h = 100 + len(lines) * 66 + (100 if s.get("field") else 0) + 50
         q = 1.0 if opening else ease_out((t - .2) / APPEAR)
         card((W - w) / 2, 420 + (1 - q) * 40, w, h, sc, q)
+        card_bottom = 420 + h
         u = cur["uses"]
         if u:
             t_u = first_time(lambda hh: hh["uses"] > 0)
@@ -605,17 +622,22 @@ def scene_card(L, s, t):
             for k, x in enumerate(xs):
                 st0 = t_u + k * .35; p = ease_out((t - st0) / .45)
                 if p <= 0: continue
-                d.line([(W / 2, 860), (x, 860 + 140 * p)], fill=WHITE + (int(70 * p),), width=4)
-                icon(d, "cup", x, 1080, 62 * max(.01, back_out((t - st0) / .45)), p)
-                if cur["fixed"]: icon(d, "check", x, 1210, 34, ease_out((t - first_time(lambda hh: hh["fixed"]) - .3 - k * .15) / .4))
-                elif cur["wrong_on"] and s.get("wrong") is not None: icon(d, "cross", x, 1210, 30, ease_out((t - first_time(lambda hh: hh["wrong_on"]) - k * .15) / .4))
+                d.line([(W / 2, card_bottom + 20), (x, card_bottom + 20 + 140 * p)], fill=WHITE + (int(70 * p),), width=4)
+                labs = cur["labels"]; size = {"Small": .75, "Large": 1.2}.get(labs[k], 1.0) if k < len(labs) else 1.0
+                cy_cup = card_bottom + 260
+                icon(d, "cup", x, cy_cup, 80 * size * max(.01, back_out((t - st0) / .45)), p)
+                if k < len(labs):
+                    d.text((x, cy_cup + 130), labs[k], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
+                elif cur["fixed"]: icon(d, "check", x, cy_cup + 130, 34, ease_out((t - first_time(lambda hh: hh["fixed"]) - .3 - k * .15) / .4))
+                elif cur["wrong_on"] and s.get("wrong") is not None: icon(d, "cross", x, cy_cup + 130, 30, ease_out((t - first_time(lambda hh: hh["wrong_on"]) - k * .15) / .4))
     if cur["note"]:
         nt = first_time(lambda hh: hh["note"] == cur["note"]); a, dy = reveal(t, nt, .5)
-        draw_rich_center(L, 1400 if n > 1 else 1300, cur["note"], F_HEAD(54), a, dy)
+        ny = 1400 if n > 1 else (card_bottom + 500 if cur["uses"] else card_bottom + 90)
+        draw_rich_center(L, ny, cur["note"], F_HEAD(54), a, dy)
 
 
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card, "form": scene_card}
 
 
 # ---------- voiceover (Kokoro, female) ----------

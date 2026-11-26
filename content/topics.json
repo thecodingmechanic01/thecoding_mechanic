@@ -1933,5 +1933,238 @@
    "permalink": "https://www.instagram.com/reel/DgJ6yfFh5Ey/",
    "youtube_id": "unmIKb7GAw8"
   }
+ },
+ {
+  "id": 28,
+  "slug": "parameters-arguments",
+  "title": "Parameters and arguments",
+  "keywords": [
+   "parameters and arguments",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "A function can take information. The parameter is the empty box in the function; the argument is what you put in that box when you use it.",
+   "payoff": "Parameter = the empty box. Argument = what you put in it.",
+   "beginner_assumptions": "Has never coded. Saw EP27 maybe (a function = steps you write once and use by name), but every word is re-explained: def, the name, round brackets, print.",
+   "archetype": "real-world",
+   "ending": "series",
+   "question_kind": "no guess question: an everyday problem first (a coffee machine that only makes one size)",
+   "curiosity_gap": "The machine makes small, small, small. You want large. How do you tell it?",
+   "viewer_wants": "To see how you tell the machine (and the function) what you want.",
+   "answered_in_video": "Yes: the order form's empty size box, then the same idea in code.",
+   "works_standalone": "Yes: everyone has ordered a coffee or a drink in a size.",
+   "silent_first_frame": "Yes: 'PARAMETERS & ARGUMENTS' and a coffee machine card with small cups popping out one after another.",
+   "hooks": [
+    {
+     "line": "This coffee machine makes the same small coffee every time. But you wanted a large one.",
+     "archetype": "real-world",
+     "scores": {
+      "movement": 5,
+      "relatability": 5,
+      "curiosity": 4,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "A coffee machine card; small cups pop out one by one from frame one",
+     "curiosity": "How do you tell it what size you want?",
+     "link": "the machine is a function with no way to take information"
+    },
+    {
+     "line": "Same order form, five different coffees. How?",
+     "archetype": "comparison",
+     "scores": {
+      "movement": 4,
+      "relatability": 4,
+      "curiosity": 4,
+      "clarity": 4,
+      "relevance": 5
+     },
+     "first_frame": "An order form; cups of different sizes appear",
+     "curiosity": "Why does one form give different coffees?",
+     "link": "one function, different arguments"
+    },
+    {
+     "line": "Parameter and argument: most beginners think they're the same word.",
+     "archetype": "myth-busting",
+     "scores": {
+      "movement": 2,
+      "relatability": 2,
+      "curiosity": 3,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Two words side by side",
+     "curiosity": "What's the difference?",
+     "link": "names the concept, but jargon first and nothing moves"
+    }
+   ],
+   "hook_choice": "Highest score (24/25): it moves from frame one, everyone knows ordering a size, and it leads straight to the order form.",
+   "analogy": "A coffee order form with an empty box called size: you write large in it and get a large coffee; the next person writes small.",
+   "analogy_maps": "the order form = the function; the empty size box = the parameter (size); what you write in it (Small, Large) = the argument; the coffee you get = what the function does with it",
+   "application": "Any app that does the same job with different details uses this: one 'order' function, a different size or drink each time (shown with the coffee).",
+   "extra_layer": "Common mistake: leaving the box empty. An empty order form can't be made; in code, leaving out the argument gives an error.",
+   "code_review": "def make_coffee(size): / print(size) / make_coffee(\"Small\") / make_coffee(\"Large\") prints Small then Large. Checked by running it. No other concepts: one parameter, print, text in quotes (explained as 'the word in quotes').",
+   "experiment": "14-day experiment day 1: motion from frame one (cups popping out), analogy by about 8 s, about 60 s, series ending pointing to return values.",
+   "scenes_plan": "form: machine making small x3, you wanted large → form: order form, size box filled Large then Small → statement: box = parameter, what you write = argument → code: def, name, size (the box), print → run: two uses, Small and Large → form: empty box = error → compare recap + next episode"
+  },
+  "scenes": [
+   {
+    "type": "form",
+    "open": true,
+    "real_life": true,
+    "kicker": "{c:PARAMETERS} & {o:ARGUMENTS}",
+    "title": "Coffee machine",
+    "lines": [
+     "One button: COFFEE"
+    ],
+    "uses": 3,
+    "labels": [
+     "Small",
+     "Small",
+     "Small"
+    ],
+    "vo": "This coffee machine only makes small. Small, small, small.",
+    "beats": [
+     {
+      "note": "No way to ask for {o:large}.",
+      "vo": "But you wanted a large!"
+     }
+    ]
+   },
+   {
+    "type": "form",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: AN ORDER FORM",
+    "title": "Order form",
+    "lines": [],
+    "field": "Size:",
+    "vo": "A coffee shop uses an order form, with an empty box for the size.",
+    "beats": [
+     {
+      "fill": "Large",
+      "uses": 1,
+      "labels": [
+       "Large"
+      ],
+      "vo": "Write large, and you get a large."
+     },
+     {
+      "fill": "Small",
+      "uses": 2,
+      "labels": [
+       "Large",
+       "Small"
+      ],
+      "note": "Same form. {o:Different} coffee.",
+      "vo": "Write small, and you get a small. Same form."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "Empty box = {c:PARAMETER}",
+     "What you put in = {o:ARGUMENT}"
+    ],
+    "sub": "Functions work like the order form",
+    "vo": "Functions work the same way. [pause] The empty box is a parameter. What you put in it is an argument."
+   },
+   {
+    "type": "code",
+    "label": "the order form",
+    "instant": true,
+    "lines": [
+     "def make_coffee(size):",
+     "    print(size)"
+    ],
+    "active": [],
+    "vo": "The word def means we're making a function, called make coffee.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       0
+      ],
+      "text": "{c:size} = the empty box (parameter)",
+      "vo": "In the round brackets, size is the empty box: the parameter."
+     },
+     {
+      "lines": [
+       1
+      ],
+      "text": "{c:print} shows what's in the box",
+      "vo": "The word print shows what's in the box."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "placing orders",
+    "run_after_vo": true,
+    "lines": [
+     "def make_coffee(size):",
+     "    print(size)",
+     "",
+     "make_coffee(\"Small\")",
+     "make_coffee(\"Large\")"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "output": [
+     "Small",
+     "Large"
+    ],
+    "out_gap": 0.9,
+    "rows": 2,
+    "vo": "Now we use it. [pause] The word in quotes goes in the box. Small, then large. Those are the arguments.",
+    "vo_answer": "Same function. Different coffee.",
+    "note": "Same function. Different {o:arguments}."
+   },
+   {
+    "type": "form",
+    "real_life": true,
+    "kicker": "{o:COMMON MISTAKE}",
+    "title": "Order form",
+    "lines": [],
+    "field": "Size:",
+    "wrong_on": true,
+    "vo": "A common mistake: an empty box.",
+    "beats": [
+     {
+      "note": "Empty box = {o:error}",
+      "vo": "In code, if you leave out the argument, you get an error."
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "kicker": "PARAMETER vs ARGUMENT",
+    "left": {
+     "head": "PARAMETER",
+     "body": "the empty box",
+     "color": "c"
+    },
+    "right": {
+     "head": "ARGUMENT",
+     "body": "what you put in",
+     "color": "o"
+    },
+    "sub": "Next: a function gives an answer {c:back}",
+    "vo": "Parameter: the empty box. Argument: what you put in it. [pause] Next, how a function gives an answer back."
+   }
+  ],
+  "caption": "This coffee machine only makes small. You wanted a large. ☕\n\nParameters and arguments, explained simply, for anyone starting to learn to code:\n→ a parameter is the empty box in a function, like the size box on an order form\n→ an argument is what you put in that box when you use the function\n→ same function, different arguments, different result\n\nQuick check: if we write make_coffee(\"Medium\"), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
  }
 ]
