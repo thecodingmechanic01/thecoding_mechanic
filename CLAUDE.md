@@ -37,6 +37,10 @@ word is explained in plain words the moment it appears.
   `pipeline/lint_content.py` fails it if anything is missing.
 - **Words:** [content/voice.md](content/voice.md) (writing for the ear, pronunciation).
 
+## 14-day experiment (26 Nov to 9 Dec)
+The owner's growth brief is in **[docs/EXPERIMENT_14DAY.md](docs/EXPERIMENT_14DAY.md)**: motion from frame one,
+analogy by about 3 to 8 s, about 60 s, hooks scored /25, metrics at 24 h and 72 h, review on 9 Dec.
+
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.

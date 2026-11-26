@@ -78,7 +78,7 @@ never delete and repost. Posting waits for the user's yes unless they have autho
 runs (SCHEDULE_PROMPTS.md).
 
 ## Review
-- **After each post (48 h):** pull insights for every reel through Composio
+- **After each post (24 h and 72 h, docs/EXPERIMENT_14DAY.md):** pull insights for every reel through Composio
   (`INSTAGRAM_GET_IG_MEDIA_INSIGHTS`: views, reach, likes, comments, saved, shares,
   `ig_reels_avg_watch_time`, `reels_skip_rate`; `YOUTUBE_GET_VIDEO_DETAILS_BATCH` for YouTube) and
   append rows to `content/research/metrics.csv`.

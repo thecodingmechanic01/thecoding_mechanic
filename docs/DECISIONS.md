@@ -32,11 +32,12 @@ Last cleaned up: 25 Nov 2026.
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
 | Posting | **Every day: one reel at 07:17 UTC (12:47 pm IST) and one carousel at 14:00 UTC (7:30 pm IST).** Never two reels within 24 h. Render once, publish once. **Never delete and repost** to fix reach. Instagram + YouTube Shorts via Composio. | `docs/SCHEDULE_PROMPTS.md`, `docs/WORKFLOW.md` |
 | Series order | The user decides it. Queue and analogies: `docs/PLAN_NEXT_10.md`. If a topic is inserted, renumber the unposted episodes after it and re-render them. | `CLAUDE.md`, `PLAN_NEXT_10.md` |
+| 14-day experiment | **26 Nov to 9 Dec:** something moves from frame one (no static title card); analogy by about 3 to 8 s; reels about 60 s; hooks scored /25 on movement, relatability, curiosity, clarity, relevance; metrics at 24 h and 72 h; a daily carousel; post at 12:47 exactly. Reviewed 9 Dec; nothing becomes permanent before the owner decides. | `docs/EXPERIMENT_14DAY.md` |
 | Long-form | Weekly stickman video: **on hold**, don't build or schedule it until the user says so. | `docs/LONGFORM.md` |
 
 ## Targets and the next review
 
-Judged on reels at least 48 h old, posted in a normal slot, against our own baseline (median of the
+Judged at 24 h and 72 h (from 26 Nov; earlier reviews used 48 h), posted in a normal slot, against our own baseline (median of the
 last 10 reels), not generic benchmarks.
 
 | Metric | Baseline (EP15 to EP21) | Target |
@@ -72,6 +73,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 26 Nov | 14-day growth experiment (owner's master brief): timings, hook scoring /25, 24 h and 72 h tracking, daily carousel, posting at 12:47 | **current** (until 9 Dec review) | Skip rates of 74 to 78% and 4 to 10 s watch on most reels; follows under 1 per 1,000 views |
 | 25 Nov | Teach from zero: assume viewers have never coded; every reel goes everyday life → the problem → the concept → a tiny code example → every new word explained → a simple visual recap | **current** | The user: "Our goal is to teach coding from zero, not to impress people with coding terminology." EP27 is the first made this way |
 | 23 Nov | Quality first: nothing posts without the user watching the final video (rendered a day ahead, with a review sheet of every narration line and its time); at least 0.8 s between narration lines (renderer enforces); set the scene before the twist; `[pause]` for deliberate beats; no reused examples | **current** | EP26 was written and posted in 20 minutes: colliding narration, a rushed opening, the battery example reused from EP24. The user called the drop in quality a failure |
 | 23 Nov | The evening carousel is a carousel post with music: Claude prepares it, the user posts it from the Instagram app with a track | **current** | The user wants music on the carousel itself; Instagram's API can't attach music, only the app can |

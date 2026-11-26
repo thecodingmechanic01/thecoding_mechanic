@@ -94,7 +94,10 @@ STANDARD_FROM = 22
 ARCHETYPES = {"prediction", "code-trap", "challenge", "surprise", "mistake", "comparison", "real-world",
               "mystery", "myth-busting", "visual-transformation"}
 ENDINGS = {"takeaway", "contrast", "challenge", "application", "series", "cta"}
-CRITERIA = ("stop", "curiosity", "clarity", "visual", "relevance")
+CRITERIA_OLD = ("stop", "curiosity", "clarity", "visual", "relevance")
+# from EP28 (14-day experiment, docs/EXPERIMENT_14DAY.md): scored out of 25 on these
+CRITERIA_NEW = ("movement", "relatability", "curiosity", "clarity", "relevance")
+CRITERIA = CRITERIA_OLD
 GAP_QUESTIONS = ("curiosity_gap", "viewer_wants", "answered_in_video", "works_standalone", "silent_first_frame")
 BANNED_OPENERS = [r"^today\b", r"^in python\b", r"^in programming\b", r"^let'?s (understand|learn|talk)",
                   r"^have you ever wondered", r"^welcome\b", r"^hi\b", r"^hello\b", r"^hey\b",
@@ -102,13 +105,14 @@ BANNED_OPENERS = [r"^today\b", r"^in python\b", r"^in programming\b", r"^let'?s 
 MAX_SCREEN_WORDS = 12          # one on-screen text line: no paragraphs
 
 
-def total(c): return sum(int(c["scores"][k]) for k in CRITERIA)
+def total(c): return sum(int(v) for v in c["scores"].values())
 
 
 def standard(ep, eps):
     """Problems with an episode's brief against the production standard; [] if it passes."""
     if ep["id"] < STANDARD_FROM: return []
     b = ep.get("brief"); p = []
+    CRITERIA = CRITERIA_NEW if ep["id"] >= 28 else CRITERIA_OLD
     if not b: return ["no brief (docs/PRODUCTION_STANDARD.md section 10)"]
     for k in ("objective", "payoff", "archetype", "ending"):
         if not b.get(k): p.append(f"brief.{k} missing")
