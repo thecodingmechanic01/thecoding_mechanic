@@ -2010,7 +2010,8 @@
    "extra_layer": "Common mistake: leaving the box empty. An empty order form can't be made; in code, leaving out the argument gives an error.",
    "code_review": "def make_coffee(size): / print(size) / make_coffee(\"Small\") / make_coffee(\"Large\") prints Small then Large. Checked by running it. No other concepts: one parameter, print, text in quotes (explained as 'the word in quotes').",
    "experiment": "14-day experiment day 1: motion from frame one (cups popping out), analogy by about 8 s, about 60 s, series ending pointing to return values.",
-   "scenes_plan": "form: machine making small x3, you wanted large → form: order form, size box filled Large then Small → statement: box = parameter, what you write = argument → code: def, name, size (the box), print → run: two uses, Small and Large → form: empty box = error → compare recap + next episode"
+   "scenes_plan": "form: machine making small x3, you wanted large → form: order form, size box filled Large then Small → statement: box = parameter, what you write = argument → code: def, name, size (the box), print → run: two uses, Small and Large → form: empty box = error → compare recap + next episode",
+   "user_note": "26 Nov: the user found the first render rushed: voice slowed to 0.82, 1.4 s between lines, more pauses."
   },
   "scenes": [
    {
@@ -2028,7 +2029,7 @@
      "Small",
      "Small"
     ],
-    "vo": "This coffee machine only makes small. Small, small, small.",
+    "vo": "This coffee machine only makes small. [pause] Small. Small. Small.",
     "beats": [
      {
       "note": "No way to ask for {o:large}.",
@@ -2043,7 +2044,7 @@
     "title": "Order form",
     "lines": [],
     "field": "Size:",
-    "vo": "A coffee shop uses an order form, with an empty box for the size.",
+    "vo": "A coffee shop uses an order form. [pause] It has an empty box, for the size.",
     "beats": [
      {
       "fill": "Large",
@@ -2072,7 +2073,7 @@
      "What you put in = {o:ARGUMENT}"
     ],
     "sub": "Functions work like the order form",
-    "vo": "Functions work the same way. [pause] The empty box is a parameter. What you put in it is an argument."
+    "vo": "Functions work the same way. [pause] The empty box is called a parameter. [pause] What you put in it is called an argument."
    },
    {
     "type": "code",
@@ -2128,7 +2129,7 @@
     ],
     "out_gap": 0.9,
     "rows": 2,
-    "vo": "Now we use it. [pause] The word in quotes goes in the box. Small, then large. Those are the arguments.",
+    "vo": "Now we use it. [pause] The word in quotes goes into the box. [pause] First small, then large. [pause] Those are the arguments.",
     "vo_answer": "Same function. Different coffee.",
     "note": "Same function. Different {o:arguments}."
    },
@@ -2162,9 +2163,11 @@
      "color": "o"
     },
     "sub": "Next: a function gives an answer {c:back}",
-    "vo": "Parameter: the empty box. Argument: what you put in it. [pause] Next, how a function gives an answer back."
+    "vo": "So. The parameter is the empty box. [pause] The argument is what you put in it. [pause] Next time: how a function gives an answer back."
    }
   ],
-  "caption": "This coffee machine only makes small. You wanted a large. ☕\n\nParameters and arguments, explained simply, for anyone starting to learn to code:\n→ a parameter is the empty box in a function, like the size box on an order form\n→ an argument is what you put in that box when you use the function\n→ same function, different arguments, different result\n\nQuick check: if we write make_coffee(\"Medium\"), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
+  "caption": "This coffee machine only makes small. You wanted a large. ☕\n\nParameters and arguments, explained simply, for anyone starting to learn to code:\n→ a parameter is the empty box in a function, like the size box on an order form\n→ an argument is what you put in that box when you use the function\n→ same function, different arguments, different result\n\nQuick check: if we write make_coffee(\"Medium\"), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "voice_speed": 0.82,
+  "beat_gap": 1.4
  }
 ]

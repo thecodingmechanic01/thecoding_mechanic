@@ -780,11 +780,12 @@ def make_vo(ep):
         if s.get("beats"):
             # narration in beats: each beat's line starts 0.9 s after the previous one ends, and
             # the picture changes when its line starts (scene_card, scene_code with beats)
-            at, s["_beat_at"] = LEAD + spoken + .9, []
+            bg = float(ep.get("beat_gap", .9))
+            at, s["_beat_at"] = LEAD + spoken + bg, []
             for b in s["beats"]:
                 c = tts(pipe, b["vo"], ep.get("say")); s["_beat_at"].append(at); cues.append((at, c))
-                at += len(c) / 24000 + .9
-            dur = at - .9 + TAIL + float(s.get("hold", 0))
+                at += len(c) / 24000 + bg
+            dur = at - bg + TAIL + float(s.get("hold", 0))
         if s["type"] == "code":
             type_end = 0 if s.get("instant") else .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
             s["_run_at"] = max(type_end + .6, LEAD + spoken * .55)
@@ -914,7 +915,8 @@ def next_episode(eps):
 
 
 def render(ep):
-    global BG, GEAR, TAPE
+    global BG, GEAR, TAPE, SPEED
+    SPEED = float(ep.get("voice_speed", SPEED))     # an episode can be read slower (EP28: "feels rushing")
     BG, GEAR, TAPE = make_bg(), make_gear(), make_tape()
     d = ep_dir(ep["id"]); os.makedirs(d, exist_ok=True)
     wav = os.path.join(d, "voice_mix.wav"); mp4 = os.path.join(d, f"ep{ep['id']}.mp4")
