@@ -613,10 +613,33 @@ def scene_card(L, s, t):
         w, sc = 700, 1.0
         h = 100 + len(lines) * 66 + (100 if s.get("field") else 0) + 50
         q = 1.0 if opening else ease_out((t - .2) / APPEAR)
-        # "shake": the machine rattles for the first seconds (motion from frame one)
-        sx = 14 * math.sin(t * 38) * max(0, 1 - t / float(s["shake"])) if s.get("shake") else 0
-        card((W - w) / 2 + sx, 420 + (1 - q) * 40, w, h, sc, q)
+        pr = s.get("press")       # {"at": s, "button": "COLA", "after": [lines once pressed]}: a hand presses a button
+        if pr and t >= pr["at"]: lines = pr.get("after", lines)
+        # "shake": the machine rattles after the press (or from frame one) for a few seconds
+        t0s = pr["at"] if pr else 0
+        sx = 12 * math.sin(t * 38) * max(0, 1 - (t - t0s) / float(s["shake"])) if s.get("shake") and t >= t0s else 0
+        x0c = (W - w) / 2 + sx
+        card(x0c, 420 + (1 - q) * 40, w, h, sc, q)
         card_bottom = 420 + h
+        if pr:
+            bx0, by0, bx1, by1 = x0c + w - 220, 508, x0c + w - 30, 590
+            lit = t >= pr["at"]
+            d.rounded_rectangle([bx0, by0, bx1, by1], 22, fill=(ORANGE if lit else (230, 120, 40)) + (255,), outline=(120, 50, 0, 255), width=4)
+            d.text(((bx0 + bx1) / 2, (by0 + by1) / 2), pr["button"], font=F_HEAD(40), fill=WHITE + (255,), anchor="mm")
+            # the hand: comes in from the bottom right, presses, then pulls back a little
+            tx, ty = (bx0 + bx1) / 2, (by0 + by1) / 2 + 10
+            sxh, syh = W + 120, 1250
+            if t < pr["at"]: k = ease_io(t / pr["at"])
+            else: k = 1 - ease_io((t - pr["at"] - .5) / 1.0)     # then leaves the frame
+            hx, hy = sxh + (tx - sxh) * k, syh + (ty - syh) * k
+            dip = 10 if pr["at"] <= t < pr["at"] + .35 else 0
+            skin, edge = (245, 205, 170, 255), (150, 100, 70, 255)
+            d.rounded_rectangle([hx - 22, hy + dip, hx + 22, hy + 120 + dip], 20, fill=skin, outline=edge, width=3)       # finger
+            d.rounded_rectangle([hx - 30, hy + 90 + dip, hx + 110, hy + 230 + dip], 40, fill=skin, outline=edge, width=3)  # palm
+            d.rounded_rectangle([hx - 10, hy + 220 + dip, hx + 100, hy + 330 + dip], 20, fill=(46, 120, 200, 255))        # sleeve
+            if lit and t < pr["at"] + .6:
+                r = 40 + 120 * (t - pr["at"]); a = int(200 * (1 - (t - pr["at"]) / .6))
+                d.ellipse([tx - r, ty - 10 - r, tx + r, ty - 10 + r], outline=WHITE + (a,), width=5)
         u = cur["uses"]
         if u:
             t_u = first_time(lambda hh: hh["uses"] > 0)

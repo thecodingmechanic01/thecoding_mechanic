@@ -2236,7 +2236,8 @@
    "extra_layer": "The common mix-up: print and return look alike, but print only shows the answer; return hands it back so you can keep using it.",
    "code_review": "def add(a, b): / return a + b / total = add(2, 3) / print(total * 2) prints 10. Checked by running it. New words: return, a box called total (= puts a value in a box, taught in EP21, re-explained), times two.",
    "experiment": "Day 2: motion from frame one, analogy by about 8 s, planned for about 60 s with few words (26 Nov pacing rule).",
-   "scenes_plan": "card: screen says COLA, nothing comes out → card: working machine hands the drink → statement: return vs print → code: add, a and b, return → run: total = add(2, 3), use it, 10 → compare recap + next"
+   "scenes_plan": "card: screen says COLA, nothing comes out → card: working machine hands the drink → statement: return vs print → code: add, a and b, return → run: total = add(2, 3), use it, 10 → compare recap + next",
+   "user_note": "27 Nov: the user found the voice robotic. Same voice and speed; the script rewritten to flow (connected sentences, contractions) with fewer separate clips joined together."
   },
   "scenes": [
    {
@@ -2246,16 +2247,23 @@
     "kicker": "{c:RETURN}: GIVING AN ANSWER BACK",
     "title": "Vending machine",
     "lines": [
-     "Screen: COLA"
+     "Screen: ..."
     ],
-    "vo": "You press cola. The screen says cola.",
+    "vo": "You press the button for a cola, and the screen says cola.",
     "beats": [
      {
       "note": "Nothing in your {o:hand}.",
-      "vo": "But nothing comes out. You can't drink a screen."
+      "vo": "But nothing comes out. And you can't drink a screen!"
      }
     ],
-    "shake": 2.2
+    "shake": 1.5,
+    "press": {
+     "at": 1.8,
+     "button": "COLA",
+     "after": [
+      "Screen: COLA"
+     ]
+    }
    },
    {
     "type": "card",
@@ -2265,17 +2273,13 @@
     "lines": [
      "Screen: COLA"
     ],
-    "vo": "A working machine hands you the drink.",
-    "beats": [
-     {
-      "uses": 1,
-      "labels": [
-       "Cola"
-      ],
-      "note": "Now it's in your {c:hand}.",
-      "vo": "Now it's yours, to drink or share."
-     }
-    ]
+    "vo": "A working machine does something different. It hands you the drink, and now it's yours, to drink or to share.",
+    "beats": [],
+    "uses": 1,
+    "labels": [
+     "Cola"
+    ],
+    "note0": "Now it's in your {c:hand}."
    },
    {
     "type": "statement",
@@ -2284,7 +2288,7 @@
      "{o:print} = only show it"
     ],
     "sub": "The drink vs the screen",
-    "vo": "Code works the same way. The word return hands an answer back to you. The word print only shows it."
+    "vo": "Code works the same way. When a function uses the word return, it hands the answer back to you. The word print just shows it on the screen."
    },
    {
     "type": "code",
@@ -2295,7 +2299,7 @@
      "    return a + b"
     ],
     "active": [],
-    "vo": "The word def means we're making a function. This one is called add.",
+    "vo": "Here's a small function called add. The word def just means we're making a function.",
     "first": {
      "lines": [
       0
@@ -2305,17 +2309,10 @@
     "beats": [
      {
       "lines": [
-       0
-      ],
-      "text": "{c:a} and {c:b} = two empty boxes",
-      "vo": "It has two empty boxes, a and b."
-     },
-     {
-      "lines": [
        1
       ],
-      "text": "{o:return} = hand the answer back",
-      "vo": "The word return hands back a plus b."
+      "text": "{o:return} hands back {c:a + b}",
+      "vo": "It has two empty boxes, a and b, and it hands back a plus b."
      }
     ]
    },
@@ -2339,8 +2336,8 @@
     ],
     "out_gap": 0.9,
     "rows": 1,
-    "vo": "We keep the answer in a box called total. Because we got it back, we can use it, and double it.",
-    "vo_answer": "Two plus three is five. Doubled, that's ten.",
+    "vo": "Now we use it. The answer comes back, so we can keep it in a box called total, and then double it.",
+    "vo_answer": "Two plus three is five, and doubled, that's ten.",
     "note": "Handed back, so we can {c:use} it."
    },
    {
@@ -2357,7 +2354,7 @@
      "color": "o"
     },
     "sub": "Next: functions that give {o:nothing} back",
-    "vo": "Return hands the answer back, so you can use it. Print only shows it. Next: functions that give nothing back."
+    "vo": "So, return hands the answer back, and you can use it. Print only shows it. Next time, we'll look at functions that give nothing back at all."
    }
   ],
   "caption": "You press cola. The screen says cola. Nothing comes out. 🥤\n\nReturn in functions, explained simply, for anyone starting to learn to code:\n→ return hands the answer back to you, like the drink coming out\n→ print only shows it, like the machine's screen\n→ an answer you get back, you can keep using\n\nQuick check: if we change it to add(4, 1), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
