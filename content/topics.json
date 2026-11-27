@@ -2159,5 +2159,207 @@
    "permalink": "https://www.instagram.com/reel/DgMn0n3B56W/",
    "youtube_id": "tnAZvtSNjG8"
   }
+ },
+ {
+  "id": 29,
+  "slug": "return-values",
+  "title": "Return: giving an answer back",
+  "keywords": [
+   "return in functions",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "The word return hands a function's answer back to you, so you can use it. Print only shows it on the screen.",
+   "payoff": "return hands it back. print only shows it.",
+   "beginner_assumptions": "Has never coded. A function = steps you write once and use by name; the round brackets hold the empty boxes (parameters). Both re-explained in a few words. A box with a name (total) holds a value.",
+   "archetype": "surprise",
+   "ending": "contrast",
+   "question_kind": "no guess question: an everyday surprise (the screen says cola, nothing comes out)",
+   "curiosity_gap": "The machine says cola, but your hand is empty. What went wrong?",
+   "viewer_wants": "To see the difference between showing something and handing it over.",
+   "answered_in_video": "Yes: the working machine hands the drink over, then return vs print in code.",
+   "works_standalone": "Yes: everyone has used a vending machine.",
+   "silent_first_frame": "Yes: 'RETURN: GIVING AN ANSWER BACK', a vending machine card whose screen says COLA, and an empty spot underneath.",
+   "hooks": [
+    {
+     "line": "You press cola. The screen says cola. But nothing comes out.",
+     "archetype": "surprise",
+     "scores": {
+      "movement": 4,
+      "relatability": 5,
+      "curiosity": 5,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "Vending machine card, screen line reading COLA, empty space below",
+     "curiosity": "Where's the drink?",
+     "link": "showing (print) is not handing over (return)"
+    },
+    {
+     "line": "Showing an answer and handing it over are not the same thing.",
+     "archetype": "comparison",
+     "scores": {
+      "movement": 2,
+      "relatability": 3,
+      "curiosity": 3,
+      "clarity": 4,
+      "relevance": 5
+     },
+     "first_frame": "Two cards side by side",
+     "curiosity": "What's the difference?",
+     "link": "return vs print, but abstract and static"
+    },
+    {
+     "line": "This function did the math. So why can't we use the answer?",
+     "archetype": "mystery",
+     "scores": {
+      "movement": 3,
+      "relatability": 2,
+      "curiosity": 4,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Code that prints a sum",
+     "curiosity": "Why can't we use it?",
+     "link": "direct, but code a beginner hasn't seen yet"
+    }
+   ],
+   "hook_choice": "24/25: everyone knows a vending machine, the empty hand is a clear surprise, and it maps exactly onto print vs return.",
+   "analogy": "A vending machine: the screen showing COLA only shows it; the drink coming out into your hand is what you can actually use.",
+   "analogy_maps": "the machine = the function; the screen showing COLA = print (shows, nothing in your hand); the drink handed out = return (the answer comes back to you); drinking or sharing it = using the returned value",
+   "application": "Apps use returned answers all the time: a price is worked out and handed back, then added to the total (shown as doubling the answer).",
+   "extra_layer": "The common mix-up: print and return look alike, but print only shows the answer; return hands it back so you can keep using it.",
+   "code_review": "def add(a, b): / return a + b / total = add(2, 3) / print(total * 2) prints 10. Checked by running it. New words: return, a box called total (= puts a value in a box, taught in EP21, re-explained), times two.",
+   "experiment": "Day 2: motion from frame one, analogy by about 8 s, planned for about 60 s with few words (26 Nov pacing rule).",
+   "scenes_plan": "card: screen says COLA, nothing comes out → card: working machine hands the drink → statement: return vs print → code: add, a and b, return → run: total = add(2, 3), use it, 10 → compare recap + next"
+  },
+  "scenes": [
+   {
+    "type": "card",
+    "open": true,
+    "real_life": true,
+    "kicker": "{c:RETURN}: GIVING AN ANSWER BACK",
+    "title": "Vending machine",
+    "lines": [
+     "Screen: COLA"
+    ],
+    "vo": "You press cola. The screen says cola.",
+    "beats": [
+     {
+      "note": "Nothing in your {o:hand}.",
+      "vo": "But nothing comes out. You can't drink a screen."
+     }
+    ],
+    "shake": 2.2
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: THE DRINK COMES OUT",
+    "title": "Vending machine",
+    "lines": [
+     "Screen: COLA"
+    ],
+    "vo": "A working machine hands you the drink.",
+    "beats": [
+     {
+      "uses": 1,
+      "labels": [
+       "Cola"
+      ],
+      "note": "Now it's in your {c:hand}.",
+      "vo": "Now it's yours, to drink or share."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "{c:return} = hand it back",
+     "{o:print} = only show it"
+    ],
+    "sub": "The drink vs the screen",
+    "vo": "Code works the same way. The word return hands an answer back to you. The word print only shows it."
+   },
+   {
+    "type": "code",
+    "label": "a function that adds",
+    "instant": true,
+    "lines": [
+     "def add(a, b):",
+     "    return a + b"
+    ],
+    "active": [],
+    "vo": "The word def means we're making a function. This one is called add.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       0
+      ],
+      "text": "{c:a} and {c:b} = two empty boxes",
+      "vo": "It has two empty boxes, a and b."
+     },
+     {
+      "lines": [
+       1
+      ],
+      "text": "{o:return} = hand the answer back",
+      "vo": "The word return hands back a plus b."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "using the answer",
+    "run_after_vo": true,
+    "lines": [
+     "def add(a, b):",
+     "    return a + b",
+     "",
+     "total = add(2, 3)",
+     "print(total * 2)"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "output": [
+     "10"
+    ],
+    "out_gap": 0.9,
+    "rows": 1,
+    "vo": "We keep the answer in a box called total. Because we got it back, we can use it, and double it.",
+    "vo_answer": "Two plus three is five. Doubled, that's ten.",
+    "note": "Handed back, so we can {c:use} it."
+   },
+   {
+    "type": "compare",
+    "kicker": "RETURN vs PRINT",
+    "left": {
+     "head": "RETURN",
+     "body": "hands it back",
+     "color": "c"
+    },
+    "right": {
+     "head": "PRINT",
+     "body": "only shows it",
+     "color": "o"
+    },
+    "sub": "Next: functions that give {o:nothing} back",
+    "vo": "Return hands the answer back, so you can use it. Print only shows it. Next: functions that give nothing back."
+   }
+  ],
+  "caption": "You press cola. The screen says cola. Nothing comes out. 🥤\n\nReturn in functions, explained simply, for anyone starting to learn to code:\n→ return hands the answer back to you, like the drink coming out\n→ print only shows it, like the machine's screen\n→ an answer you get back, you can keep using\n\nQuick check: if we change it to add(4, 1), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
  }
 ]

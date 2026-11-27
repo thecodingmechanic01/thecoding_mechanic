@@ -271,11 +271,11 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
         code_part, hsh, comment = show.partition("#")
         toks = []
         for k, part in enumerate(re.split(r'("[^"]*"?)', code_part)):
-            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bdef\b|\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
+            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bdef\b|\breturn\b|\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
         if hsh: toks.append((hsh + comment, True))
         for tok, plain in toks:
             if not tok: continue
-            c = WHITE if plain else ORANGE if tok in ("def", "if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            c = WHITE if plain else ORANGE if tok in ("def", "return", "if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
             d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
         if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
             d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
@@ -613,7 +613,9 @@ def scene_card(L, s, t):
         w, sc = 700, 1.0
         h = 100 + len(lines) * 66 + (100 if s.get("field") else 0) + 50
         q = 1.0 if opening else ease_out((t - .2) / APPEAR)
-        card((W - w) / 2, 420 + (1 - q) * 40, w, h, sc, q)
+        # "shake": the machine rattles for the first seconds (motion from frame one)
+        sx = 14 * math.sin(t * 38) * max(0, 1 - t / float(s["shake"])) if s.get("shake") else 0
+        card((W - w) / 2 + sx, 420 + (1 - q) * 40, w, h, sc, q)
         card_bottom = 420 + h
         u = cur["uses"]
         if u:
