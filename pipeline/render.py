@@ -614,6 +614,36 @@ def scene_card(L, s, t):
         h = 100 + len(lines) * 66 + (100 if s.get("field") else 0) + 50
         q = 1.0 if opening else ease_out((t - .2) / APPEAR)
         pr = s.get("press")       # {"at": s, "button": "COLA", "after": [lines once pressed]}: a hand presses a button
+        if s.get("bulb"):
+            # picture only (no text card): a big bulb that lights when the hand presses the switch
+            on = t >= pr["at"]; cx, cy = W / 2, 760
+            if on:
+                g = ease_out((t - pr["at"]) / .5)
+                for r, a in ((330, 30), (260, 50), (200, 70)):
+                    d.ellipse([cx - r * g, cy - r * g, cx + r * g, cy + r * g], fill=YELLOW + (a,))
+            col = YELLOW if on else (70, 80, 100)
+            d.ellipse([cx - 150, cy - 170, cx + 150, cy + 130], fill=col + (255,), outline=WHITE + (200,), width=6)
+            d.rounded_rectangle([cx - 70, cy + 110, cx + 70, cy + 210], 14, fill=(170, 180, 195, 255))
+            for k in range(3): d.line([cx - 70, cy + 135 + k * 25, cx + 70, cy + 135 + k * 25], fill=(110, 120, 135, 255), width=5)
+            if not on: d.text((cx, cy - 20), "OFF", font=F_HEAD(60), fill=(150, 160, 180, 255), anchor="mm")
+            bx0, by0, bx1, by1 = cx - 110, 1080, cx + 110, 1180
+            d.rounded_rectangle([bx0 - 30, by0 - 30, bx1 + 30, by1 + 30], 30, fill=(235, 235, 240, 255), outline=MUTED + (255,), width=4)
+            d.rounded_rectangle([bx0, by0, bx1, by1], 22, fill=(ORANGE if on else (200, 110, 40)) + (255,), outline=(120, 50, 0, 255), width=4)
+            d.text((cx, (by0 + by1) / 2), pr["button"], font=F_HEAD(48), fill=WHITE + (255,), anchor="mm")
+            tx, ty = cx, (by0 + by1) / 2 + 10; sxh, syh = cx + 380, 1500
+            if t < pr["at"]:
+                k = ease_io(min(1, (t + .3) / (pr["at"] + .3))); hx, hy = sxh + (tx - sxh) * k, syh + (ty - syh) * k
+            else:                     # after the press the hand leaves the frame completely
+                k = ease_io((t - pr["at"] - .5) / 1.0); hx, hy = tx + (W + 250 - tx) * k, ty + (1900 - ty) * k
+            dip = 10 if pr["at"] <= t < pr["at"] + .35 else 0
+            skin, edge = (245, 205, 170, 255), (150, 100, 70, 255)
+            d.rounded_rectangle([hx - 22, hy + dip, hx + 22, hy + 120 + dip], 20, fill=skin, outline=edge, width=3)
+            d.rounded_rectangle([hx - 30, hy + 90 + dip, hx + 110, hy + 230 + dip], 40, fill=skin, outline=edge, width=3)
+            d.rounded_rectangle([hx - 10, hy + 220 + dip, hx + 100, hy + 330 + dip], 20, fill=(46, 120, 200, 255))
+            if cur["note"]:
+                nt = first_time(lambda hh: hh["note"] == cur["note"]); a, dy = reveal(t, nt, .5)
+                draw_rich_center(L, 1300, cur["note"], F_HEAD(54), a, dy)
+            return
         if pr and t >= pr["at"]: lines = pr.get("after", lines)
         # "shake": the machine rattles after the press (or from frame one) for a few seconds
         t0s = pr["at"] if pr else 0

@@ -2390,7 +2390,7 @@
    "viewer_wants": "To see what a function gives back when it only does a job.",
    "answered_in_video": "Yes: the switch does a job and hands nothing back; in code that nothing is called None.",
    "works_standalone": "Yes: everyone has flipped a light switch.",
-   "silent_first_frame": "Yes: 'FUNCTIONS THAT GIVE NOTHING BACK', a card reading 'Room: dark' with an ON button, a hand moving in to press it.",
+   "silent_first_frame": "Yes: only the topic line at the top; a big dark bulb marked OFF, a switch, and a hand already moving toward it (no text card).",
    "hooks": [
     {
      "line": "You flip the light switch, and the room lights up. But the switch hands you nothing.",
@@ -2442,7 +2442,7 @@
    "application": "Lots of everyday app actions are jobs, not answers: showing a message, saving a photo, playing a sound (said with the greeting example).",
    "extra_layer": "The common surprise: if you try to keep the answer of a function with no return, the box holds None.",
    "code_review": "def greet(name): / print(\"Hi\", name) / answer = greet(\"Sam\") / print(answer) prints 'Hi Sam' then 'None'. Checked by running it. New word: None (explained as code's word for nothing).",
-   "experiment": "Day 3: a hand acts in the first second (as EP29), the switch analogy is the opening itself, planned for about 60 s.",
+   "experiment": "Day 3: a hand acts in the first second (as EP29), the switch analogy is the opening itself, planned for about 60 s. 28 Nov change: the first frame is a picture, not a text card (one variable vs EP29).",
    "scenes_plan": "form: hand flips the switch, room bright, nothing in hand → card: a cashier hands change vs a switch does a job → statement: some functions just do a job → code: def, name, print, no return → run: answer = greet, Hi Sam then None → compare recap"
   },
   "scenes": [
@@ -2456,7 +2456,7 @@
      "Room: dark"
     ],
     "press": {
-     "at": 1.8,
+     "at": 1.0,
      "button": "ON",
      "after": [
       "Room: bright"
@@ -2468,7 +2468,8 @@
       "note": "Job done. Nothing in your {o:hand}.",
       "vo": "The job is done. But the switch doesn't hand you anything."
      }
-    ]
+    ],
+    "bulb": true
    },
    {
     "type": "card",
