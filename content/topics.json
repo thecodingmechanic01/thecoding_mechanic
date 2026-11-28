@@ -2567,6 +2567,14 @@
     "vo": "So, with return, a function hands you an answer. Without it, it just does its job, and gives back None."
    }
   ],
-  "caption": "You flip the switch. The room lights up. But the switch hands you nothing. 💡\n\nFunctions without return, explained simply, for anyone starting to learn to code:\n→ some functions just do a job, like showing a message\n→ with no return, nothing comes back\n→ try to keep the answer, and you get None: code's word for nothing\n\nQuick check: what would print(greet(\"Ana\")) show? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
+  "caption": "You flip the switch. The room lights up. But the switch hands you nothing. 💡\n\nFunctions without return, explained simply, for anyone starting to learn to code:\n→ some functions just do a job, like showing a message\n→ with no return, nothing comes back\n→ try to keep the answer, and you get None: code's word for nothing\n\nQuick check: what would print(greet(\"Ana\")) show? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-28",
+   "media_id": "18039544376903736",
+   "time_utc": "2026-11-28T09:04:30Z",
+   "slot": "reel 12:47 IST (posted 2:34 pm IST on the user's go-ahead, after the 24 h gap from EP29)",
+   "permalink": "https://www.instagram.com/reel/DgR47KIhpgy/",
+   "youtube_id": "HSdZLR7rEew"
+  }
  }
 ]
