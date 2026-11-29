@@ -47,3 +47,21 @@ conditions). EP22 covers and/or only. If added, renumber the unposted episodes a
 - **26 Nov:** first review of EP22 to EP24 against EP20 and EP21 (`content/research/metrics.csv`).
 - After every 3 new reels: update this table (archetype, opening, ending, result) and move the
   plan forward so there are always 10 planned episodes.
+
+## Next 10 (EP32 to EP41, from the course outline, rolled forward 29 Nov)
+Same order as `content/scripts/programming-fundamentals-7-55.md` (12.2 onward). Analogies are first
+ideas; each episode still gets three scored hooks, and the opening motion comes from its own analogy
+(no drawn object opens two reels in a row).
+
+| EP | Outline | Topic | Viewer should leave knowing | Analogy idea |
+|---|---|---|---|---|
+| 32 | 12.2 | Global scope | A box made outside every function can be used everywhere | The office notice board everyone can read |
+| 33 | 12.3 | Why global variables cause bugs | Anyone can change a global box, so mistakes are hard to trace | A shared fridge note anyone can rewrite |
+| 34 | 13.1 | What a list (array) is, and indexing | A list keeps many items in order; counting starts at 0 | Numbered lockers in a row |
+| 35 | 13.2 | Adding and removing items | Lists grow and shrink | A shopping list you add to and cross off |
+| 36 | 13.3 | Going through a list | A loop visits each item in turn | Checking every seat on a bus |
+| 37 | 13.4 | Grids (lists inside lists) | Rows and columns, two numbers to find a spot | Cinema seats: row and seat number |
+| 38 | 14.1 | Indexing and slicing text | Text is a row of letters you can count and cut | Cutting letters from a name badge |
+| 39 | 14.2 | Joining and splitting text | Glue words together, split them apart | Train carriages coupled and uncoupled |
+| 40 | 14.3 | Text can't be changed in place | You make a new piece of text instead | A printed receipt: reprint it, don't edit it |
+| 41 | 15.1 | Dictionaries: keys and values | Look things up by a name, not a number | A phone's contact list: name to number |
