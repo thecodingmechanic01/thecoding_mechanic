@@ -660,7 +660,7 @@ def scene_card(L, s, t):
             tx, ty = (bx0 + bx1) / 2, (by0 + by1) / 2 + 10
             sxh, syh = W + 120, 1250
             if t < pr["at"]: k = ease_io(t / pr["at"])
-            else: k = 1 - ease_io((t - pr["at"] - .5) / 1.0)     # then leaves the frame
+            else: k = 1 - ease_io((t - pr["at"] - .25) / .5)     # then leaves the frame quickly
             hx, hy = sxh + (tx - sxh) * k, syh + (ty - syh) * k
             dip = 10 if pr["at"] <= t < pr["at"] + .35 else 0
             skin, edge = (245, 205, 170, 255), (150, 100, 70, 255)

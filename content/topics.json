@@ -2576,5 +2576,197 @@
    "permalink": "https://www.instagram.com/reel/DgR47KIhpgy/",
    "youtube_id": "HSdZLR7rEew"
   }
+ },
+ {
+  "id": 31,
+  "slug": "local-scope",
+  "title": "Local variables: wiped when the function ends",
+  "keywords": [
+   "local variables",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Scope",
+   "objective": "A box (variable) made inside a function only exists while the function runs. Outside, the computer says it doesn't exist.",
+   "payoff": "Made inside a function? It only lives inside.",
+   "beginner_assumptions": "Has never coded. A box with a name holds a value (a variable); def makes a function; print shows something; return hands something back. Each re-explained in a few words.",
+   "archetype": "mystery",
+   "ending": "application",
+   "question_kind": "no guess question: an everyday moment first (a meeting ends and the whiteboard is wiped)",
+   "curiosity_gap": "The plan was right there on the board. Where did it go?",
+   "viewer_wants": "To know why a box made inside a function disappears.",
+   "answered_in_video": "Yes: the board is wiped when the meeting ends; in code the box is wiped when the function ends.",
+   "works_standalone": "Yes: everyone has seen a whiteboard wiped after a meeting or a class.",
+   "silent_first_frame": "Yes: 'WHERE DO VARIABLES LIVE?', a meeting-room board with the plan written on it, and a hand already moving toward its END button.",
+   "hooks": [
+    {
+     "line": "The plan was right there on the board. Then the meeting ended.",
+     "archetype": "mystery",
+     "scores": {
+      "movement": 5,
+      "relatability": 5,
+      "curiosity": 4,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "Meeting-room board with 'Plan: 3 boxes', a hand moving toward END",
+     "curiosity": "What happens to the plan?",
+     "link": "a local variable is wiped when the function ends"
+    },
+    {
+     "line": "This variable exists. Then, one line later, it doesn't.",
+     "archetype": "code-trap",
+     "scores": {
+      "movement": 3,
+      "relatability": 2,
+      "curiosity": 5,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Code ending in an error",
+     "curiosity": "How can it vanish?",
+     "link": "direct, but code before anything is taught"
+    },
+    {
+     "line": "Ever written something on a classroom board and come back to find it gone?",
+     "archetype": "real-world",
+     "scores": {
+      "movement": 2,
+      "relatability": 5,
+      "curiosity": 3,
+      "clarity": 4,
+      "relevance": 4
+     },
+     "first_frame": "A board",
+     "curiosity": "Who wiped it?",
+     "link": "right picture, but a question with nothing happening"
+    }
+   ],
+   "hook_choice": "24/25: something moves from the first frame (the hand heading for END), everyone knows a board being wiped, and it maps exactly onto a local variable.",
+   "analogy": "A meeting-room whiteboard: what you write during the meeting is wiped when the meeting ends, so people outside never see it.",
+   "analogy_maps": "the meeting = the function running; writing the plan on the board = making a box inside the function; the board wiped when the meeting ends = the box disappearing when the function ends; someone outside asking for the plan = using the box outside, which gives an error",
+   "application": "If you need something outside, hand it back with return (EP29), like taking a photo of the board before it's wiped.",
+   "extra_layer": "The common mistake: making a box inside a function and trying to use it outside. The computer says it doesn't exist (a NameError).",
+   "code_review": "def meeting(): / plan = \"3 boxes\" / print(plan) / meeting() / print(plan): prints 3 boxes, then NameError: name 'plan' is not defined. Checked by running it; the error text on screen is the real message, split over two lines.",
+   "experiment": "Day 4. EP30's picture-only first frame didn't lower the skip rate (74.6% vs 70.4%), so this goes back to a card with a hand moving from frame one (as EP29).",
+   "scenes_plan": "card: plan on the board, hand presses END, board wiped → statement: a box made inside is wiped when the function ends → code: def, plan made inside, print → run: works inside, error outside → compare: inside vs outside, keep it with return"
+  },
+  "scenes": [
+   {
+    "type": "card",
+    "open": true,
+    "real_life": true,
+    "kicker": "WHERE DO {c:VARIABLES} LIVE?",
+    "title": "Meeting room board",
+    "lines": [
+     "Plan: 3 boxes"
+    ],
+    "press": {
+     "at": 3.7,
+     "button": "END",
+     "after": [
+      "(wiped clean)"
+     ]
+    },
+    "vo": "During a meeting, the plan is written on the board.",
+    "beats": [
+     {
+      "note": "Meeting over. Board {o:wiped}.",
+      "vo": "Then the meeting ends, and the board is wiped clean."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "A box made {c:inside} a function",
+     "is wiped when it {o:ends}"
+    ],
+    "sub": "Coders call the box a variable",
+    "vo": "Code works the same way. A box made inside a function only lives while the function runs. When the function ends, the box is gone."
+   },
+   {
+    "type": "code",
+    "label": "a box made inside",
+    "instant": true,
+    "lines": [
+     "def meeting():",
+     "    plan = \"3 boxes\"",
+     "    print(plan)"
+    ],
+    "active": [],
+    "vo": "The word def means we're making a function, called meeting.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       1
+      ],
+      "text": "{c:plan} = a box made inside",
+      "vo": "Inside it, we make a box called plan, and put some words in it."
+     },
+     {
+      "lines": [
+       2
+      ],
+      "text": "inside, we can use it",
+      "vo": "Inside the function, we can use it. Print shows it."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "inside, then outside",
+    "run_after_vo": true,
+    "lines": [
+     "def meeting():",
+     "    plan = \"3 boxes\"",
+     "    print(plan)",
+     "",
+     "meeting()",
+     "print(plan)"
+    ],
+    "active": [
+     4,
+     5
+    ],
+    "output": [
+     "3 boxes",
+     "NameError: name 'plan'",
+     "is not defined"
+    ],
+    "out_gap": 1.0,
+    "rows": 3,
+    "vo": "Now we run the meeting, and then try to use plan outside it.",
+    "vo_answer": "Inside, it shows 3 boxes. Outside, the computer says plan doesn't exist. The box was wiped when the function ended.",
+    "note": "Made inside? Only lives {o:inside}."
+   },
+   {
+    "type": "compare",
+    "kicker": "INSIDE vs OUTSIDE",
+    "left": {
+     "head": "INSIDE",
+     "body": "the box exists",
+     "color": "c"
+    },
+    "right": {
+     "head": "OUTSIDE",
+     "body": "it's gone",
+     "color": "o"
+    },
+    "sub": "Need it outside? Hand it back with {c:return}.",
+    "vo": "So, a box made inside a function only lives inside it. If you need it outside, hand it back with return, like taking a photo of the board before it's wiped."
+   }
+  ],
+  "caption": "The plan was right there on the board. Then the meeting ended. 🧽\n\nLocal variables, explained simply, for anyone starting to learn to code:\n→ a box made inside a function only lives while the function runs\n→ when the function ends, the box is wiped\n→ need it outside? hand it back with return\n\nQuick check: what does the computer say if you use plan outside the function? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie"
  }
 ]
