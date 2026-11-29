@@ -705,8 +705,63 @@ def scene_card(L, s, t):
         draw_rich_center(L, ny, cur["note"], F_HEAD(54), a, dy)
 
 
+def scene_board(L, s, t):
+    """REAL LIFE: a meeting-room whiteboard with marker writing and doodles; an eraser wipes it clean
+    at s["wipe_at"] over s["wipe_dur"] seconds. fields: kicker, text (marker line), boxes (doodles),
+    beats (note), open, wipe_at, wipe_dur."""
+    d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): draw_rich_center(L, 290, s["kicker"], F_HEAD(58))
+    x0, y0, x1, y1 = 90, 420, W - 90, 1060
+    d.rounded_rectangle([x0 - 18, y0 - 18, x1 + 18, y1 + 18], 18, fill=(175, 182, 192, 255))      # aluminium frame
+    d.rectangle([x0, y0, x1, y1], fill=(250, 252, 255, 255))
+    d.rounded_rectangle([x0 + 40, y1 + 18, x1 - 40, y1 + 48], 8, fill=(150, 158, 170, 255))           # tray
+    d.rounded_rectangle([x1 - 260, y1 + 4, x1 - 90, y1 + 26], 10, fill=(40, 90, 200, 255))           # marker
+    ink = (30, 80, 190, 255)
+    d.text((x0 + 60, y0 + 60), s.get("heading", "MEETING"), font=F_HEAD(52), fill=(200, 60, 40, 255))
+    d.line([x0 + 60, y0 + 130, x0 + 420, y0 + 130], fill=(200, 60, 40, 255), width=5)
+    # the plan is written as the narrator says it: letters appear one by one, then the boxes are drawn
+    wr = float(s.get("write_dur", 2.6)); txt = s["text"]
+    n = len(txt) if t >= wr else int(len(txt) * max(0, t - .2) / (wr - .9))
+    shown = txt[:max(0, min(len(txt), n))]
+    d.text((x0 + 60, y0 + 190), shown, font=F_HEAD(74), fill=ink)
+    if shown and len(shown) < len(txt):          # the marker tip follows the writing
+        mx = x0 + 60 + d.textlength(shown, font=F_HEAD(74)); my = y0 + 250
+        d.polygon([(mx, my), (mx + 30, my - 40), (mx + 150, my - 140), (mx + 125, my - 165), (mx + 10, my - 60)], fill=(40, 90, 200, 255))
+    for k in range(int(s.get("boxes", 3))):                                                          # hand-drawn boxes
+        q = max(0, min(1, (t - (wr - .7) - k * .35) / .35))
+        if q <= 0: continue
+        bx = x0 + 80 + k * 260; by = y0 + 360
+        pts = [(bx, by), (bx + 190, by + 6), (bx + 186, by + 170), (bx - 4, by + 164), (bx, by)]
+        segs = q * 4; out = [pts[0]]
+        for i in range(4):
+            f = max(0, min(1, segs - i))
+            if f <= 0: break
+            a0, a1 = pts[i], pts[i + 1]; out.append((a0[0] + (a1[0] - a0[0]) * f, a0[1] + (a1[1] - a0[1]) * f))
+        d.line(out, fill=ink, width=7)
+    wa, wd = float(s["wipe_at"]), float(s.get("wipe_dur", 2.4))
+    p = (t - wa) / wd
+    if p > 0:
+        # three sweeps left-right-left, each covering a band, leaving faint streaks
+        bands = 3; bh = (y1 - y0) / bands
+        for b in range(bands):
+            q = max(0, min(1, p * bands - b))
+            if q <= 0: continue
+            ltr = b % 2 == 0; by0, by1 = y0 + b * bh, y0 + (b + 1) * bh
+            ex = x0 + (x1 - x0) * ease_io(q) if ltr else x1 - (x1 - x0) * ease_io(q)
+            d.rectangle([min(x0, ex) if ltr else ex, by0, ex if ltr else x1, by1], fill=(250, 252, 255, 255))
+            yy = (by0 + by1) / 2                       # one faint streak where the eraser passed
+            d.line([x0 + 10 if ltr else ex, yy, ex if ltr else x1 - 10, yy + 3], fill=(232, 238, 246, 255), width=2)
+            if q < 1:
+                ey = (by0 + by1) / 2
+                d.rounded_rectangle([ex - 140, ey - 85, ex + 140, ey + 30], 24, fill=(60, 60, 70, 255))      # handle
+                d.rounded_rectangle([ex - 150, ey + 20, ex + 150, ey + 85], 12, fill=(225, 225, 230, 255))  # felt
+    k = beat(s, t)
+    if k >= 0 and s["beats"][k].get("note"):
+        a, dy = reveal(t, s["_beat_at"][k], .5); draw_rich_center(L, 1180, s["beats"][k]["note"], F_HEAD(56), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card, "form": scene_card}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card, "form": scene_card, "board": scene_board}
 
 
 # ---------- voiceover (Kokoro, female) ----------

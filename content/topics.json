@@ -2658,28 +2658,22 @@
   },
   "scenes": [
    {
-    "type": "card",
+    "type": "board",
     "open": true,
     "real_life": true,
     "kicker": "WHERE DO {c:VARIABLES} LIVE?",
-    "title": "Meeting room board",
-    "lines": [
-     "Plan: 3 boxes"
-    ],
+    "heading": "MEETING",
+    "text": "Plan: 3 boxes",
+    "boxes": 3,
+    "wipe_at": 4.3,
+    "wipe_dur": 2.4,
     "vo": "During a meeting, the plan is written on the board.",
     "beats": [
      {
       "note": "Meeting over. Board {o:wiped}.",
       "vo": "Then the meeting ends, and the board is wiped clean."
      }
-    ],
-    "wipe": {
-     "at": 0.9,
-     "dur": 3.0,
-     "after": [
-      "(wiped clean)"
-     ]
-    }
+    ]
    },
    {
     "type": "statement",
