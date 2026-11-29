@@ -651,6 +651,20 @@ def scene_card(L, s, t):
         x0c = (W - w) / 2 + sx
         card(x0c, 420 + (1 - q) * 40, w, h, sc, q)
         card_bottom = 420 + h
+        wp = s.get("wipe")       # {"at": s, "dur": s, "after": [lines]}: an eraser sweeps the card clean
+        if wp:
+            dur = float(wp.get("dur", 1.2)); p = (t - wp["at"]) / dur
+            ytop = 420 + 95; ybot = card_bottom - 18
+            if p >= 1:
+                d.rectangle([x0c + 16, ytop, x0c + w - 16, ybot], fill=PAPER + (255,))
+                for i, ln in enumerate(wp["after"]):
+                    d.text((x0c + 34, 420 + 100 + i * 66), ln, font=F_BODY(48), fill=(130, 130, 140, 255))
+            elif p > 0:
+                ex = x0c + 10 + (w - 20) * ease_io(p)
+                if ex > x0c + 16: d.rectangle([x0c + 16, ytop, ex, ybot], fill=PAPER + (255,))
+                ey = (ytop + ybot) / 2 + 18 * math.sin(p * 18)       # scrubbing up and down
+                d.rounded_rectangle([ex - 60, ey - 55, ex + 60, ey + 55], 16, fill=(40, 70, 130, 255))
+                d.rounded_rectangle([ex - 60, ey + 25, ex + 60, ey + 55], 10, fill=(220, 220, 225, 255))
         if pr:
             bx0, by0, bx1, by1 = x0c + w - 220, 508, x0c + w - 30, 590
             lit = t >= pr["at"]

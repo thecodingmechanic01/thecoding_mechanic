@@ -27,6 +27,10 @@ decision. Small samples are signals, not proof.
 | 6 Second layer or mistake | about 42 to 52 s | Stays inside the one concept |
 | 7 Recap | about 52 to 60 s | Visual recap; may point to the next episode ("you gave a function information; next, it gives information back"). No generic follow request. |
 
+**Opening motion (29 Nov, owner):** the movement in the first second comes from that episode's own
+analogy (an eraser for a whiteboard, a cup filling); no drawn object (such as the pressing hand)
+opens two reels in a row.
+
 ## Per episode (Mode A)
 Objective, beginner assumptions, **three hooks** (type, first-frame visual, narration, curiosity,
 link to the concept) **scored out of 25**: visual movement, relatability, curiosity, clarity,

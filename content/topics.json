@@ -2600,7 +2600,7 @@
    "viewer_wants": "To know why a box made inside a function disappears.",
    "answered_in_video": "Yes: the board is wiped when the meeting ends; in code the box is wiped when the function ends.",
    "works_standalone": "Yes: everyone has seen a whiteboard wiped after a meeting or a class.",
-   "silent_first_frame": "Yes: 'WHERE DO VARIABLES LIVE?', a meeting-room board with the plan written on it, and a hand already moving toward its END button.",
+   "silent_first_frame": "Yes: 'WHERE DO VARIABLES LIVE?' and a meeting-room board reading 'Plan: 3 boxes'; within a second an eraser starts sweeping it clean.",
    "hooks": [
     {
      "line": "The plan was right there on the board. Then the meeting ended.",
@@ -2653,7 +2653,8 @@
    "extra_layer": "The common mistake: making a box inside a function and trying to use it outside. The computer says it doesn't exist (a NameError).",
    "code_review": "def meeting(): / plan = \"3 boxes\" / print(plan) / meeting() / print(plan): prints 3 boxes, then NameError: name 'plan' is not defined. Checked by running it; the error text on screen is the real message, split over two lines.",
    "experiment": "Day 4. EP30's picture-only first frame didn't lower the skip rate (74.6% vs 70.4%), so this goes back to a card with a hand moving from frame one (as EP29).",
-   "scenes_plan": "card: plan on the board, hand presses END, board wiped → statement: a box made inside is wiped when the function ends → code: def, plan made inside, print → run: works inside, error outside → compare: inside vs outside, keep it with return"
+   "scenes_plan": "card: plan on the board, hand presses END, board wiped → statement: a box made inside is wiped when the function ends → code: def, plan made inside, print → run: works inside, error outside → compare: inside vs outside, keep it with return",
+   "user_note": "29 Nov: the user asked why every reel used the same hand; EP31 now opens on an eraser wiping the board (motion from the analogy itself)."
   },
   "scenes": [
    {
@@ -2665,20 +2666,20 @@
     "lines": [
      "Plan: 3 boxes"
     ],
-    "press": {
-     "at": 3.7,
-     "button": "END",
-     "after": [
-      "(wiped clean)"
-     ]
-    },
     "vo": "During a meeting, the plan is written on the board.",
     "beats": [
      {
       "note": "Meeting over. Board {o:wiped}.",
       "vo": "Then the meeting ends, and the board is wiped clean."
      }
-    ]
+    ],
+    "wipe": {
+     "at": 0.9,
+     "dur": 3.0,
+     "after": [
+      "(wiped clean)"
+     ]
+    }
    },
    {
     "type": "statement",
