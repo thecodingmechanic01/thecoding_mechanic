@@ -2788,7 +2788,7 @@
    "objective": "A box (variable) made outside every function is a global variable: any function can read it.",
    "payoff": "Made outside every function? Everyone can read it.",
    "beginner_assumptions": "Has never coded. A named box holds a value; def makes a function; print shows something. Each re-explained in a few words. EP31's idea (a box made inside only lives inside) is recalled in one line, not assumed.",
-   "archetype": "real-world",
+   "archetype": "surprise",
    "ending": "series",
    "question_kind": "no guess question: an everyday moment first (a note pinned on the office notice board)",
    "curiosity_gap": "One note on the board, and people in every room can read it. How does code do that?",
@@ -2798,19 +2798,19 @@
    "silent_first_frame": "Yes: 'GLOBAL VARIABLES', a cork notice board, and a yellow note already sliding down onto it.",
    "hooks": [
     {
-     "line": "A note goes up on the office notice board, and everyone can read it.",
-     "archetype": "real-world",
+     "line": "One note, pinned once. But people in three different rooms can all read it. How?",
+     "archetype": "surprise",
      "scores": {
       "movement": 5,
       "relatability": 5,
-      "curiosity": 3,
+      "curiosity": 5,
       "clarity": 5,
       "relevance": 5
      },
      "chosen": true,
-     "first_frame": "Cork board, a yellow note sliding in and getting pinned",
-     "curiosity": "How does code share one thing with everyone?",
-     "link": "a global variable read by every function"
+     "first_frame": "Cork board, note sliding in and pinned; three people in different rooms appear linked to it",
+     "curiosity": "How can one note reach every room?",
+     "link": "one global variable read by every function"
     },
     {
      "line": "Yesterday the box vanished. Today, every function can see it. What changed?",
@@ -2841,13 +2841,13 @@
      "link": "good contrast, but reuses EP31's whiteboard"
     }
    ],
-   "hook_choice": "23/25: a note visibly lands and gets pinned in the first second, everyone knows a notice board, and it maps exactly onto one box read by every function.",
+   "hook_choice": "25/25: result plus open question in the first sentence (the EP24 pattern from the 30 Nov research).",
    "analogy": "An office notice board in the hallway: a note pinned there can be read by people in every room.",
    "analogy_maps": "the hallway notice board = the space outside every function; the note = the global variable; people in the kitchen and at their desks = different functions; reading the note = using the variable inside a function",
    "application": "Apps keep things everyone needs, like the app's name or the current language, in one place every part can read.",
    "extra_layer": "The contrast with yesterday: made inside a function, a box only lives inside (local); made outside, it can be read anywhere (global).",
    "code_review": "office = \"Lunch at 1\" / def kitchen(): print(office) / def desk(): print(office) / kitchen() / desk() prints Lunch at 1 twice. Checked by running it. No changing the global inside a function (that's EP33).",
-   "experiment": "Day 5. Opening motion from the analogy itself (a note sliding onto a notice board); new drawing, not the hand or the whiteboard.",
+   "experiment": "Day 5. Opening motion from the analogy itself (a note sliding onto a notice board); new drawing, not the hand or the whiteboard. 30 Nov test (owner chose option 1): only the opening words change, to a result plus a question; pictures, code and length unchanged.",
    "scenes_plan": "notice: note pinned, people in three rooms read it → statement: made outside = read anywhere, called a global variable → code: office made outside, def kitchen reads it → run: kitchen and desk both show it → compare: global vs local, next: why too many globals cause bugs"
   },
   "scenes": [
@@ -2863,15 +2863,15 @@
      "Desk",
      "Meeting room"
     ],
-    "vo": "A note goes up on the office notice board.",
+    "vo": "One note, pinned once.",
     "beats": [
      {
-      "vo": "It isn't locked away in one room. It's out in the hallway."
+      "readers": 3,
+      "vo": "But people in three different rooms can all read it. How?"
      },
      {
-      "readers": 3,
       "note": "{c:Everyone} can read it.",
-      "vo": "So people in every room can read it."
+      "vo": "Because it isn't locked in one room. It's out in the hallway, for everyone."
      }
     ]
    },
@@ -2967,6 +2967,6 @@
     "vo": "So, a box made outside can be read anywhere. A box made inside only lives inside. Next, why too many global boxes can cause bugs."
    }
   ],
-  "caption": "A note goes up on the office notice board, and everyone can read it. 📌\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a box made outside every function can be read from anywhere\n→ that's called a global variable\n→ a box made inside a function only lives inside (a local variable)\n\nQuick check: if we add a third function that prints office, what does it show? Comment your answer.\n\n#LearnToCode #Variables #CodingForBeginners #TechEducation #CodeNewbie"
+  "caption": "One note, pinned once. People in three different rooms can all read it. How? 📌\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a box made outside every function can be read from anywhere\n→ that's called a global variable\n→ a box made inside a function only lives inside (a local variable)\n\nQuick check: if we add a third function that prints office, what does it show? Comment your answer.\n\n#LearnToCode #Variables #CodingForBeginners #TechEducation #CodeNewbie"
  }
 ]
