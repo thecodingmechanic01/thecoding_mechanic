@@ -26,6 +26,10 @@ narration). The episode should feel easy to someone who has never opened a code 
 | 6 | **A second layer or common mistake** | One more useful twist, shown as a picture; where you'd use it if there's room. |
 | 7 | **Simple visual recap** | The payoff on one screen (for example without vs with). |
 
+**Earn the surprise (1 Dec, EP34):** set up the expectation before breaking it (Expectation → wrong
+result → explanation). Show what the viewer wants first ("You want the bag"), then the unexpected
+result, then why. A surprise the viewer had no reason to expect isn't a surprise.
+
 Hook rules in section 2 still apply (no "Today...", no definitions first; a guess with a countdown
 only on everyday logic). The earlier order (challenge, reveal, analogy, explanation, application,
 mistake, payoff; 21 Nov) is replaced by this one from EP27 (docs/DECISIONS.md).

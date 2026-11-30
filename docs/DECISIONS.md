@@ -73,6 +73,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 1 Dec | Earn the surprise: set up the expectation before the unexpected result. Voice emphasis comes from the script (key word last, a pause before every reveal) | **current** | The owner's review of the EP34 draft: "you get the pen, not the bag" came before the viewer knew they wanted the bag |
 | 26 Nov | Pacing: a rushed reel gets fewer words, never a slower voice or longer silences | **current** | EP28: the user found a slower voice and longer gaps both unnatural |
 | 26 Nov | 14-day growth experiment (owner's master brief): timings, hook scoring /25, 24 h and 72 h tracking, daily carousel, posting at 12:47 | **current** (until 9 Dec review) | Skip rates of 74 to 78% and 4 to 10 s watch on most reels; follows under 1 per 1,000 views |
 | 25 Nov | Teach from zero: assume viewers have never coded; every reel goes everyday life → the problem → the concept → a tiny code example → every new word explained → a simple visual recap | **current** | The user: "Our goal is to teach coding from zero, not to impress people with coding terminology." EP27 is the first made this way |

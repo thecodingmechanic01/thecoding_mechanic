@@ -12,58 +12,114 @@
    "type": "stage",
    "real_life": true,
    "kicker": "{c:LISTS}: THE NUMBERED LOCKERS",
-   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n",
-   "html": "<div class=\"row\"><div class=\"lk\" id=\"a0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask1\">Open locker <span class=\"y\">1</span></div><div class=\"pointer\" id=\"pt1\" style=\"left:504px\"></div>",
-   "vo": "Three lockers. You ask for locker number one.",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n\n#s0cam .lk .num{opacity:0}\n#s0cam .lk .door{transform:scaleX(0.04)}\n",
+   "html": "<div class=\"row\"><div class=\"lk\" id=\"a0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask1\">Open locker <span class=\"y\">1</span></div>",
+   "vo": "Three lockers. A bag, a pen, and a cap.",
    "anim": [
-    {
-     "at": 0,
-     "sel": "CAM",
-     "to": {
-      "scale": 1.0
-     },
-     "dur": 0.01
-    },
     {
      "at": 0.2,
      "sel": "CAM",
      "to": {
-      "scale": 1.12,
-      "y": -40
+      "scale": 1.06,
+      "y": -20
      },
-     "dur": 2.6,
+     "dur": 2.4,
      "ease": "power1.inOut"
     },
     {
-     "at": 1.0,
+     "at": "b0",
+     "sel": "#a0 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b0+1.0",
+     "sel": "#a0 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b0+1.0",
+     "sel": "#a0 .door",
+     "to": {
+      "scaleX": 1
+     },
+     "dur": 0.35
+    },
+    {
+     "at": "b0+1.1",
+     "sel": "#a1 .door",
+     "to": {
+      "scaleX": 1
+     },
+     "dur": 0.35
+    },
+    {
+     "at": "b0+1.2",
+     "sel": "#a2 .door",
+     "to": {
+      "scaleX": 1
+     },
+     "dur": 0.35
+    },
+    {
+     "at": "b0+1.6",
      "sel": "#ask1",
      "to": {
       "opacity": 1
      },
-     "dur": 0.4
+     "dur": 0.3
     },
     {
-     "at": 1.2,
-     "sel": "#pt1",
-     "to": {
-      "opacity": 1,
-      "y": 20
-     },
-     "dur": 0.4
-    },
-    {
-     "at": 1.4,
+     "at": "b1",
      "sel": "#a1",
      "to": {
       "y": -24,
       "scale": 1.05,
       "boxShadow": "0 0 40px rgba(255,210,60,.7)"
      },
-     "dur": 0.4,
+     "dur": 0.35,
      "ease": "back.out(2)"
     },
     {
-     "at": "b0-0.2",
+     "at": "b1+0.5",
+     "sel": "#a1 .door",
+     "to": {
+      "scaleX": 0.04
+     },
+     "dur": 0.5
+    },
+    {
+     "at": "b1+0.9",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b1+1.6",
+     "sel": "CAM",
+     "to": {
+      "scale": 1.14,
+      "y": -50
+     },
+     "dur": 1.0
+    },
+    {
+     "at": "b2",
+     "sel": "#ask1",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b2",
      "sel": "#a1",
      "to": {
       "y": 0,
@@ -73,31 +129,7 @@
      "dur": 0.3
     },
     {
-     "at": "b1",
-     "sel": "#pt1",
-     "to": {
-      "opacity": 0
-     },
-     "dur": 0.2
-    },
-    {
-     "at": "b0",
-     "sel": "#a1 .door",
-     "to": {
-      "scaleX": 0.04
-     },
-     "dur": 0.6
-    },
-    {
-     "at": "b0+0.4",
-     "sel": "#a1 .ring",
-     "to": {
-      "opacity": 1
-     },
-     "dur": 0.3
-    },
-    {
-     "at": "b1",
+     "at": "b2",
      "sel": "#a1 .ring",
      "to": {
       "opacity": 0
@@ -105,82 +137,93 @@
      "dur": 0.2
     },
     {
-     "at": "b1",
+     "at": "b2",
      "sel": "CAM",
      "to": {
       "scale": 1.0,
       "y": 0
      },
-     "dur": 1.0
+     "dur": 0.8
     },
     {
-     "at": "b1+0.3",
-     "sel": "#a0 .ring",
+     "at": "b2+0.2",
+     "sel": ".lk .door",
+     "to": {
+      "scaleX": 0.04
+     },
+     "dur": 0.4
+    },
+    {
+     "at": "b2+2.0",
+     "sel": "#a0 .num",
      "to": {
       "opacity": 1
-     },
-     "dur": 0.25
-    },
-    {
-     "at": "b1+1.1",
-     "sel": "#a0 .ring",
-     "to": {
-      "opacity": 0
-     },
-     "dur": 0.2
-    },
-    {
-     "at": "b1+1.1",
-     "sel": "#a1 .ring",
-     "to": {
-      "opacity": 1
-     },
-     "dur": 0.25
-    },
-    {
-     "at": "b1+1.9",
-     "sel": "#a1 .ring",
-     "to": {
-      "opacity": 0
-     },
-     "dur": 0.2
-    },
-    {
-     "at": "b1+1.9",
-     "sel": "#a2 .ring",
-     "to": {
-      "opacity": 1
-     },
-     "dur": 0.25
-    },
-    {
-     "at": "b1",
-     "sel": "#ask1",
-     "to": {
-      "opacity": 0
      },
      "dur": 0.3
     },
     {
-     "at": "b1+0.3",
-     "sel": "#a0 .door",
+     "at": "b2+2.0",
+     "sel": "#a0 .ring",
      "to": {
-      "scaleX": 0.04
+      "opacity": 1
      },
-     "dur": 0.5
+     "dur": 0.2
     },
     {
-     "at": "b1+1.9",
-     "sel": "#a2 .door",
+     "at": "b2+2.7",
+     "sel": "#a0 .ring",
      "to": {
-      "scaleX": 0.04
+      "opacity": 0
      },
-     "dur": 0.5
+     "dur": 0.2
+    },
+    {
+     "at": "b2+2.7",
+     "sel": "#a1 .num",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b2+2.7",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b2+3.4",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b2+3.4",
+     "sel": "#a2 .num",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b2+3.4",
+     "sel": "#a2 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.2
     }
    ],
    "beats": [
     {
-     "vo": "And you get the pen, not the bag. Why?"
+     "vo": "You want the bag. So you ask for locker number one."
+    },
+    {
+     "vo": "But you get... the pen. [pause] Why?"
     },
     {
      "note": "Counting starts at {y:0}.",
@@ -195,7 +238,7 @@
     "in {o:numbered} spots"
    ],
    "sub": "And the numbers start at 0",
-   "vo": "Code has lockers too. A list keeps many things in order, in numbered spots. And the numbering starts at zero."
+   "vo": "Code has lockers too. A list keeps many things in order, in numbered spots. [pause] And the numbering starts at zero."
   },
   {
    "type": "code",
@@ -250,8 +293,8 @@
     "pen"
    ],
    "out_gap": 1.0,
-   "vo": "So what's in spot one?",
-   "vo_answer": "The pen. Spot one is the second thing in the list.",
+   "vo": "So, what's in spot one?",
+   "vo_answer": "The pen. [pause] Spot one is the second thing in the list.",
    "note": "Spot 1 = the {y:second} thing",
    "strip": {
     "items": [
@@ -385,7 +428,7 @@
    "beats": [
     {
      "note": "No locker 3 → {o:error}",
-     "vo": "There are only three: zero, one, and two. So the computer stops with an error."
+     "vo": "There are only three. Zero, one, and two. [pause] So the computer stops, with an error."
     }
    ]
   },
@@ -543,7 +586,7 @@
      "vo": "Code numbers the same lockers zero, one, two."
     },
     {
-     "vo": "Same lockers, just counted from zero. Next, adding and removing things."
+     "vo": "Same lockers. Just counted from zero. [pause] Next, adding and removing things."
     }
    ]
   }

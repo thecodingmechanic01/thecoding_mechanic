@@ -123,3 +123,10 @@ meaning the same.
 
 ## Pacing (26 Nov, EP28)
 If a reel feels rushed, **say less**: cut words or a scene. Don't slow the voice (it sounds unnatural) and don't stretch the gaps between lines (it sounds like the voice stopping). Keep the voice at its normal speed and normal gaps.
+
+## Emphasis (1 Dec, EP34)
+The voice can't be given tone directions, so emphasis is written into the script:
+- The key word goes last in its sentence ("But you get... the pen.").
+- A `[pause]` right before every reveal or answer ("Why?", "The pen.", the final contrast).
+- Numbers and short sequences said as their own sentence ("Zero, one, and two.").
+- A question, then a pause, then the answer: never the answer in the same breath.
