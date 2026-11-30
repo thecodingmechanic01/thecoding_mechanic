@@ -6,7 +6,7 @@
   "what is a list",
   "learn to code"
  ],
- "caption": "Three lockers. You ask for locker one, and you get the pen, not the bag. Why? 🔐\n\nLists, explained simply, for anyone starting to learn to code:\n→ a list keeps many things in order, in numbered spots\n→ the numbering starts at 0, so spot 1 is the second thing\n→ ask for a spot that doesn't exist, and you get an error\n\nQuick check: what does lockers[2] give you? Comment your answer.\n\n#LearnToCode #Lists #CodingForBeginners #TechEducation #CodeNewbie",
+ "caption": "Three lockers. You ask for locker one, and you get the pen, not the bag. Why? 🔐\n\nLists, explained simply, for anyone starting to learn to code:\n→ a list keeps many things in order, in numbered spots\n→ the numbering starts at 0, so spot 1 is the second thing\n→ ask for a spot that doesn't exist, and you get an error\n\nNext: how to add a new locker, or take one away.\n\nQuick check: what does lockers[2] give you? Comment your answer.\n\n#LearnToCode #Lists #CodingForBeginners #TechEducation #CodeNewbie",
  "scenes": [
   {
    "type": "stage",
@@ -277,35 +277,6 @@
    ]
   },
   {
-   "type": "run",
-   "label": "open spot 1",
-   "run_after_vo": true,
-   "lines": [
-    "lockers = [",
-    "    \"bag\", \"pen\", \"cap\"",
-    "]",
-    "print(lockers[1])"
-   ],
-   "active": [
-    3
-   ],
-   "output": [
-    "pen"
-   ],
-   "out_gap": 1.0,
-   "vo": "So, what's in spot one?",
-   "vo_answer": "The pen. [pause] Spot one is the second thing in the list.",
-   "note": "Spot 1 = the {y:second} thing",
-   "strip": {
-    "items": [
-     "bag",
-     "pen",
-     "cap"
-    ],
-    "pick": 1
-   }
-  },
-  {
    "type": "stage",
    "real_life": true,
    "kicker": "{o:COMMON MISTAKE}",
@@ -471,8 +442,8 @@
   {
    "type": "stage",
    "kicker": "PEOPLE vs CODE",
-   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:430px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n.row.p{top:560px}\n.big{position:absolute;top:1360px;width:100%;text-align:center;font-weight:900;font-size:64px;opacity:0}\n\n.lab{top:430px !important}\n",
-   "html": "<div class=\"lab\" id=\"lab\">People count from <span class=\"o\">1</span></div><div class=\"row p\"><div class=\"lk\" id=\"p0\"><div class=\"item\">bag</div><div class=\"nm\" id=\"pn0\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p1\"><div class=\"item\">pen</div><div class=\"nm\" id=\"pn1\">2</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p2\"><div class=\"item\">cap</div><div class=\"nm\" id=\"pn2\">3</div><div class=\"ring\"></div></div></div><div class=\"big\" id=\"big\">Same lockers. Counted from <span class=\"y\">0</span>.</div>",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:430px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n.row.p{top:560px}\n.big{position:absolute;top:1360px;width:100%;text-align:center;font-weight:900;font-size:64px;opacity:0}\n\n.lab{top:430px !important}\n\n.nxt{position:absolute;top:1470px;width:100%;text-align:center;font-weight:800;font-size:46px;color:#8298B9;opacity:0}\n",
+   "html": "<div class=\"lab\" id=\"lab\">People count from <span class=\"o\">1</span></div><div class=\"row p\"><div class=\"lk\" id=\"p0\"><div class=\"item\">bag</div><div class=\"nm\" id=\"pn0\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p1\"><div class=\"item\">pen</div><div class=\"nm\" id=\"pn1\">2</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p2\"><div class=\"item\">cap</div><div class=\"nm\" id=\"pn2\">3</div><div class=\"ring\"></div></div></div><div class=\"big\" id=\"big\">Same lockers. Counted from <span class=\"y\">0</span>.</div><div class=\"nxt\" id=\"nxt\">Next: add a locker, or take one away</div>",
    "vo": "People number these lockers one, two, three.",
    "anim": [
     {
@@ -615,6 +586,15 @@
       "opacity": 1
      },
      "dur": 0.4
+    },
+    {
+     "at": "b1+2.6",
+     "sel": "#nxt",
+     "to": {
+      "opacity": 1,
+      "y": -10
+     },
+     "dur": 0.4
     }
    ],
    "beats": [
@@ -622,7 +602,7 @@
      "vo": "Code numbers the same lockers zero, one, two."
     },
     {
-     "vo": "Same lockers. Just counted from zero. [pause] Next, adding and removing things."
+     "vo": "Same lockers. Just counted from zero. [pause] Next: how to add a new locker, or take one away."
     }
    ]
   }

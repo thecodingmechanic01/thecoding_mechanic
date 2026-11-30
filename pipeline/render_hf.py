@@ -216,6 +216,10 @@ def build_html(ep):
         parts.append(f'<div class="scene clip" id="s{i}" data-start="{t0:.3f}" data-duration="{s["dur"]:.3f}" data-track-index="{i + 2}">{body}</div>')
         t0 += s["dur"]
     A.to("#barfill", 0, {"width": "100%"}, total, "none")
+    # the ending never freezes: the last scene drifts slowly, then everything fades out in the last 0.8 s
+    last = len(ep["scenes"]) - 1; t_last = total - ep["scenes"][-1]["dur"]
+    A.add(f'tl.to("#s{last} .cam",{{scale:"+=0.05",duration:{ep["scenes"][-1]["dur"]:.3f},ease:"none"}},{t_last:.3f});')
+    A.to("#root", total - .8, {"opacity": 0}, .8, "power1.in")
     return f"""<!doctype html>
 <html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
 <script src="{GSAP}"></script><style>{CSS}</style></head><body>
