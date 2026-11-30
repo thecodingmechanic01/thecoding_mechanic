@@ -44,8 +44,8 @@ analogy by about 3 to 8 s, about 60 s, hooks scored /25, metrics at 24 h and 72 
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: up to **EP31** (local scope, the whiteboard wiped). Next:
-  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP32 (global scope), from
+- Live: up to **EP32** (global scope, the office notice board). Next:
+  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP33 (why globals cause bugs), from
   `content/scripts/programming-fundamentals-7-55.md` 11.1 onward.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.

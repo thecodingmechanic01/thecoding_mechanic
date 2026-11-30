@@ -2967,6 +2967,14 @@
     "vo": "So, a box made outside can be read anywhere. A box made inside only lives inside. Next, why too many global boxes can cause bugs."
    }
   ],
-  "caption": "One note, pinned once. People in three different rooms can all read it. How? 📌\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a box made outside every function can be read from anywhere\n→ that's called a global variable\n→ a box made inside a function only lives inside (a local variable)\n\nQuick check: if we add a third function that prints office, what does it show? Comment your answer.\n\n#LearnToCode #Variables #CodingForBeginners #TechEducation #CodeNewbie"
+  "caption": "One note, pinned once. People in three different rooms can all read it. How? 📌\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a box made outside every function can be read from anywhere\n→ that's called a global variable\n→ a box made inside a function only lives inside (a local variable)\n\nQuick check: if we add a third function that prints office, what does it show? Comment your answer.\n\n#LearnToCode #Variables #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-30",
+   "media_id": "18456932290125732",
+   "time_utc": "2026-11-30T10:49:50Z",
+   "slot": "reel 12:47 IST (posted 4:19 pm IST on the user's go-ahead; hook test: result plus question)",
+   "permalink": "https://www.instagram.com/reel/DgXNQReJE0b/",
+   "youtube_id": "gickrQNdJhM"
+  }
  }
 ]
