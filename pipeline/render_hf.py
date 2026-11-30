@@ -85,6 +85,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font
 .cmp.c{left:70px;border-color:var(--cyan);background:rgba(46,197,255,.12)} .cmp.c .h{color:var(--cyan)}
 .cmp.o{right:70px;border-color:var(--orange);background:rgba(255,138,31,.12)} .cmp.o .h{color:var(--orange)}
 .cmpk{position:absolute;top:480px;width:100%;text-align:center;font-weight:800;font-size:48px;color:var(--orange);opacity:0}
+.sp{position:absolute;width:200px;height:160px;border:4px solid rgba(46,197,255,.6);border-radius:18px;background:rgba(46,197,255,.08);text-align:center;opacity:0}
+.sp .spn{font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:44px;color:var(--cyan);margin-top:12px}
+.sp .spv{font-weight:800;font-size:40px;margin-top:14px}
+.ptr{position:absolute;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:44px solid var(--yellow);opacity:0}
+.fly{position:absolute;width:200px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-weight:800;font-size:44px;color:var(--yellow);opacity:0}
 .cmps{position:absolute;top:1160px;left:40px;right:40px;text-align:center;font-weight:800;font-size:56px;opacity:0}
 """
 
@@ -137,6 +142,9 @@ def build_scene(i, s, t0, A):
         h.append(f'<div class="cam"><div class="card" style="top:{top}px"><div class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>'
                  f'<div class="label">{html.escape(s.get("label", "main.py"))}</div><div class="lines">{rows}</div></div>')
         card_h = 134 + 80 * len(lines) + 30; y_after = top + card_h + 60
+        if typ == "code" and not s.get("instant"):
+            for k in range(len(lines)):
+                A.fromto(f"#{sid}l{k}", t0 + .15 + k * .18, {"opacity": 0, "x": -24}, {"opacity": 1, "x": 0}, .3)
         if typ == "code":
             steps = ([(0.3, s["first"])] if s.get("first") else []) + [(s["_beat_at"][k], b) for k, b in enumerate(beats)]
             for j, (bt, b) in enumerate(steps):
@@ -153,11 +161,26 @@ def build_scene(i, s, t0, A):
             run = s["_run_at"]; gap = float(s.get("out_gap", .7))
             for ln in s.get("active", []):
                 A.to(f"#{sid}l{ln} .hl", t0 + run, {"opacity": 1}, .3); A.to(f"#{sid}l{ln} .arrow", t0 + run, {"opacity": 1}, .3)
+            st = s.get("strip")
+            if st:
+                n = len(st["items"]); bw = 200; gap2 = 30; x0 = (1080 - (n * bw + (n - 1) * gap2)) / 2; sy = y_after - 10
+                boxes = "".join(f'<div class="sp" id="{sid}sp{k}" style="left:{x0 + k * (bw + gap2):.0f}px;top:{sy}px">'
+                                f'<div class="spn">{k}</div><div class="spv">{html.escape(it)}</div></div>' for k, it in enumerate(st["items"]))
+                h.append(boxes + f'<div class="ptr" id="{sid}ptr" style="left:{x0 + bw / 2 - 30:.0f}px;top:{sy - 70}px"></div>'
+                         f'<div class="fly" id="{sid}fly" style="left:{x0 + st["pick"] * (bw + gap2):.0f}px;top:{sy + 80}px">{html.escape(st["items"][st["pick"]])}</div>')
+                for k in range(n): A.fromto(f"#{sid}sp{k}", t0 + .2 + k * .12, {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, .3)
+                A.fromto(f"#{sid}ptr", t0 + .5, {"opacity": 0}, {"opacity": 1}, .3)
+                walk = run - .9
+                A.to(f"#{sid}ptr", t0 + walk, {"x": st["pick"] * (bw + gap2)}, .8, "power2.inOut")
+                A.to(f"#{sid}sp{st['pick']}", t0 + run - .1, {"borderColor": "#FFD23C", "backgroundColor": "rgba(255,210,60,.25)", "scale": 1.08}, .3)
+                A.fromto(f"#{sid}fly", t0 + run, {"opacity": 1, "y": 0}, {"opacity": 0, "y": 170}, .6, "power2.in")
+                y_after += 250
             outs = "".join(f'<div class="o2" id="{sid}o{k}">{html.escape(x)}</div>' for k, x in enumerate(s["output"]))
             h.append(f'<div class="out" id="{sid}out" style="top:{y_after - 20}px;opacity:0"><div class="t">OUTPUT</div>{outs}</div>')
             A.to(f"#{sid}out", t0 + run - .2, {"opacity": 1}, .3)
+            lag = .5 if st else 0
             for k in range(len(s["output"])):
-                A.fromto(f"#{sid}o{k}", t0 + run + k * gap, {"opacity": 0, "x": -20}, {"opacity": 1, "x": 0}, .3)
+                A.fromto(f"#{sid}o{k}", t0 + run + lag + k * gap, {"opacity": 0, "x": -20}, {"opacity": 1, "x": 0}, .3)
             if s.get("note"):
                 ny = y_after + 120 + 68 * len(s["output"])
                 h.append(f'<div class="ccap" id="{sid}note" style="top:{ny}px">{rich(s["note"])}</div>')

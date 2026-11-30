@@ -12,8 +12,8 @@
    "type": "stage",
    "real_life": true,
    "kicker": "{c:LISTS}: THE NUMBERED LOCKERS",
-   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n",
-   "html": "<div class=\"row\"><div class=\"lk\" id=\"a0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask1\">Open locker <span class=\"y\">1</span></div>",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n",
+   "html": "<div class=\"row\"><div class=\"lk\" id=\"a0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask1\">Open locker <span class=\"y\">1</span></div><div class=\"pointer\" id=\"pt1\" style=\"left:504px\"></div>",
    "vo": "Three lockers. You ask for locker number one.",
    "anim": [
     {
@@ -41,6 +41,44 @@
       "opacity": 1
      },
      "dur": 0.4
+    },
+    {
+     "at": 1.2,
+     "sel": "#pt1",
+     "to": {
+      "opacity": 1,
+      "y": 20
+     },
+     "dur": 0.4
+    },
+    {
+     "at": 1.4,
+     "sel": "#a1",
+     "to": {
+      "y": -24,
+      "scale": 1.05,
+      "boxShadow": "0 0 40px rgba(255,210,60,.7)"
+     },
+     "dur": 0.4,
+     "ease": "back.out(2)"
+    },
+    {
+     "at": "b0-0.2",
+     "sel": "#a1",
+     "to": {
+      "y": 0,
+      "scale": 1,
+      "boxShadow": "0 0 0 rgba(0,0,0,0)"
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b1",
+     "sel": "#pt1",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
     },
     {
      "at": "b0",
@@ -214,15 +252,23 @@
    "out_gap": 1.0,
    "vo": "So what's in spot one?",
    "vo_answer": "The pen. Spot one is the second thing in the list.",
-   "note": "Spot 1 = the {y:second} thing"
+   "note": "Spot 1 = the {y:second} thing",
+   "strip": {
+    "items": [
+     "bag",
+     "pen",
+     "cap"
+    ],
+    "pick": 1
+   }
   },
   {
    "type": "stage",
    "real_life": true,
    "kicker": "{o:COMMON MISTAKE}",
-   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n",
-   "html": "<div class=\"row m\"><div class=\"lk\" id=\"m0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ghost\" id=\"ghost\">?</div><div class=\"ask\" id=\"ask2\">Open locker <span class=\"y\">3</span></div>",
-   "vo": "A common mistake: asking for locker three.",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n\n.slot{position:absolute;top:520px;left:790px;width:200px;height:760px;border:6px dashed #8298B9;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column}\n.slot .n{font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#8298B9;position:absolute;top:24px}\n.slot .e{font-weight:900;font-size:46px;color:#fff;background:#e53935;padding:10px 18px;border-radius:12px;opacity:0;transform:rotate(-8deg)}\n",
+   "html": "<div class=\"row m\"><div class=\"lk\" id=\"m0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask2\">Open locker <span class=\"y\">3</span></div><div class=\"pointer\" id=\"pt2\" style=\"left:154px\"></div><div class=\"wall\" id=\"wall\" style=\"left:758px\"><b>END</b></div><div class=\"slot\" id=\"slot\"><div class=\"n\">3</div><div class=\"e\" id=\"err\">ERROR</div></div>",
+   "vo": "A common mistake: asking for locker three. Watch.",
    "anim": [
     {
      "at": 0,
@@ -233,20 +279,56 @@
      "dur": 0.4
     },
     {
-     "at": 0.8,
-     "sel": "#ghost",
+     "at": 0.4,
+     "sel": "#pt2",
      "to": {
       "opacity": 1
      },
-     "dur": 0.5
+     "dur": 0.3
     },
     {
-     "at": 0.3,
+     "at": 1.8,
+     "sel": "#wall",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.2
+    },
+    {
+     "at": 2.6,
      "sel": "CAM",
      "to": {
-      "scale": 1.06
+      "x": 14
      },
-     "dur": 2.0
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": 2.66,
+     "sel": "CAM",
+     "to": {
+      "x": -14
+     },
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": 2.72,
+     "sel": "CAM",
+     "to": {
+      "x": 10
+     },
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": 2.78,
+     "sel": "CAM",
+     "to": {
+      "x": 0
+     },
+     "dur": 0.06,
+     "ease": "none"
     },
     {
      "at": "b0-0.3",
@@ -255,30 +337,215 @@
       "opacity": 0
      },
      "dur": 0.3
+    },
+    {
+     "at": 0.9,
+     "sel": "#pt2",
+     "to": {
+      "x": 223
+     },
+     "dur": 0.45
+    },
+    {
+     "at": 1.45,
+     "sel": "#pt2",
+     "to": {
+      "x": 446
+     },
+     "dur": 0.45
+    },
+    {
+     "at": 2.0,
+     "sel": "#pt2",
+     "to": {
+      "x": 690
+     },
+     "dur": 0.55
+    },
+    {
+     "at": 2.55,
+     "sel": "#slot",
+     "to": {
+      "borderColor": "#e53935",
+      "backgroundColor": "rgba(229,57,53,.18)"
+     },
+     "dur": 0.2
+    },
+    {
+     "at": 2.6,
+     "sel": "#err",
+     "to": {
+      "opacity": 1,
+      "scale": 1.15
+     },
+     "dur": 0.25,
+     "ease": "back.out(3)"
     }
    ],
    "beats": [
     {
-     "note": "No spot 3 → {o:error}",
-     "vo": "There are only three: zero, one, and two. So the computer says that spot doesn't exist."
+     "note": "No locker 3 → {o:error}",
+     "vo": "There are only three: zero, one, and two. So the computer stops with an error."
     }
    ]
   },
   {
-   "type": "compare",
+   "type": "stage",
    "kicker": "PEOPLE vs CODE",
-   "left": {
-    "head": "PEOPLE",
-    "body": "count 1, 2, 3",
-    "color": "o"
-   },
-   "right": {
-    "head": "CODE",
-    "body": "counts 0, 1, 2",
-    "color": "c"
-   },
-   "sub": "Next: adding and removing things",
-   "vo": "So, people count from one. Code counts from zero. Next, adding and removing things from a list."
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:430px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n.row.p{top:560px}\n.big{position:absolute;top:1360px;width:100%;text-align:center;font-weight:900;font-size:64px;opacity:0}\n\n.lab{top:430px !important}\n",
+   "html": "<div class=\"lab\" id=\"lab\">People count from <span class=\"o\">1</span></div><div class=\"row p\"><div class=\"lk\" id=\"p0\"><div class=\"item\">bag</div><div class=\"nm\" id=\"pn0\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p1\"><div class=\"item\">pen</div><div class=\"nm\" id=\"pn1\">2</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p2\"><div class=\"item\">cap</div><div class=\"nm\" id=\"pn2\">3</div><div class=\"ring\"></div></div></div><div class=\"big\" id=\"big\">Same lockers. Counted from <span class=\"y\">0</span>.</div>",
+   "vo": "People number these lockers one, two, three.",
+   "anim": [
+    {
+     "at": 0,
+     "sel": "#lab",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.3
+    },
+    {
+     "at": 0.6,
+     "sel": "#p0 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.2
+    },
+    {
+     "at": 0.95,
+     "sel": "#p1 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.2
+    },
+    {
+     "at": 1.2999999999999998,
+     "sel": "#p2 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b0",
+     "sel": "#p0 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b0",
+     "sel": "#p1 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b0",
+     "sel": "#p2 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b0+0.2",
+     "sel": "#pn0",
+     "to": {
+      "y": -40,
+      "opacity": 0
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b0+0.45",
+     "text": "0",
+     "sel": "#pn0"
+    },
+    {
+     "at": "b0+0.46",
+     "sel": "#pn0",
+     "to": {
+      "y": 0,
+      "opacity": 1,
+      "color": "#FFD23C"
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b0+0.5",
+     "sel": "#pn1",
+     "to": {
+      "y": -40,
+      "opacity": 0
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b0+0.75",
+     "text": "1",
+     "sel": "#pn1"
+    },
+    {
+     "at": "b0+0.76",
+     "sel": "#pn1",
+     "to": {
+      "y": 0,
+      "opacity": 1,
+      "color": "#FFD23C"
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b0+0.8",
+     "sel": "#pn2",
+     "to": {
+      "y": -40,
+      "opacity": 0
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b0+1.05",
+     "text": "2",
+     "sel": "#pn2"
+    },
+    {
+     "at": "b0+1.06",
+     "sel": "#pn2",
+     "to": {
+      "y": 0,
+      "opacity": 1,
+      "color": "#FFD23C"
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b0",
+     "sel": "#lab",
+     "text": "Code counts from <span class='y'>0</span>"
+    },
+    {
+     "at": "b1",
+     "sel": "#big",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "vo": "Code numbers the same lockers zero, one, two."
+    },
+    {
+     "vo": "Same lockers, just counted from zero. Next, adding and removing things."
+    }
+   ]
   }
  ]
 }
