@@ -264,15 +264,15 @@
      "lines": [
       1
      ],
-     "text": "bag is spot {y:0}, pen is spot {y:1}",
-     "vo": "The bag is in spot zero, the pen in spot one, and the cap in spot two."
+     "text": "\"bag\" is spot {y:0}, \"pen\" is spot {y:1}",
+     "vo": "Each thing goes in quotes. The bag is in spot zero, the pen in spot one, and the cap in spot two."
     },
     {
      "lines": [
       3
      ],
-     "text": "{c:[1]} = open spot 1",
-     "vo": "A number in square brackets opens that spot."
+     "text": "{c:[1]} opens spot 1, {c:print} shows it",
+     "vo": "A number in square brackets opens that spot. And print shows what's inside."
     }
    ]
   },
