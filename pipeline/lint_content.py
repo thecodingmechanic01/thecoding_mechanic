@@ -157,7 +157,7 @@ def standard(ep, eps):
     if (s0["type"] in ("quiz", "ask") or s0.get("countdown")) and not b.get("guessable_because"):
         p.append("the opening asks for a guess with a countdown: add brief.guessable_because (how a "
                  "beginner works it out without the new concept), or show the result first and ask how")
-    real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask", "card", "form") or s.get("real_life")]
+    real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask", "card", "form", "board", "notice") or s.get("real_life")]
     if not real: p.append("no real-world analogy scene (analogy, chars, ask, or real_life: true)")
     elif real[0] > 2: p.append("the real-world analogy must come within the first three scenes")
     # not too much code (22 Nov): at most 2 scenes that show code; the rest is pictures and plain words

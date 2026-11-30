@@ -760,8 +760,51 @@ def scene_board(L, s, t):
         a, dy = reveal(t, s["_beat_at"][k], .5); draw_rich_center(L, 1180, s["beats"][k]["note"], F_HEAD(56), a, dy)
 
 
+def scene_notice(L, s, t):
+    """REAL LIFE: an office notice board. A paper note slides in and is pinned (from frame one); then
+    people in different rooms appear around it with lines to the note. fields: kicker, text, pin_at,
+    readers [labels], beats (readers: n to show, note)."""
+    d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): draw_rich_center(L, 290, s["kicker"], F_HEAD(58))
+    x0, y0, x1, y1 = 110, 400, W - 110, 900
+    d.rounded_rectangle([x0 - 16, y0 - 16, x1 + 16, y1 + 16], 14, fill=(120, 80, 45, 255))             # wooden frame
+    d.rectangle([x0, y0, x1, y1], fill=(196, 150, 100, 255))                                         # cork
+    for k in range(60):                                                                              # cork speckles
+        sx = x0 + (k * 137) % (x1 - x0); sy = y0 + (k * 89) % (y1 - y0)
+        d.ellipse([sx, sy, sx + 6, sy + 6], fill=(170, 125, 80, 255))
+    pin = float(s.get("pin_at", .8))
+    q = ease_out(min(1, (t + .2) / pin))
+    nx, ny = W / 2, y0 + 70 + (1 - q) * -160                                                          # slides down onto the board
+    note = Image.new("RGBA", (560, 300), (0, 0, 0, 0)); nd = ImageDraw.Draw(note)
+    nd.rectangle([0, 0, 559, 299], fill=(255, 245, 160, 255), outline=(200, 180, 90, 255), width=3)
+    nd.text((280, 70), "NOTICE", font=F_HEAD(44), fill=(170, 60, 40, 255), anchor="mm")
+    nd.text((280, 175), s["text"], font=F_HEAD(64), fill=(30, 40, 70, 255), anchor="mm")
+    note = note.rotate(-3 + 3 * q, resample=Image.BICUBIC, expand=True)
+    if q < 1: note.putalpha(note.getchannel("A").point(lambda v: int(v * min(1, .35 + q))))
+    L.alpha_composite(note, (int(nx - note.width / 2), int(ny)))
+    if t >= pin:                                                                                     # the pin drops in
+        sc = back_out((t - pin) / .3)
+        d.ellipse([W / 2 - 22 * sc, ny + 10 - 22 * sc, W / 2 + 22 * sc, ny + 10 + 22 * sc], fill=(220, 40, 40, 255), outline=(120, 10, 10, 255), width=3)
+    k = beat(s, t); shown = 0; note_txt = ""
+    for j in range(k + 1):
+        b = s["beats"][j]; shown = b.get("readers", shown); note_txt = b.get("note", note_txt)
+    labels = s.get("readers", []); n = len(labels)
+    for i in range(min(shown, n)):
+        st0 = s["_beat_at"][[j for j in range(k + 1) if s["beats"][j].get("readers")][0]] + i * .35
+        p = ease_out((t - st0) / .45)
+        if p <= 0: continue
+        px = 200 + i * (W - 400) / max(1, n - 1); py = 1130
+        d.line([(px, py - 80), (W / 2 + (px - W / 2) * .25, y0 + 385)], fill=WHITE + (int(90 * p),), width=4)
+        d.ellipse([px - 38, py - 120, px + 38, py - 44], fill=CYAN + (int(255 * p),))                    # head
+        d.rounded_rectangle([px - 60, py - 36, px + 60, py + 60], 30, fill=CYAN + (int(255 * p),))      # body
+        d.text((px, py + 100), labels[i], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
+    if note_txt:
+        j = max(j for j in range(k + 1) if s["beats"][j].get("note")); a, dy = reveal(t, s["_beat_at"][j], .5)
+        draw_rich_center(L, 1290, note_txt, F_HEAD(56), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card, "form": scene_card, "board": scene_board}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card, "form": scene_card, "board": scene_board, "notice": scene_notice}
 
 
 # ---------- voiceover (Kokoro, female) ----------
