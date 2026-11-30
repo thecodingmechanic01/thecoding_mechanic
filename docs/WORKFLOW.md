@@ -34,6 +34,14 @@ In a Claude cloud session run `bash scripts/setup_cloud.sh` once per container f
 kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked there), and the
 renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
 
+## New renderer: HyperFrames (30 Nov, being tried)
+`python3 pipeline/render_hf.py --id <n>` (or `--spec file.json` for a draft) builds each scene as a web
+page (HTML + GSAP) and renders it with HyperFrames (Node 22, `npx hyperframes@0.10.2`), then adds the
+same Kokoro voice. Real camera moves (zoom, pan), one yellow highlight at a time, scenes that flow
+instead of slides. Same narration checks and review sheet as render.py. Scene types and fields are
+documented at the top of `pipeline/render_hf.py`; the HTML project stays in `output/ep<id>/hf/`.
+First episode made with it: the EP34 draft, `content/drafts/ep34_lists_hf.json`.
+
 ## Scenes (`content/topics.json`)
 Episode fields: `id`, `slug`, `title`, `keywords` (2 search phrases that must appear in the caption),
 `brief`, `scenes`, `caption`, and `posted` once it's live. Colour words with `{c:cyan}` / `{o:orange}`.

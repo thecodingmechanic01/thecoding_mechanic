@@ -1,0 +1,284 @@
+{
+ "id": 34,
+ "slug": "lists-indexing",
+ "title": "Lists: why counting starts at 0",
+ "keywords": [
+  "what is a list",
+  "learn to code"
+ ],
+ "caption": "Three lockers. You ask for locker one, and you get the pen, not the bag. Why? 🔐\n\nLists, explained simply, for anyone starting to learn to code:\n→ a list keeps many things in order, in numbered spots\n→ the numbering starts at 0, so spot 1 is the second thing\n→ ask for a spot that doesn't exist, and you get an error\n\nQuick check: what does lockers[2] give you? Comment your answer.\n\n#LearnToCode #Lists #CodingForBeginners #TechEducation #CodeNewbie",
+ "scenes": [
+  {
+   "type": "stage",
+   "real_life": true,
+   "kicker": "{c:LISTS}: THE NUMBERED LOCKERS",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n",
+   "html": "<div class=\"row\"><div class=\"lk\" id=\"a0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask1\">Open locker <span class=\"y\">1</span></div>",
+   "vo": "Three lockers. You ask for locker number one.",
+   "anim": [
+    {
+     "at": 0,
+     "sel": "CAM",
+     "to": {
+      "scale": 1.0
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.2,
+     "sel": "CAM",
+     "to": {
+      "scale": 1.12,
+      "y": -40
+     },
+     "dur": 2.6,
+     "ease": "power1.inOut"
+    },
+    {
+     "at": 1.0,
+     "sel": "#ask1",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.4
+    },
+    {
+     "at": "b0",
+     "sel": "#a1 .door",
+     "to": {
+      "scaleX": 0.04
+     },
+     "dur": 0.6
+    },
+    {
+     "at": "b0+0.4",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b1",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b1",
+     "sel": "CAM",
+     "to": {
+      "scale": 1.0,
+      "y": 0
+     },
+     "dur": 1.0
+    },
+    {
+     "at": "b1+0.3",
+     "sel": "#a0 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b1+1.1",
+     "sel": "#a0 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b1+1.1",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b1+1.9",
+     "sel": "#a1 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b1+1.9",
+     "sel": "#a2 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b1",
+     "sel": "#ask1",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b1+0.3",
+     "sel": "#a0 .door",
+     "to": {
+      "scaleX": 0.04
+     },
+     "dur": 0.5
+    },
+    {
+     "at": "b1+1.9",
+     "sel": "#a2 .door",
+     "to": {
+      "scaleX": 0.04
+     },
+     "dur": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "vo": "And you get the pen, not the bag. Why?"
+    },
+    {
+     "note": "Counting starts at {y:0}.",
+     "vo": "Because these lockers are numbered from zero. Zero, one, two."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "title": [
+    "A {c:list} keeps many things",
+    "in {o:numbered} spots"
+   ],
+   "sub": "And the numbers start at 0",
+   "vo": "Code has lockers too. A list keeps many things in order, in numbered spots. And the numbering starts at zero."
+  },
+  {
+   "type": "code",
+   "label": "a list",
+   "lines": [
+    "lockers = [",
+    "    \"bag\", \"pen\", \"cap\"",
+    "]",
+    "print(lockers[1])"
+   ],
+   "active": [],
+   "vo": "In code, square brackets make a list. This one is called lockers, with three things inside.",
+   "first": {
+    "lines": [
+     0,
+     1,
+     2
+    ],
+    "text": "{c:[ ]} = a list, in order"
+   },
+   "beats": [
+    {
+     "lines": [
+      1
+     ],
+     "text": "bag is spot {y:0}, pen is spot {y:1}",
+     "vo": "The bag is in spot zero, the pen in spot one, and the cap in spot two."
+    },
+    {
+     "lines": [
+      3
+     ],
+     "text": "{c:[1]} = open spot 1",
+     "vo": "A number in square brackets opens that spot."
+    }
+   ]
+  },
+  {
+   "type": "run",
+   "label": "open spot 1",
+   "run_after_vo": true,
+   "lines": [
+    "lockers = [",
+    "    \"bag\", \"pen\", \"cap\"",
+    "]",
+    "print(lockers[1])"
+   ],
+   "active": [
+    3
+   ],
+   "output": [
+    "pen"
+   ],
+   "out_gap": 1.0,
+   "vo": "So what's in spot one?",
+   "vo_answer": "The pen. Spot one is the second thing in the list.",
+   "note": "Spot 1 = the {y:second} thing"
+  },
+  {
+   "type": "stage",
+   "real_life": true,
+   "kicker": "{o:COMMON MISTAKE}",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n",
+   "html": "<div class=\"row m\"><div class=\"lk\" id=\"m0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ghost\" id=\"ghost\">?</div><div class=\"ask\" id=\"ask2\">Open locker <span class=\"y\">3</span></div>",
+   "vo": "A common mistake: asking for locker three.",
+   "anim": [
+    {
+     "at": 0,
+     "sel": "#ask2",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.4
+    },
+    {
+     "at": 0.8,
+     "sel": "#ghost",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.5
+    },
+    {
+     "at": 0.3,
+     "sel": "CAM",
+     "to": {
+      "scale": 1.06
+     },
+     "dur": 2.0
+    },
+    {
+     "at": "b0-0.3",
+     "sel": "#ask2",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.3
+    }
+   ],
+   "beats": [
+    {
+     "note": "No spot 3 → {o:error}",
+     "vo": "There are only three: zero, one, and two. So the computer says that spot doesn't exist."
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "kicker": "PEOPLE vs CODE",
+   "left": {
+    "head": "PEOPLE",
+    "body": "count 1, 2, 3",
+    "color": "o"
+   },
+   "right": {
+    "head": "CODE",
+    "body": "counts 0, 1, 2",
+    "color": "c"
+   },
+   "sub": "Next: adding and removing things",
+   "vo": "So, people count from one. Code counts from zero. Next, adding and removing things from a list."
+  }
+ ]
+}
