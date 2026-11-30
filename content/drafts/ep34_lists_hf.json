@@ -309,28 +309,60 @@
    "type": "stage",
    "real_life": true,
    "kicker": "{o:COMMON MISTAKE}",
-   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n\n.slot{position:absolute;top:520px;left:790px;width:200px;height:760px;border:6px dashed #8298B9;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column}\n.slot .n{font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#8298B9;position:absolute;top:24px}\n.slot .e{font-weight:900;font-size:46px;color:#fff;background:#e53935;padding:10px 18px;border-radius:12px;opacity:0;transform:rotate(-8deg)}\n",
+   "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n\n.slot{position:absolute;top:520px;left:790px;width:200px;height:760px;border:6px dashed #8298B9;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column}\n.slot .n{font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#8298B9;position:absolute;top:24px}\n.slot .e{font-weight:900;font-size:46px;color:#fff;background:#e53935;padding:10px 18px;border-radius:12px;opacity:0;transform:rotate(-8deg)}\n\n#s4cam .lk .door{transform:scaleX(0.04)}\n#s4cam #slot{opacity:0}\n",
    "html": "<div class=\"row m\"><div class=\"lk\" id=\"m0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask2\">Open locker <span class=\"y\">3</span></div><div class=\"pointer\" id=\"pt2\" style=\"left:154px\"></div><div class=\"wall\" id=\"wall\" style=\"left:758px\"><b>END</b></div><div class=\"slot\" id=\"slot\"><div class=\"n\">3</div><div class=\"e\" id=\"err\">ERROR</div></div>",
-   "vo": "A common mistake: asking for locker three. Watch.",
+   "vo": "A common mistake. You want the cap, the third thing.",
    "anim": [
     {
-     "at": 0,
-     "sel": "#ask2",
+     "at": 0.6,
+     "sel": "#m2 .ring",
      "to": {
       "opacity": 1
      },
-     "dur": 0.4
+     "dur": 0.25
     },
     {
-     "at": 0.4,
-     "sel": "#pt2",
+     "at": "b0-0.3",
+     "sel": "#m2 .ring",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.2
+    },
+    {
+     "at": "b0",
+     "sel": "#ask2",
      "to": {
       "opacity": 1
      },
      "dur": 0.3
     },
     {
-     "at": 1.8,
+     "at": "b0+0.2",
+     "sel": "#pt2",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b0+0.5",
+     "sel": "#pt2",
+     "to": {
+      "x": 223
+     },
+     "dur": 0.4
+    },
+    {
+     "at": "b0+1.0",
+     "sel": "#pt2",
+     "to": {
+      "x": 446
+     },
+     "dur": 0.4
+    },
+    {
+     "at": "b0+1.4",
      "sel": "#wall",
      "to": {
       "opacity": 1
@@ -338,75 +370,15 @@
      "dur": 0.2
     },
     {
-     "at": 2.6,
-     "sel": "CAM",
-     "to": {
-      "x": 14
-     },
-     "dur": 0.06,
-     "ease": "none"
-    },
-    {
-     "at": 2.66,
-     "sel": "CAM",
-     "to": {
-      "x": -14
-     },
-     "dur": 0.06,
-     "ease": "none"
-    },
-    {
-     "at": 2.72,
-     "sel": "CAM",
-     "to": {
-      "x": 10
-     },
-     "dur": 0.06,
-     "ease": "none"
-    },
-    {
-     "at": 2.78,
-     "sel": "CAM",
-     "to": {
-      "x": 0
-     },
-     "dur": 0.06,
-     "ease": "none"
-    },
-    {
-     "at": "b0-0.3",
-     "sel": "#ask2",
-     "to": {
-      "opacity": 0
-     },
-     "dur": 0.3
-    },
-    {
-     "at": 0.9,
-     "sel": "#pt2",
-     "to": {
-      "x": 223
-     },
-     "dur": 0.45
-    },
-    {
-     "at": 1.45,
-     "sel": "#pt2",
-     "to": {
-      "x": 446
-     },
-     "dur": 0.45
-    },
-    {
-     "at": 2.0,
+     "at": "b0+1.5",
      "sel": "#pt2",
      "to": {
       "x": 690
      },
-     "dur": 0.55
+     "dur": 0.5
     },
     {
-     "at": 2.55,
+     "at": "b0+2.0",
      "sel": "#slot",
      "to": {
       "borderColor": "#e53935",
@@ -415,7 +387,7 @@
      "dur": 0.2
     },
     {
-     "at": 2.6,
+     "at": "b0+2.05",
      "sel": "#err",
      "to": {
       "opacity": 1,
@@ -423,14 +395,78 @@
      },
      "dur": 0.25,
      "ease": "back.out(3)"
+    },
+    {
+     "at": "b0+2.05",
+     "sel": "CAM",
+     "to": {
+      "x": 14
+     },
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": "b0+2.11",
+     "sel": "CAM",
+     "to": {
+      "x": -14
+     },
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": "b0+2.17",
+     "sel": "CAM",
+     "to": {
+      "x": 8
+     },
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": "b0+2.23",
+     "sel": "CAM",
+     "to": {
+      "x": 0
+     },
+     "dur": 0.06,
+     "ease": "none"
+    },
+    {
+     "at": "b1-0.3",
+     "sel": "#ask2",
+     "to": {
+      "opacity": 0
+     },
+     "dur": 0.3
+    },
+    {
+     "at": "b1+2.0",
+     "sel": "#m2 .ring",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.25
+    },
+    {
+     "at": "b0+1.6",
+     "sel": "#slot",
+     "to": {
+      "opacity": 1
+     },
+     "dur": 0.3
     }
    ],
    "beats": [
     {
-     "note": "No locker 3 → {o:error}",
-     "vo": "There are only three. Zero, one, and two. [pause] So the computer stops, with an error."
+     "vo": "So you ask for locker three."
+    },
+    {
+     "note": "Last locker = {y:2}. No locker 3.",
+     "vo": "But there is no locker three. [pause] The last one is number two. So the computer stops, with an error."
     }
-   ]
+   ],
+   "hold": 0.5
   },
   {
    "type": "stage",
