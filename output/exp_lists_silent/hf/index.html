@@ -32,15 +32,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font
 #code .k{color:#9fe39a}
 #map{position:absolute;top:1430px;left:0;right:0;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:54px;opacity:0}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
-<div id="grid" class="clip" data-start="0" data-duration="29" data-track-index="0"></div>
-<div class="clip" data-start="0" data-duration="29" data-track-index="1"><div id="badge">THE CODING MECHANIC</div></div>
-<div class="clip" data-start="0" data-duration="29" data-track-index="2">
- <div class="txt" id="t1">You need the <span class="y">PEN</span>.</div>
- <div class="txt" id="t2">Code starts counting at <span class="y">0</span>.</div>
- <div class="txt" id="t3">The pen is at position <span class="y">1</span>.</div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.6" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="28.6" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="28.6" data-track-index="1"><div id="badge">THE CODING MECHANIC</div></div>
+<div class="clip" data-start="0" data-duration="28.6" data-track-index="2">
+ <div class="txt" id="t1">You need the <span class="y">PEN</span>. How would code find it?</div>
+ <div class="txt" id="t2">3 items, stored in a <span class="y">list</span>.</div><div class="txt" id="t2b">Counting starts at <span class="y">0</span>.</div>
+ 
  <div class="txt" id="t4">What does <code>items[1]</code> give?</div>
- <div class="txt" id="t5">Think before it opens.</div>
+ 
  <div class="txt" id="t6" style="font-size:150px;top:220px"><span class="y">PEN.</span></div>
  <div class="txt" id="t7">Index <span class="y">0</span> = first item.</div>
  <div class="txt" id="t8">What does <code>items[2]</code> return?</div>
@@ -60,52 +60,47 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
+const T={"t0": 0.35, "t1": 3.39, "t2": 6.15, "t3": 10.08, "t4": 13.25, "t5": 16.44, "t6": 21.5, "tot": 28.6};
 const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.3},t); if(d) tl.to(id,{opacity:0,duration:.2},d);};
-// 0-2: lockers, hand enters, the goal
+// hook: lockers, hand, the goal
 tl.fromTo("#i0,#i1,#i2",{y:30,opacity:0},{y:0,opacity:1,duration:.4,stagger:.12},0);
 tl.fromTo("#hand",{x:200,y:300},{x:0,y:0,duration:1.2,ease:"power2.out"},0.1);
-show("#t1",0,1.9);
-// 2-5: numbers appear above the lockers
-show("#t2",2.0,4.9);
-tl.to(".num",{opacity:1,duration:.3,stagger:.35},2.2);
-// 5-8: the hand points to the pen in locker 1
-show("#t3",5.0,7.9);
-tl.to("#hand",{x:-280,y:-370,duration:.9,ease:"power2.inOut"},5.0);
-tl.to("#r1",{opacity:1,duration:.25},5.8);
-// 8-11: doors close, the code question
-tl.to("#r1",{opacity:0,duration:.2},7.9);
-tl.to("#hand",{x:200,y:400,duration:.6,ease:"power2.in"},7.9);
-tl.to("#d0,#d1,#d2",{scaleX:1,duration:.35,stagger:.08},8.0);
-show("#t4",8.2,13.9);
-tl.fromTo("#chip",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},8.5);
-tl.to("#chip",{opacity:0,duration:.2},10.9);
-// 11-14: countdown 3 2 1 (suspense)
-show("#t5",11.0,13.9); tl.to("#t4",{opacity:0,duration:.01},10.9);
-["3","2","1"].forEach((n,k)=>{tl.call(()=>{document.getElementById("cd").textContent=n},null,11+k);
-  tl.fromTo("#cd",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3},11+k); tl.to("#cd",{opacity:0,duration:.2},11.75+k);});
-tl.to("#cam",{scale:1.06,duration:3,ease:"none"},11);
-// 14-17: locker 1 opens, the pen rises
-tl.to("#cam",{scale:1,duration:.4},14);
-tl.to("#d1",{scaleX:.04,duration:.45},14.0);
-tl.to("#i1",{y:-140,scale:1.15,duration:.6,ease:"back.out(2)"},14.3);
-tl.to("#r1",{opacity:1,duration:.25},14.3);
-show("#t6",14.4,16.9);
-// 17-21: the code beside the lockers
-tl.to("#i1",{y:0,scale:1,duration:.4},17.0); tl.to("#r1",{opacity:0,duration:.2},17.0);
-tl.to("#d0,#d2",{scaleX:.04,duration:.35},17.0);
-tl.fromTo("#code",{opacity:0,y:30},{opacity:1,y:0,duration:.4},17.2);
-// 21-25: index -> item, one at a time
-show("#t7",21.0,24.9);
-const m=["items[0] → bag","items[1] → pen","items[2] → cap"];
-[0,1,2].forEach(k=>{tl.call(()=>{document.getElementById("map").innerHTML=m[k].replace(/(items\[\d\])/,'<span class="mono">$1</span>')},null,21.2+k*1.25);
-  tl.fromTo("#map",{opacity:0},{opacity:1,duration:.2},21.2+k*1.25);
-  tl.to("#r"+k,{opacity:1,duration:.2},21.2+k*1.25); tl.to("#r"+k,{opacity:0,duration:.15},22.3+k*1.25);});
-tl.to("#map,#code",{opacity:0,duration:.3},24.9);
-// 25-29: reset to the opening composition, the quiz (loops back to frame 1)
-tl.to("#d0,#d1,#d2",{scaleX:.04,duration:.01},25);
-tl.to(".num",{opacity:0,duration:.3},25.0);
-tl.to("#hand",{x:0,y:0,duration:1.0,ease:"power2.out"},25.0);
-show("#t8",25.2,null);
-tl.to("#t8",{opacity:0,duration:.3},28.6);
+tl.to("#r1",{opacity:1,duration:.25},T.t0+0.6); tl.to("#r1",{opacity:0,duration:.2},T.t1-0.2);
+show("#t1",0,T.t1-0.15);
+// setup: stored in a list
+show("#t2",T.t1,T.t2-0.15);
+tl.fromTo("#code",{opacity:0,y:30},{opacity:1,y:0,duration:.4},T.t1+0.4);
+// curiosity: counting starts at zero
+show("#t2b",T.t2,T.t3-0.15);
+tl.to(".num",{opacity:1,duration:.3,stagger:.45},T.t2+1.8);
+tl.to("#hand",{x:200,y:400,duration:.6,ease:"power2.in"},T.t2);
+// challenge: items[1]
+tl.to("#code",{opacity:0,duration:.2},T.t3-0.2);
+tl.to("#d0,#d1,#d2",{scaleX:1,duration:.35,stagger:.08},T.t3);
+show("#t4",T.t3,T.t4-0.15);
+tl.fromTo("#chip",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},T.t3+0.3);
+tl.to("#cam",{scale:1.06,duration:T.t4-T.t3,ease:"none"},T.t3);
+// reveal: the pen (on 'the pen' after the pause)
+tl.to("#chip",{opacity:0,duration:.2},T.t4+1.2);
+tl.to("#cam",{scale:1,duration:.4},T.t4+1.2);
+tl.to("#d1",{scaleX:.04,duration:.45},T.t4+1.3);
+tl.to("#i1",{y:-140,scale:1.15,duration:.6,ease:"back.out(2)"},T.t4+1.5);
+tl.to("#r1",{opacity:1,duration:.25},T.t4+1.5);
+show("#t6",T.t4+1.5,T.t5-0.15); tl.to("#t4",{opacity:0,duration:.01},T.t4+1.4);
+// explanation: zero bag, one pen, two cap
+tl.to("#i1",{y:0,scale:1,duration:.4},T.t5); tl.to("#r1",{opacity:0,duration:.2},T.t5);
+tl.to("#d0,#d2",{scaleX:.04,duration:.35},T.t5);
+tl.fromTo("#code",{opacity:0},{opacity:1,duration:.3},T.t5);
+show("#t7",T.t5,T.t6-0.15);
+const m=["items[0] → bag","items[1] → pen","items[2] → cap"]; const at=[T.t5+0.1,T.t5+1.6,T.t5+3.1];
+[0,1,2].forEach(k=>{tl.call(()=>{document.getElementById("map").innerHTML=m[k].replace(/(items\[\d\])/,'<span class="mono">$1</span>')},null,at[k]);
+  tl.fromTo("#map",{opacity:0},{opacity:1,duration:.2},at[k]);
+  tl.to("#r"+k,{opacity:1,duration:.2},at[k]); tl.to("#r"+k,{opacity:0,duration:.15},at[k]+1.35);});
+tl.to("#map,#code",{opacity:0,duration:.3},T.t6-0.2);
+// quiz: reset to the opening picture
+tl.to(".num",{opacity:0,duration:.3},T.t6);
+tl.to("#hand",{x:0,y:0,duration:1.0,ease:"power2.out"},T.t6);
+show("#t8",T.t6,null);
+tl.to("#t8",{opacity:0,duration:.3},T.tot-0.4);
 window.__timelines["main"] = tl; tl.seek(0);
 </script></body></html>
