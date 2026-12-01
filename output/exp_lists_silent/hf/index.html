@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--orange:#FF8A1F;--yellow:#FFD23C;--white:#F0F6FF;--muted:#8298B9}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+.txt{position:absolute;top:250px;left:40px;right:40px;text-align:center;font-weight:900;font-size:74px;line-height:1.15;opacity:0}
+.txt code,.mono{font-family:"DejaVu Sans Mono",monospace;color:var(--cyan)}
+.y{color:var(--yellow)}
+#cam{position:absolute;inset:0;transform-origin:540px 860px}
+.row{position:absolute;left:110px;top:560px;width:860px;height:600px;display:flex;gap:34px}
+.lk{position:relative;flex:1;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;overflow:hidden}
+.num{position:absolute;top:-110px;width:100%;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:96px;color:var(--yellow);opacity:0}
+.lkw{position:relative;flex:1}
+.lkw .lk{position:absolute;inset:0}
+.door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;transform:scaleX(.04);z-index:2}
+.door::after{content:'';position:absolute;left:30px;right:30px;top:170px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}
+.item{position:absolute;bottom:90px;left:14px;right:14px;text-align:center;font-weight:900;font-size:60px;color:#14203a;background:#f3e9c8;border-radius:10px;padding:16px 0;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.ring{position:absolute;inset:-12px;border:10px solid var(--yellow);border-radius:26px;opacity:0;z-index:4;box-shadow:0 0 40px rgba(255,210,60,.6)}
+#hand{position:absolute;left:820px;top:1500px;z-index:9}
+#hand .f{position:absolute;left:-22px;top:0;width:44px;height:130px;border-radius:22px;background:#f5cdaa;border:3px solid #96644a}
+#hand .p{position:absolute;left:-30px;top:100px;width:150px;height:150px;border-radius:44px;background:#f5cdaa;border:3px solid #96644a}
+#hand .s{position:absolute;left:-10px;top:240px;width:120px;height:120px;border-radius:22px;background:#2e78c8}
+#chip{position:absolute;top:1290px;left:0;right:0;text-align:center;opacity:0}
+#chip span{display:inline-block;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:96px;color:var(--white);background:rgba(4,10,22,.95);border:4px solid var(--cyan);border-radius:24px;padding:16px 44px}
+#cd{position:absolute;top:1270px;left:0;right:0;text-align:center;font-weight:900;font-size:220px;color:var(--yellow);opacity:0}
+#code{position:absolute;top:1280px;left:70px;right:70px;background:rgba(4,10,22,.96);border:4px solid rgba(46,197,255,.5);border-radius:26px;padding:30px 36px;font-family:"DejaVu Sans Mono",monospace;font-weight:700;font-size:44px;opacity:0}
+#code .k{color:#9fe39a}
+#map{position:absolute;top:1430px;left:0;right:0;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:54px;opacity:0}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="29" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="29" data-track-index="1"><div id="badge">THE CODING MECHANIC</div></div>
+<div class="clip" data-start="0" data-duration="29" data-track-index="2">
+ <div class="txt" id="t1">You need the <span class="y">PEN</span>.</div>
+ <div class="txt" id="t2">Code starts counting at <span class="y">0</span>.</div>
+ <div class="txt" id="t3">The pen is at position <span class="y">1</span>.</div>
+ <div class="txt" id="t4">What does <code>items[1]</code> give?</div>
+ <div class="txt" id="t5">Think before it opens.</div>
+ <div class="txt" id="t6" style="font-size:150px;top:220px"><span class="y">PEN.</span></div>
+ <div class="txt" id="t7">Index <span class="y">0</span> = first item.</div>
+ <div class="txt" id="t8">What does <code>items[2]</code> return?</div>
+ <div id="cam">
+  <div class="row">
+   <div class="lkw" id="w0"><div class="num">0</div><div class="lk"><div class="item" id="i0">bag</div><div class="door" id="d0"></div></div><div class="ring" id="r0"></div></div>
+   <div class="lkw" id="w1"><div class="num">1</div><div class="lk"><div class="item" id="i1">pen</div><div class="door" id="d1"></div></div><div class="ring" id="r1"></div></div>
+   <div class="lkw" id="w2"><div class="num">2</div><div class="lk"><div class="item" id="i2">cap</div><div class="door" id="d2"></div></div><div class="ring" id="r2"></div></div>
+  </div>
+ </div>
+ <div id="chip"><span>items[1]</span></div>
+ <div id="cd">3</div>
+ <div id="code">items = [<span class="k">"bag"</span>, <span class="k">"pen"</span>, <span class="k">"cap"</span>]</div>
+ <div id="map"></div>
+ <div id="hand"><div class="f"></div><div class="p"></div><div class="s"></div></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.3},t); if(d) tl.to(id,{opacity:0,duration:.2},d);};
+// 0-2: lockers, hand enters, the goal
+tl.fromTo("#i0,#i1,#i2",{y:30,opacity:0},{y:0,opacity:1,duration:.4,stagger:.12},0);
+tl.fromTo("#hand",{x:200,y:300},{x:0,y:0,duration:1.2,ease:"power2.out"},0.1);
+show("#t1",0,1.9);
+// 2-5: numbers appear above the lockers
+show("#t2",2.0,4.9);
+tl.to(".num",{opacity:1,duration:.3,stagger:.35},2.2);
+// 5-8: the hand points to the pen in locker 1
+show("#t3",5.0,7.9);
+tl.to("#hand",{x:-280,y:-370,duration:.9,ease:"power2.inOut"},5.0);
+tl.to("#r1",{opacity:1,duration:.25},5.8);
+// 8-11: doors close, the code question
+tl.to("#r1",{opacity:0,duration:.2},7.9);
+tl.to("#hand",{x:200,y:400,duration:.6,ease:"power2.in"},7.9);
+tl.to("#d0,#d1,#d2",{scaleX:1,duration:.35,stagger:.08},8.0);
+show("#t4",8.2,13.9);
+tl.fromTo("#chip",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},8.5);
+tl.to("#chip",{opacity:0,duration:.2},10.9);
+// 11-14: countdown 3 2 1 (suspense)
+show("#t5",11.0,13.9); tl.to("#t4",{opacity:0,duration:.01},10.9);
+["3","2","1"].forEach((n,k)=>{tl.call(()=>{document.getElementById("cd").textContent=n},null,11+k);
+  tl.fromTo("#cd",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3},11+k); tl.to("#cd",{opacity:0,duration:.2},11.75+k);});
+tl.to("#cam",{scale:1.06,duration:3,ease:"none"},11);
+// 14-17: locker 1 opens, the pen rises
+tl.to("#cam",{scale:1,duration:.4},14);
+tl.to("#d1",{scaleX:.04,duration:.45},14.0);
+tl.to("#i1",{y:-140,scale:1.15,duration:.6,ease:"back.out(2)"},14.3);
+tl.to("#r1",{opacity:1,duration:.25},14.3);
+show("#t6",14.4,16.9);
+// 17-21: the code beside the lockers
+tl.to("#i1",{y:0,scale:1,duration:.4},17.0); tl.to("#r1",{opacity:0,duration:.2},17.0);
+tl.to("#d0,#d2",{scaleX:.04,duration:.35},17.0);
+tl.fromTo("#code",{opacity:0,y:30},{opacity:1,y:0,duration:.4},17.2);
+// 21-25: index -> item, one at a time
+show("#t7",21.0,24.9);
+const m=["items[0] → bag","items[1] → pen","items[2] → cap"];
+[0,1,2].forEach(k=>{tl.call(()=>{document.getElementById("map").innerHTML=m[k].replace(/(items\[\d\])/,'<span class="mono">$1</span>')},null,21.2+k*1.25);
+  tl.fromTo("#map",{opacity:0},{opacity:1,duration:.2},21.2+k*1.25);
+  tl.to("#r"+k,{opacity:1,duration:.2},21.2+k*1.25); tl.to("#r"+k,{opacity:0,duration:.15},22.3+k*1.25);});
+tl.to("#map,#code",{opacity:0,duration:.3},24.9);
+// 25-29: reset to the opening composition, the quiz (loops back to frame 1)
+tl.to("#d0,#d1,#d2",{scaleX:.04,duration:.01},25);
+tl.to(".num",{opacity:0,duration:.3},25.0);
+tl.to("#hand",{x:0,y:0,duration:1.0,ease:"power2.out"},25.0);
+show("#t8",25.2,null);
+tl.to("#t8",{opacity:0,duration:.3},28.6);
+window.__timelines["main"] = tl; tl.seek(0);
+</script></body></html>
