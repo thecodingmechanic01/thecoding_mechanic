@@ -2978,6 +2978,25 @@
   }
  },
  {
+  "id": 33,
+  "slug": "globals-cause-bugs",
+  "title": "Why global variables cause bugs",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "voice": "elevenlabs bella eleven_v4",
+  "video": "output/ep33_story/ep33.mp4",
+  "page": "content/drafts/stories/ep33_index.html",
+  "caption": "Three roommates. One fridge note. The note says 1 milk left, but the fridge is empty. Who changed it? 🥛\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a global variable is one value every part of your code shares\n→ any function can change it, like anyone can rewrite the fridge note\n→ when the value goes wrong, finding who changed it is hard\n\nQuick check: milk starts at 2. take_milk() takes 1, buy_milk() adds 3. What does print(milk) show? Comment your answer.\n\n#LearnToCode #GlobalVariables #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-12-02",
+   "media_id": "17924278161243435",
+   "time_utc": "2026-12-02T06:43:25Z",
+   "slot": "reel 12:13 pm IST, on the owner's \"post now\"; first owner-scripted, ElevenLabs-voiced story reel",
+   "permalink": "https://www.instagram.com/reel/Dgb79O5NMj4/",
+   "youtube_id": "AeUl71Nlmzc"
+  }
+ },
+ {
   "id": 34,
   "slug": "lists-indexing",
   "title": "Lists: why counting starts at 0",
