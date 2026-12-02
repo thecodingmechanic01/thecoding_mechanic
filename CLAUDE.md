@@ -27,6 +27,11 @@ word is explained in plain words the moment it appears.
 voices it with **ElevenLabs** (Bella, `eleven_v4`, through the owner's ElevenLabs MCP, never Composio),
 and builds a story reel in HyperFrames. Steps: [docs/WORKFLOW.md](docs/WORKFLOW.md) "Daily reel".
 
+## Language neutral (permanent, from EP33)
+We teach programming fundamentals, not Python. Never name a language in the narration; explain what the
+computer does; Python-style code is fine, but no language-specific keywords (like `global`) or syntax
+lessons. Rule: `content/voice.md` "Scope". Every script gets the six-point review in WORKFLOW.md first.
+
 ## How every reel is made (from EP22)
 **[docs/PRODUCTION_STANDARD.md](docs/PRODUCTION_STANDARD.md)** is permanent. In short:
 - **Structure (from EP27):** everyday life + the problem → **real-world analogy** → introduce the

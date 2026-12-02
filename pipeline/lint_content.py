@@ -33,7 +33,7 @@ def tool(rel, *args, text=None):
 
 SPOKEN_FAIL = [(r"[=<>*%\[\]{}`#_|\\^~]", "code symbol"), (r"\w/\w", "slash"), (r"[()]", "brackets"),
                (r"\b(e\.g|i\.e|etc)\b\.?", "abbreviation"), (r"\bvs\.?\b", "'vs' (say 'versus')")]
-SPOKEN_FAIL += [(r"\bPython\b", "names Python (we teach concepts, not a language: say 'code' or 'the computer')")]
+SPOKEN_FAIL += [(r"\b(Python|JavaScript|Java|TypeScript|C\+\+|C#|Ruby|Rust|Golang|Kotlin|Swift)\b", "names a programming language (we teach fundamentals: say 'code' or 'the computer')")]
 SPOKEN_WARN = [(r"—|--", "em dash (use a comma or a full stop)"),
                (r"\b(an|the) (if|else|elif)\b(?! (statement|check|block|chain|line|part|keyword|if))",
                 "bare keyword (say 'an if statement', 'the else block')")]

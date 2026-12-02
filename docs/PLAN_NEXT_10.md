@@ -61,7 +61,7 @@ ideas; each episode still gets three scored hooks, and the opening motion comes 
 | 35 | 13.2 | Adding and removing items | Lists grow and shrink | A shopping list you add to and cross off |
 | 36 | 13.3 | Going through a list | A loop visits each item in turn | Checking every seat on a bus |
 | 37 | 13.4 | Grids (lists inside lists) | Rows and columns, two numbers to find a spot | Cinema seats: row and seat number |
-| 38 | 14.1 | Indexing and slicing text | Text is a row of letters you can count and cut | Cutting letters from a name badge |
-| 39 | 14.2 | Joining and splitting text | Glue words together, split them apart | Train carriages coupled and uncoupled |
-| 40 | 14.3 | Text can't be changed in place | You make a new piece of text instead | A printed receipt: reprint it, don't edit it |
+| 38 | 14.1 | A piece of text is a list of characters | Text is a row of characters, each at a numbered position | Letter tiles on a name badge |
+| 39 | 14.2 | Turning text into a list and back | A sentence can become a list of words, and a list can become one sentence | Train carriages coupled and uncoupled |
+| 40 | 14.3 | Values you can't change | Some values can't be edited; you make a new one instead | A printed receipt: reprint it, don't edit it |
 | 41 | 15.1 | Dictionaries: keys and values | Look things up by a name, not a number | A phone's contact list: name to number |

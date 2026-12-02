@@ -13,6 +13,7 @@ Last cleaned up: 25 Nov 2026.
 
 | Topic | Rule | Defined in |
 |---|---|---|
+| Language neutral | **Permanent (from EP33): we teach programming fundamentals, not Python.** Narration never names Python, JavaScript, Java, C or any language; explain what the computer does, not how a language does it. Code may use Python-style notation, but no language-specific keywords (e.g. `global`) and no syntax lessons; use pseudocode or a label "example code" where needed. | `content/voice.md` "Scope" |
 | Script | **The owner writes each day's script (from EP33, 2 Dec).** Claude doesn't rewrite the narration. Claude checks it (facts, answer letters, numbers matching the screen), says what it changed and why, and adds only on-screen notes that explain new code words (teach from zero). | `docs/WORKFLOW.md` "Daily reel" |
 | Voice | **ElevenLabs through the owner's ElevenLabs MCP (not Composio):** voice Bella (`hpp4J3VqNfWAUOO0d1Us`), model `eleven_v4`, one take for the whole script (`generations_count` 1, never re-run to retry). Free plan: 10,000 credits a month, about 600 to 900 per reel. Kokoro only if ElevenLabs is unavailable, and say so. | `docs/WORKFLOW.md` "Daily reel" |
 | Format (story reels) | From EP33: a story with stakes, escalating to the reveal of how the code works, then a challenge with silent thinking time before any answer. HyperFrames renderer, built by hand per episode in `output/ep<id>_story/hf/`. About 60 s. | `docs/WORKFLOW.md` "Daily reel" |
@@ -76,6 +77,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 2 Dec | Language neutrality made permanent; EP38 to EP40 renamed to general ideas (text as a list of characters; text to a list and back; values you can't change); a six-point review of every script before release | **current** | The owner: "I want the audience to learn how programming works, not accidentally think they are taking a Python course." EP33 and the story test named Python and used `global` |
 | 2 Dec | The owner provides the script every day; Claude checks it, makes the voice with ElevenLabs (Bella, `eleven_v4`) through the owner's MCP and builds a story reel in HyperFrames | **current** | The owner liked the story-format test and EP33: "from now on I will provide the script every day". The owner asked for ElevenLabs instead of Kokoro, and not through Composio |
 | 1 Dec | Earn the surprise: set up the expectation before the unexpected result. Voice emphasis comes from the script (key word last, a pause before every reveal) | **current** | The owner's review of the EP34 draft: "you get the pen, not the bag" came before the viewer knew they wanted the bag |
 | 26 Nov | Pacing: a rushed reel gets fewer words, never a slower voice or longer silences | **current** | EP28: the user found a slower voice and longer gaps both unnatural |

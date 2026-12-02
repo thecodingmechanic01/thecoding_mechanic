@@ -16,7 +16,15 @@ moving parts. She's never hyped and never salesy.
 Beginners and early learners (students, self-taught people, career switchers) who can follow
 simple code but don't yet know **why** it behaves the way it does.
 
-## Scope: concepts, not a language
+## Scope: concepts, not a language (permanent editorial rule, from EP33)
+**We teach programming fundamentals, not Python tutorials.**
+- Never say Python, JavaScript, Java, C or any other language name in the narration.
+- Explain what the computer does, not how a particular language does it.
+- Code on screen may use Python-style notation because it is easy to read, but avoid
+  language-specific keywords (such as `global`) and never explain a language's syntax. Where shared
+  state or similar needs a language keyword, use plain pseudocode or label the code "example code".
+- Every example must make sense to someone who has never learned Python.
+
 We teach the foundational ideas of coding (conditions, loops, functions, data structures),
 not the Python language. Narration talks about "code", "the computer" or "most languages",
 never "Python does X". Code on screen uses Python-style syntax only because it is the easiest to

@@ -35,9 +35,18 @@ kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked th
 renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
 
 ## Daily reel (from EP33, 2 Dec): the owner's script, ElevenLabs voice, story reel
-1. **Script:** the owner sends it (timed sections, narration, on-screen text, visuals). Check it: facts, the
-   answer letter matches the right choice, every number matches the screen. Don't rewrite the narration;
-   report any fix. Add only on-screen notes that explain new code words.
+1. **Script:** the owner sends it (timed sections, narration, on-screen text, visuals). Review it before
+   any voice is made, on six points, and report each (pass, or the line and a suggested fix):
+   1. **Concept accuracy:** is the programming idea explained correctly?
+   2. **Language neutrality:** no language named in the narration; no language-specific keyword or
+      syntax taught (`content/voice.md` "Scope").
+   3. **Real-world analogy:** would a beginner get it?
+   4. **Storytelling:** does the story build curiosity?
+   5. **Engagement:** is there a guess question or challenge?
+   6. **Technical accuracy:** run the code shown; does it print what the script claims, and do the
+      answer letters match?
+   Don't rewrite the narration yourself; the owner approves any change. On-screen notes may explain
+   what a line does in plain words.
 2. **Voice:** ElevenLabs MCP (not Composio). `creative_generate_speech` with the whole narration as one
    prompt, voice Bella `hpp4J3VqNfWAUOO0d1Us`, `model_id` `eleven_v4`, `generations_count` 1. Poll
    `creative_get_flow_run_status`, then `curl` the `content_url` into `output/ep<id>_story/vo_elevenlabs.mp3`
