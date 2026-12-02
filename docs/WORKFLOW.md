@@ -53,7 +53,9 @@ renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes
    (`elevenlabsusercontent.com` is in the environment's allowed hosts; if a link returns 403, poll the status
    again for a fresh one, which costs nothing). Never call generate twice to retry.
 3. **Timing:** `ffmpeg -af silencedetect=n=-35dB:d=0.3` gives the gaps between lines. Keep the take as one
-   piece; only cut it to insert silent thinking time (countdown) before an answer. Write `vo.wav`.
+   piece; only cut it to insert silent thinking time (countdown) before an answer. Cut only at the quietest
+   point near a gap (measure the audio; ElevenLabs word times can be 0.15 s off), with 20–30 ms fades,
+   or a word gets split and sounds like two voices colliding (EP35). Write `vo.wav`.
 4. **Picture:** hand-build `output/ep<id>_story/hf/index.html` (copy `hyperframes.json`/`meta.json` from
    `output/ep33_story/hf/`; each episode's page is also saved to `content/drafts/stories/ep<id>_index.html`), with a GSAP timeline keyed to the voice times. Motion from frame one; fade out at the end.
 5. **Render:** `npx -y hyperframes@0.10.2 render --output ../silent.mp4` in `hf/` (about 4 min for 60 s), then
