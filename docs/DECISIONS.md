@@ -9,10 +9,13 @@ Last cleaned up: 25 Nov 2026.
 
 ---
 
-## Current rules (as of 25 Nov 2026)
+## Current rules (as of 2 Dec 2026)
 
 | Topic | Rule | Defined in |
 |---|---|---|
+| Script | **The owner writes each day's script (from EP33, 2 Dec).** Claude doesn't rewrite the narration. Claude checks it (facts, answer letters, numbers matching the screen), says what it changed and why, and adds only on-screen notes that explain new code words (teach from zero). | `docs/WORKFLOW.md` "Daily reel" |
+| Voice | **ElevenLabs through the owner's ElevenLabs MCP (not Composio):** voice Bella (`hpp4J3VqNfWAUOO0d1Us`), model `eleven_v4`, one take for the whole script (`generations_count` 1, never re-run to retry). Free plan: 10,000 credits a month, about 600 to 900 per reel. Kokoro only if ElevenLabs is unavailable, and say so. | `docs/WORKFLOW.md` "Daily reel" |
+| Format (story reels) | From EP33: a story with stakes, escalating to the reveal of how the code works, then a challenge with silent thinking time before any answer. HyperFrames renderer, built by hand per episode in `output/ep<id>_story/hf/`. About 60 s. | `docs/WORKFLOW.md` "Daily reel" |
 | Understandable | A beginner understands every line the first time they hear it. Simple, everyday words. | `CLAUDE.md` Rule 1 |
 | Scope | Teach coding concepts, not the Python language. Python-style code only because it's easiest to read. No #python hashtags. | `content/voice.md` "Scope" |
 | Teach from zero | **Assume viewers have never written a line of code.** Teach coding from zero, not coding words. Every new coding word is explained in plain words the moment it appears. | `PRODUCTION_STANDARD.md` §1 |
@@ -27,7 +30,7 @@ Last cleaned up: 25 Nov 2026.
 | Carousels | One every evening at 7:30 pm IST: a normal **carousel post with music** (10 slides, 1080×1350). The API can't add music, so Claude prepares the slides, caption and a music mood and sends them; the user posts from the Instagram app and picks the track. | `docs/CAROUSEL_STANDARD.md` |
 | Code on screen | **At most two code scenes per reel** (from EP25); uses and mistakes are shown as pictures and plain words. Keywords are always "the word break", explained in plain words the moment they appear. | `PRODUCTION_STANDARD.md` §1, `content/voice.md` |
 | Review | **Nothing posts until the user has watched the final video.** Render a day ahead and send the video with its review sheet (`output/ep<id>/review_sheet.md`: every line and when it starts). Never reuse an earlier episode's example. | this file, `content/voice.md` |
-| Narration | Written for the ear (if it feels rushed, say less; never slow the voice or stretch the gaps): no symbols, "the word and" (never "and and or"), short sentences, every word one Kokoro can say. | `content/voice.md` |
+| Narration | Written for the ear (if it feels rushed, say less; never slow the voice or stretch the gaps): no symbols, "the word and" (never "and and or"), short sentences, every word the voice can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
 | Posting | **Every day: one reel at 07:17 UTC (12:47 pm IST) and one carousel at 14:00 UTC (7:30 pm IST).** Never two reels within 24 h. Render once, publish once. **Never delete and repost** to fix reach. Instagram + YouTube Shorts via Composio. | `docs/SCHEDULE_PROMPTS.md`, `docs/WORKFLOW.md` |
@@ -73,6 +76,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 2 Dec | The owner provides the script every day; Claude checks it, makes the voice with ElevenLabs (Bella, `eleven_v4`) through the owner's MCP and builds a story reel in HyperFrames | **current** | The owner liked the story-format test and EP33: "from now on I will provide the script every day". The owner asked for ElevenLabs instead of Kokoro, and not through Composio |
 | 1 Dec | Earn the surprise: set up the expectation before the unexpected result. Voice emphasis comes from the script (key word last, a pause before every reveal) | **current** | The owner's review of the EP34 draft: "you get the pen, not the bag" came before the viewer knew they wanted the bag |
 | 26 Nov | Pacing: a rushed reel gets fewer words, never a slower voice or longer silences | **current** | EP28: the user found a slower voice and longer gaps both unnatural |
 | 26 Nov | 14-day growth experiment (owner's master brief): timings, hook scoring /25, 24 h and 72 h tracking, daily carousel, posting at 12:47 | **current** (until 9 Dec review) | Skip rates of 74 to 78% and 4 to 10 s watch on most reels; follows under 1 per 1,000 views |

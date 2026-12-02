@@ -34,6 +34,24 @@ In a Claude cloud session run `bash scripts/setup_cloud.sh` once per container f
 kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked there), and the
 renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
 
+## Daily reel (from EP33, 2 Dec): the owner's script, ElevenLabs voice, story reel
+1. **Script:** the owner sends it (timed sections, narration, on-screen text, visuals). Check it: facts, the
+   answer letter matches the right choice, every number matches the screen. Don't rewrite the narration;
+   report any fix. Add only on-screen notes that explain new code words.
+2. **Voice:** ElevenLabs MCP (not Composio). `creative_generate_speech` with the whole narration as one
+   prompt, voice Bella `hpp4J3VqNfWAUOO0d1Us`, `model_id` `eleven_v4`, `generations_count` 1. Poll
+   `creative_get_flow_run_status`, then `curl` the `content_url` into `output/ep<id>_story/vo_elevenlabs.mp3`
+   (`elevenlabsusercontent.com` is in the environment's allowed hosts; if a link returns 403, poll the status
+   again for a fresh one, which costs nothing). Never call generate twice to retry.
+3. **Timing:** `ffmpeg -af silencedetect=n=-35dB:d=0.3` gives the gaps between lines. Keep the take as one
+   piece; only cut it to insert silent thinking time (countdown) before an answer. Write `vo.wav`.
+4. **Picture:** hand-build `output/ep<id>_story/hf/index.html` (copy `hyperframes.json`/`meta.json` from
+   `output/ep33_story/hf/`; each episode's page is also saved to `content/drafts/stories/ep<id>_index.html`), with a GSAP timeline keyed to the voice times. Motion from frame one; fade out at the end.
+5. **Render:** `npx -y hyperframes@0.10.2 render --output ../silent.mp4` in `hf/` (about 4 min for 60 s), then
+   mux: `ffmpeg -i silent.mp4 -i vo.wav -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 18
+   -af "apad,loudnorm=I=-14:TP=-1.5:LRA=11" -t <len> -c:a aac -b:a 192k ep<id>.mp4`.
+6. **Check:** a contact sheet of frames (overlaps, hidden captions), fix, then send to the owner. Post only on "post".
+
 ## New renderer: HyperFrames (30 Nov, being tried)
 `python3 pipeline/render_hf.py --id <n>` (or `--spec file.json` for a draft) builds each scene as a web
 page (HTML + GSAP) and renders it with HyperFrames (Node 22, `npx hyperframes@0.10.2`), then adds the
