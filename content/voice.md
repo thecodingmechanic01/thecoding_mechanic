@@ -16,7 +16,15 @@ moving parts. She's never hyped and never salesy.
 Beginners and early learners (students, self-taught people, career switchers) who can follow
 simple code but don't yet know **why** it behaves the way it does.
 
-## Scope: concepts, not a language
+## Scope: concepts, not a language (permanent editorial rule, from EP33)
+**We teach programming fundamentals, not Python tutorials.**
+- Never say Python, JavaScript, Java, C or any other language name in the narration.
+- Explain what the computer does, not how a particular language does it.
+- Code on screen may use Python-style notation because it is easy to read, but avoid
+  language-specific keywords (such as `global`) and never explain a language's syntax. Where shared
+  state or similar needs a language keyword, use plain pseudocode or label the code "example code".
+- Every example must make sense to someone who has never learned Python.
+
 We teach the foundational ideas of coding (conditions, loops, functions, data structures),
 not the Python language. Narration talks about "code", "the computer" or "most languages",
 never "Python does X". Code on screen uses Python-style syntax only because it is the easiest to
@@ -120,3 +128,13 @@ fail the check, and em dashes or long sentences are flagged as warnings in conte
 (saved exactly as supplied). When turning a video from it into a topics.json episode, rewrite each
 Narration line with the rules above (most need only their em dashes replaced) and keep the
 meaning the same.
+
+## Pacing (26 Nov, EP28)
+If a reel feels rushed, **say less**: cut words or a scene. Don't slow the voice (it sounds unnatural) and don't stretch the gaps between lines (it sounds like the voice stopping). Keep the voice at its normal speed and normal gaps.
+
+## Emphasis (1 Dec, EP34)
+The voice can't be given tone directions, so emphasis is written into the script:
+- The key word goes last in its sentence ("But you get... the pen.").
+- A `[pause]` right before every reveal or answer ("Why?", "The pen.", the final contrast).
+- Numbers and short sequences said as their own sentence ("Zero, one, and two.").
+- A question, then a pause, then the answer: never the answer in the same breath.

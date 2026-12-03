@@ -9,17 +9,30 @@ The standard works together with `CLAUDE.md` (Rule 1: every line understandable 
 
 ---
 
-## 1. The framework (about 60 s of real teaching; the concept decides the pacing)
+## 1. The framework: teach from zero (25 Nov; about a minute; the concept decides the pacing)
 
-| Time | Beat | Job |
+**Assume the viewer has never written a line of code.** We teach coding from zero; we don't impress
+anyone with coding words. Never assume a viewer knows a word just because programmers use it every
+day: every new coding word is explained in plain words the moment it appears (on screen and in the
+narration). The episode should feel easy to someone who has never opened a code editor.
+
+| Order | Beat | Job |
 |---|---|---|
-| 0 to 3 s | **Hook** | Interrupt the scroll and open a curiosity gap. |
-| 3 to 10 s | **Challenge or curiosity question** | A guess question with a 5-second countdown only if a beginner can work it out without the new concept; otherwise show the surprising result and ask how (section 2). |
-| 10 to 20 s | **Reveal + real-world analogy** | What actually happens, then the everyday picture of it. |
-| 20 to 32 s | **Explanation** | Why it happens in the code, visually, step by step. |
-| 32 to 45 s | **Application** | Where they'll use it: a real program (login, playlist, game). |
-| 45 to 55 s | **Common mistake or second layer** | The bug beginners hit, or one more useful twist. |
-| 55 to 65 s | **Payoff** | One memorable takeaway and a satisfying ending. |
+| 1 (0 to 10 s) | **Everyday life + the problem** | Start with something from everyday life and say what goes wrong, in ordinary language. This is the hook: it stops the scroll because the viewer recognises it. |
+| 2 | **Real-world analogy** | The everyday way people already solve it (one recipe card), shown as a picture. |
+| 3 | **Introduce the concept** | Name it, and say what it is in one plain sentence. |
+| 4 | **A very small code example** | The smallest code that shows the idea. |
+| 5 | **Explain every new coding word** | One word at a time, its line lit up and a caption on screen while it's explained (`code` with `beats`). |
+| 6 | **A second layer or common mistake** | One more useful twist, shown as a picture; where you'd use it if there's room. |
+| 7 | **Simple visual recap** | The payoff on one screen (for example without vs with). |
+
+**Earn the surprise (1 Dec, EP34):** set up the expectation before breaking it (Expectation → wrong
+result → explanation). Show what the viewer wants first ("You want the bag"), then the unexpected
+result, then why. A surprise the viewer had no reason to expect isn't a surprise.
+
+Hook rules in section 2 still apply (no "Today...", no definitions first; a guess with a countdown
+only on everyday logic). The earlier order (challenge, reveal, analogy, explanation, application,
+mistake, payoff; 21 Nov) is replaced by this one from EP27 (docs/DECISIONS.md).
 
 **Not too much code (22 Nov):** at most **two scenes that show code** per reel (`code`, `run`, `quiz`;
 lint enforces from EP25). Show where you'd use it and the common mistake as pictures and plain words

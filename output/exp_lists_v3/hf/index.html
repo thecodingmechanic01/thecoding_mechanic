@@ -1,0 +1,102 @@
+<!doctype html><html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--yellow:#FFD23C;--white:#F0F6FF;--red:#ff4d4d}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+#cmd{position:absolute;top:250px;left:0;right:0;text-align:center;opacity:0}
+#cmd span{display:inline-block;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:92px;background:rgba(4,10,22,.95);border:4px solid var(--cyan);border-radius:24px;padding:10px 40px}
+#cmd .ix{color:var(--yellow)}
+#cam{position:absolute;inset:0;transform-origin:540px 860px}
+#row{position:absolute;left:110px;top:560px;width:860px;height:600px;display:flex;gap:34px}
+.w{position:relative;flex:1}
+.lk{position:absolute;inset:0;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;overflow:hidden}
+.num{position:absolute;top:-110px;width:100%;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:90px;color:var(--yellow);opacity:0}
+.door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;transform:scaleX(.04);z-index:2}
+.door::after{content:'';position:absolute;left:30px;right:30px;top:170px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}
+.it{position:absolute;bottom:80px;left:14px;right:14px;text-align:center;font-weight:900;font-size:56px;color:#14203a;background:#f3e9c8;border-radius:10px;padding:14px 0;z-index:1}
+.ring{position:absolute;inset:-12px;border:10px solid var(--yellow);border-radius:26px;opacity:0;z-index:4;box-shadow:0 0 40px rgba(255,210,60,.6)}
+.br{position:absolute;top:880px;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:220px;color:var(--cyan);opacity:0}
+#ghost{position:absolute;left:940px;top:905px;width:110px;height:170px;border:6px dashed var(--red);border-radius:14px;opacity:0;background:rgba(255,77,77,.15)}
+#cur{position:absolute;left:206px;top:392px;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:40px solid var(--yellow);opacity:0;z-index:8}
+#hand{position:absolute;left:820px;top:1500px;z-index:9}
+#hand .f{position:absolute;left:-22px;top:0;width:44px;height:130px;border-radius:22px;background:#f5cdaa;border:3px solid #96644a}
+#hand .p{position:absolute;left:-30px;top:100px;width:150px;height:150px;border-radius:44px;background:#f5cdaa;border:3px solid #96644a}
+#hand .s{position:absolute;left:-10px;top:240px;width:120px;height:120px;border-radius:22px;background:#2e78c8}
+.cap{position:absolute;top:1330px;left:40px;right:40px;text-align:center;font-weight:900;font-size:66px;opacity:0}
+.y{color:var(--yellow)} .r{color:var(--red)} .mono{font-family:"DejaVu Sans Mono",monospace}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="38.0" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="38.0" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="38.0" data-track-index="1"><div id="badge">THE CODING MECHANIC</div></div>
+<div class="clip" data-start="0" data-duration="38.0" data-track-index="2">
+<div id="cmd"><span>items[<b class="ix" id="ix">1</b>]</span></div>
+<div id="cam">
+ <div class="br" id="bl" style="left:40px">[</div><div class="br" id="brr" style="left:880px">]</div>
+ <div id="row"><div class="w" id="w0"><div class="num">0</div><div class="lk"><div class="it" id="i0">bag</div><div class="door" id="d0"></div></div><div class="ring" id="r0"></div></div><div class="w" id="w1"><div class="num">1</div><div class="lk"><div class="it" id="i1">pen</div><div class="door" id="d1"></div></div><div class="ring" id="r1"></div></div><div class="w" id="w2"><div class="num">2</div><div class="lk"><div class="it" id="i2">cap</div><div class="door" id="d2"></div></div><div class="ring" id="r2"></div></div></div>
+</div>
+<div id="cur"></div>
+<div class="cap" id="c1" style="top:300px">You need the <span class="y">PEN</span>.</div>
+<div class="cap" id="c2" style="font-size:150px;top:1290px"><span class="y">PEN.</span></div>
+<div class="cap" id="c3">Counting starts at <span class="y">0</span>.</div>
+<div class="cap" id="c4" style="font-family:'DejaVu Sans Mono',monospace"></div>
+<div class="cap" id="c6">Let's see…</div><div class="cap" id="c5">What does <span class="mono y">items[2]</span> give?</div>
+<div id="hand"><div class="f"></div><div class="p"></div><div class="s"></div></div>
+</div></div>
+<script>
+const tl=gsap.timeline({paused:true}); const S=[0.5, 4.6, 8.6, 11.6, 17.2, 20.6, 24.2, 30.2]; const TOT=38.0;
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.4},t); if(d) tl.to(id,{opacity:0,duration:.3},d);};
+const X=[242,540,838]; const curx=x=>x-30-206;
+// 0-4 slow introduction: lockers, then the items, then a hand reaching for the pen
+tl.fromTo(".w",{opacity:0,y:40},{opacity:1,y:0,duration:.6,stagger:.25},0);
+tl.fromTo(".it",{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.3},0.8);
+show("#c1",S[0],S[1]-0.3);
+tl.fromTo("#hand",{x:250,y:350},{x:-280,y:-380,duration:1.6,ease:"power2.out"},1.6);
+tl.to("#r1",{opacity:1,duration:.3},2.9);
+// 4-8 the command; let the viewer read it; numbers appear
+tl.to("#r1",{opacity:0,duration:.3},S[1]-0.2);
+tl.to("#hand",{x:300,y:450,duration:.7,ease:"power2.in"},S[1]-0.2);
+tl.fromTo("#cmd",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.5,ease:"back.out(1.6)"},S[1]);
+tl.to(".door",{scaleX:1,duration:.5,stagger:.15},S[1]+1.2);
+tl.to(".num",{opacity:1,duration:.4,stagger:.5},S[1]+2.2);
+// 8-13 'let's see': the cursor travels deliberately, a pause, then locker 1 opens
+show("#c6",S[2],S[3]-0.2);
+tl.to("#cur",{opacity:1,duration:.3},S[2]);
+tl.fromTo("#cur",{x:curx(X[0])},{x:curx(X[1]),duration:1.6,ease:"power1.inOut"},S[2]+0.3);
+tl.to("#w1",{y:-16,duration:.35,ease:"back.out(2)"},S[2]+2.0);
+tl.to("#cam",{scale:1.05,duration:S[3]-(S[2]+2.0),ease:"none"},S[2]+2.0);
+tl.to("#d1",{scaleX:.04,duration:.5},S[3]-0.3);
+tl.to("#i1",{y:-170,scale:1.2,duration:.6,ease:"back.out(2)"},S[3]);
+tl.to("#r1",{opacity:1,duration:.3},S[3]);
+// 13-17 hold the reveal
+show("#c2",S[3],S[4]-0.3);
+// 17-24 the lockers slowly become a list
+tl.to("#cam",{scale:1,duration:.6},S[4]);
+tl.to("#i1",{y:0,scale:1,duration:.5},S[4]); tl.to("#r1",{opacity:0,duration:.3},S[4]); tl.to("#cur",{opacity:0,duration:.3},S[4]);
+tl.to("#w1",{y:0,duration:.3},S[4]);
+tl.to(".door",{scaleX:.04,duration:.5},S[4]+0.2);
+tl.to("#row",{top:900,height:180,left:190,width:700,duration:2.0,ease:"power2.inOut"},S[4]+0.6);
+tl.to(".lk",{backgroundColor:"rgba(4,10,22,.9)",borderColor:"#2EC5FF",duration:2.0},S[4]+0.6);
+tl.to(".it",{bottom:40,fontSize:46,duration:2.0},S[4]+0.6);
+tl.to("#bl,#brr",{opacity:1,duration:.6},S[4]+2.2);
+show("#c3",S[5],S[6]-0.3);
+tl.to(".num",{scale:1.25,duration:.3,yoyo:true,repeat:1,stagger:.3},S[5]+1.0);
+// 24-30 zero bag, one pen, two cap, in time with the voice
+const at=[S[6]+0.05,S[6]+2.05,S[6]+4.05]; const m=["items[0] → bag","items[1] → pen","items[2] → cap"];
+[0,1,2].forEach(k=>{tl.call(()=>{document.getElementById("c4").innerHTML=m[k].replace(/(items\[\d\])/,'<span class="y">$1</span>')},null,at[k]);
+ tl.fromTo("#c4",{opacity:0},{opacity:1,duration:.3},at[k]); tl.to("#c4",{opacity:0,duration:.2},at[k]+1.75);
+ tl.to("#r"+k,{opacity:1,duration:.3},at[k]); tl.to("#r"+k,{opacity:0,duration:.2},at[k]+1.75);});
+// 30-38 the quiz: back to the opening lockers, then real thinking time
+tl.to("#bl,#brr",{opacity:0,duration:.4},S[7]-0.4);
+tl.call(()=>{document.getElementById("ix").textContent="2"},null,S[7]);
+tl.fromTo("#cmd",{scale:1.12},{scale:1,duration:.4},S[7]);
+tl.to("#row",{top:560,height:600,left:110,width:860,duration:1.2,ease:"power2.inOut"},S[7]);
+tl.to(".lk",{backgroundColor:"#5f7f9f",borderColor:"#3d5672",duration:1.2},S[7]);
+tl.to(".it",{bottom:80,fontSize:56,duration:1.2},S[7]);
+tl.to(".door",{scaleX:1,duration:.5,stagger:.12},S[7]+1.4);
+show("#c5",S[7]+0.3,null);
+tl.to("#w2",{y:-10,duration:.6,yoyo:true,repeat:3,ease:"sine.inOut"},33.6);
+window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>

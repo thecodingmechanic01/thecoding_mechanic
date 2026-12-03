@@ -1696,5 +1696,1942 @@
    "permalink": "https://www.instagram.com/reel/DgHWqzUmoEX/",
    "youtube_id": "rFHgIIsgX9Y"
   }
+ },
+ {
+  "id": 27,
+  "slug": "why-functions",
+  "title": "Why do we need functions?",
+  "keywords": [
+   "functions explained",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "A function is a set of steps you write once and use whenever you need. Fix it once and every use is fixed.",
+   "payoff": "Write once. Use it whenever you need.",
+   "archetype": "mistake",
+   "ending": "contrast",
+   "question_kind": "no guess question: an everyday problem first (copying tea steps five times with the same mistake), then the answer",
+   "curiosity_gap": "Five copies of the same steps, all with the same mistake. There must be a better way.",
+   "viewer_wants": "To see the better way, and why it fixes the mistake.",
+   "answered_in_video": "Yes: one recipe card, then a function in code, then fixing the card once.",
+   "works_standalone": "Yes: everyone has made tea or followed a recipe; no code knowledge needed.",
+   "silent_first_frame": "Yes: 'WHY DO WE NEED FUNCTIONS?' and a tea recipe card, then four more copies, each with 'Add salt' marked wrong.",
+   "hooks": [
+    {
+     "line": "Imagine making tea for five friends. You write the same steps out five times, and every copy has the same mistake.",
+     "archetype": "mistake",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 5,
+      "visual": 5,
+      "relevance": 5
+     },
+     "chosen": true
+    },
+    {
+     "line": "Why do programmers never write the same steps twice?",
+     "archetype": "mystery",
+     "scores": {
+      "stop": 4,
+      "curiosity": 4,
+      "clarity": 4,
+      "visual": 2,
+      "relevance": 4
+     }
+    },
+    {
+     "line": "You follow one recipe card every time you cook. Code does exactly the same.",
+     "archetype": "real-world",
+     "scores": {
+      "stop": 3,
+      "curiosity": 3,
+      "clarity": 5,
+      "visual": 4,
+      "relevance": 4
+     }
+    }
+   ],
+   "analogy": "One recipe card: you write the recipe once and cook from the same card whenever you want.",
+   "analogy_maps": "the recipe card = the function; the title on the card = the function's name; the steps on the card = the steps inside the function; making a cup from the card = running the function by its name; fixing the card once = fixing the function once",
+   "application": "Said in the caption, not the reel (cut for length, 25 Nov): the send button in a chat app runs one send function every time you tap it.",
+   "extra_layer": "Second layer: fix the steps in one place and every use is fixed (the salt mistake). Also: writing a function doesn't run it; you run it by its name with two round brackets.",
+   "words_explained": "function, def (short for define), the name (and why a little line joins two words), the pushed-in step, print, the name with two round brackets (run it now)",
+   "user_note": "25 Nov: the user's simplified outline: everyday copying problem, recipe card, introduce the word function, a tiny say_hello example with every part explained, then without vs with functions. Viewers are complete beginners; explain every coding word.",
+   "scenes_plan": "card: tea steps copied 5 times, same mistake → card: one recipe card, five cups → statement: what a function is → code: def, name, the step inside, explained line by line → run: three uses, Hello three times → card: fix the card once, every cup fixed → compare: without vs with a function"
+  },
+  "scenes": [
+   {
+    "type": "card",
+    "open": true,
+    "real_life": true,
+    "kicker": "WHY DO WE NEED {c:FUNCTIONS}?",
+    "title": "Make tea",
+    "lines": [
+     "1. Boil water",
+     "2. Add tea leaves",
+     "3. Add salt"
+    ],
+    "wrong": 2,
+    "vo": "Imagine writing the same tea steps for five friends.",
+    "beats": [
+     {
+      "copies": 5,
+      "vo": "Five copies."
+     },
+     {
+      "wrong_on": true,
+      "note": "Same mistake. {o:Five} places to fix.",
+      "vo": "And every copy has the same mistake. [pause] Salt, instead of sugar!"
+     }
+    ]
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: ONE RECIPE CARD",
+    "title": "Make tea",
+    "lines": [
+     "1. Boil water",
+     "2. Add tea leaves",
+     "3. Add sugar"
+    ],
+    "vo": "Now imagine one recipe card instead.",
+    "beats": [
+     {
+      "uses": 5,
+      "note": "Write it {o:once}. Use it {c:any time}.",
+      "vo": "You write it once, and use it whenever someone wants tea."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "A {c:FUNCTION}",
+     "is steps you write {o:once}",
+     "and use {o:any time}"
+    ],
+    "sub": "Like the recipe card",
+    "vo": "That's exactly what a function is. [pause] Steps you write once, and use whenever you need them."
+   },
+   {
+    "type": "code",
+    "label": "making a function",
+    "instant": true,
+    "lines": [
+     "def say_hello():",
+     "    print(\"Hello!\")"
+    ],
+    "active": [],
+    "note": "A tiny function",
+    "vo": "The word def, short for define, means: we're making a function.",
+    "beats": [
+     {
+      "lines": [
+       0
+      ],
+      "text": "{c:say_hello} = its name",
+      "vo": "Say hello is its name. [pause] Names can't have spaces, so a little line joins the words."
+     },
+     {
+      "lines": [
+       1
+      ],
+      "text": "pushed in = the step inside",
+      "vo": "Pushed in underneath is the step inside. [pause] The word print shows Hello on the screen."
+     }
+    ],
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = we're making a function"
+    }
+   },
+   {
+    "type": "run",
+    "label": "using it",
+    "run_after_vo": true,
+    "lines": [
+     "def say_hello():",
+     "    print(\"Hello!\")",
+     "",
+     "say_hello()",
+     "say_hello()",
+     "say_hello()"
+    ],
+    "active": [
+     3,
+     4,
+     5
+    ],
+    "output": [
+     "Hello!",
+     "Hello!",
+     "Hello!"
+    ],
+    "out_gap": 0.8,
+    "rows": 3,
+    "vo": "Writing it doesn't run it yet. [pause] To run it, write its name with two round brackets. Here, three times.",
+    "vo_answer": "Hello, three times. Written once, used three times.",
+    "note": "Written {o:once}. Used {c:3} times."
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:FIX IT ONCE}",
+    "title": "Make tea",
+    "lines": [
+     "1. Boil water",
+     "2. Add tea leaves",
+     "3. Add salt"
+    ],
+    "wrong": 2,
+    "fix_to": "3. Add sugar",
+    "uses": 5,
+    "vo": "And the salt mistake?",
+    "beats": [
+     {
+      "fixed": true,
+      "vo": "Fix the card once, and every cup is right."
+     },
+     {
+      "note": "Fix the function {o:once}. Every use is fixed.",
+      "vo": "Functions work the same way."
+     }
+    ],
+    "wrong_on": true
+   },
+   {
+    "type": "compare",
+    "kicker": "WITHOUT vs WITH A FUNCTION",
+    "left": {
+     "head": "WITHOUT",
+     "body": "write it 5 times",
+     "color": "o"
+    },
+    "right": {
+     "head": "WITH",
+     "body": "write it once",
+     "color": "c"
+    },
+    "sub": "Write once. Use any time.",
+    "vo": "Without functions, the same steps, again and again. [pause] With a function, write them once, and use them whenever you need. [pause] That's the power of functions."
+   }
+  ],
+  "caption": "Imagine writing the same tea recipe five times, with the same mistake in every copy. ☕\n\nFunctions explained simply, for anyone starting to learn to code:\n→ a function is a set of steps you write once\n→ you use it whenever you need, by its name\n→ fix it in one place, and every use is fixed\n→ every time you tap send in a chat app, one send function runs\n\nQuick check: if we write say_hello() five times, how many times does Hello show? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-25",
+   "media_id": "18121086613798110",
+   "time_utc": "2026-11-25T06:46:53Z",
+   "slot": "reel 12:47 IST (posted 12:16 IST, 30 min early, on the user's go-ahead after review)",
+   "permalink": "https://www.instagram.com/reel/DgJ6yfFh5Ey/",
+   "youtube_id": "unmIKb7GAw8"
+  }
+ },
+ {
+  "id": 28,
+  "slug": "parameters-arguments",
+  "title": "Parameters and arguments",
+  "keywords": [
+   "parameters and arguments",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "A function can take information. The parameter is the empty box in the function; the argument is what you put in that box when you use it.",
+   "payoff": "Parameter = the empty box. Argument = what you put in it.",
+   "beginner_assumptions": "Has never coded. Saw EP27 maybe (a function = steps you write once and use by name), but every word is re-explained: def, the name, round brackets, print.",
+   "archetype": "real-world",
+   "ending": "series",
+   "question_kind": "no guess question: an everyday problem first (a coffee machine that only makes one size)",
+   "curiosity_gap": "The machine makes small, small, small. You want large. How do you tell it?",
+   "viewer_wants": "To see how you tell the machine (and the function) what you want.",
+   "answered_in_video": "Yes: the order form's empty size box, then the same idea in code.",
+   "works_standalone": "Yes: everyone has ordered a coffee or a drink in a size.",
+   "silent_first_frame": "Yes: 'PARAMETERS & ARGUMENTS' and a coffee machine card with small cups popping out one after another.",
+   "hooks": [
+    {
+     "line": "This coffee machine makes the same small coffee every time. But you wanted a large one.",
+     "archetype": "real-world",
+     "scores": {
+      "movement": 5,
+      "relatability": 5,
+      "curiosity": 4,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "A coffee machine card; small cups pop out one by one from frame one",
+     "curiosity": "How do you tell it what size you want?",
+     "link": "the machine is a function with no way to take information"
+    },
+    {
+     "line": "Same order form, five different coffees. How?",
+     "archetype": "comparison",
+     "scores": {
+      "movement": 4,
+      "relatability": 4,
+      "curiosity": 4,
+      "clarity": 4,
+      "relevance": 5
+     },
+     "first_frame": "An order form; cups of different sizes appear",
+     "curiosity": "Why does one form give different coffees?",
+     "link": "one function, different arguments"
+    },
+    {
+     "line": "Parameter and argument: most beginners think they're the same word.",
+     "archetype": "myth-busting",
+     "scores": {
+      "movement": 2,
+      "relatability": 2,
+      "curiosity": 3,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Two words side by side",
+     "curiosity": "What's the difference?",
+     "link": "names the concept, but jargon first and nothing moves"
+    }
+   ],
+   "hook_choice": "Highest score (24/25): it moves from frame one, everyone knows ordering a size, and it leads straight to the order form.",
+   "analogy": "A coffee order form with an empty box called size: you write large in it and get a large coffee; the next person writes small.",
+   "analogy_maps": "the order form = the function; the empty size box = the parameter (size); what you write in it (Small, Large) = the argument; the coffee you get = what the function does with it",
+   "application": "Any app that does the same job with different details uses this: one 'order' function, a different size or drink each time (shown with the coffee).",
+   "extra_layer": "Second layer: one function, different arguments, different results (Small then Large). The empty-box error was cut on 26 Nov to make room.",
+   "code_review": "def make_coffee(size): / print(size) / make_coffee(\"Small\") / make_coffee(\"Large\") prints Small then Large. Checked by running it. No other concepts: one parameter, print, text in quotes (explained as 'the word in quotes').",
+   "experiment": "14-day experiment day 1: motion from frame one (cups popping out), analogy by about 8 s, about 60 s, series ending pointing to return values.",
+   "scenes_plan": "form: machine making small x3, you wanted large → form: order form, size box filled Large then Small → statement: box = parameter, what you write = argument → code: def, name, size (the box), print → run: two uses, Small and Large → form: empty box = error → compare recap + next episode",
+   "user_note": "26 Nov: first render felt rushed; a slower voice and longer gaps both sounded unnatural. Fixed by saying less: normal voice and gaps, shorter lines, the empty-box mistake scene cut."
+  },
+  "scenes": [
+   {
+    "type": "form",
+    "open": true,
+    "real_life": true,
+    "kicker": "{c:PARAMETERS} & {o:ARGUMENTS}",
+    "title": "Coffee machine",
+    "lines": [
+     "One button: COFFEE"
+    ],
+    "uses": 3,
+    "labels": [
+     "Small",
+     "Small",
+     "Small"
+    ],
+    "vo": "This coffee machine only makes small coffee.",
+    "beats": [
+     {
+      "note": "No way to ask for {o:large}.",
+      "vo": "But you wanted a large one."
+     }
+    ]
+   },
+   {
+    "type": "form",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: AN ORDER FORM",
+    "title": "Order form",
+    "lines": [],
+    "field": "Size:",
+    "vo": "A coffee shop uses an order form, with a box for the size.",
+    "beats": [
+     {
+      "fill": "Large",
+      "uses": 1,
+      "labels": [
+       "Large"
+      ],
+      "vo": "Write large, you get a large."
+     },
+     {
+      "fill": "Small",
+      "uses": 2,
+      "labels": [
+       "Large",
+       "Small"
+      ],
+      "note": "Same form. {o:Different} coffee.",
+      "vo": "Write small, you get a small."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "Empty box = {c:PARAMETER}",
+     "What you put in = {o:ARGUMENT}"
+    ],
+    "sub": "Functions work like the order form",
+    "vo": "Functions work the same way. The empty box is called a parameter. What you put in it is called an argument."
+   },
+   {
+    "type": "code",
+    "label": "the order form",
+    "instant": true,
+    "lines": [
+     "def make_coffee(size):",
+     "    print(size)"
+    ],
+    "active": [],
+    "vo": "The word def means we're making a function, called make coffee.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       0
+      ],
+      "text": "{c:size} = the empty box (parameter)",
+      "vo": "Size, in the round brackets, is the empty box."
+     },
+     {
+      "lines": [
+       1
+      ],
+      "text": "{c:print} shows what's in the box",
+      "vo": "And print shows what's in the box."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "placing orders",
+    "run_after_vo": true,
+    "lines": [
+     "def make_coffee(size):",
+     "    print(size)",
+     "",
+     "make_coffee(\"Small\")",
+     "make_coffee(\"Large\")"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "output": [
+     "Small",
+     "Large"
+    ],
+    "out_gap": 0.9,
+    "rows": 2,
+    "vo": "Now we use it. The word in quotes goes into the box: small, then large. Those are the arguments.",
+    "vo_answer": "Same function, different coffee.",
+    "note": "Same function. Different {o:arguments}."
+   },
+   {
+    "type": "compare",
+    "kicker": "PARAMETER vs ARGUMENT",
+    "left": {
+     "head": "PARAMETER",
+     "body": "the empty box",
+     "color": "c"
+    },
+    "right": {
+     "head": "ARGUMENT",
+     "body": "what you put in",
+     "color": "o"
+    },
+    "sub": "Next: a function gives an answer {c:back}",
+    "vo": "The parameter is the empty box. The argument is what you put in it. Next, how a function gives an answer back."
+   }
+  ],
+  "caption": "This coffee machine only makes small. You wanted a large. ☕\n\nParameters and arguments, explained simply, for anyone starting to learn to code:\n→ a parameter is the empty box in a function, like the size box on an order form\n→ an argument is what you put in that box when you use the function\n→ same function, different arguments, different result\n\nQuick check: if we write make_coffee(\"Medium\"), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-26",
+   "media_id": "18426600421155635",
+   "time_utc": "2026-11-26T07:58:48Z",
+   "slot": "reel 12:47 IST (posted 1:28 pm IST, 41 min late: three re-renders for pacing, on the user's go-ahead)",
+   "permalink": "https://www.instagram.com/reel/DgMn0n3B56W/",
+   "youtube_id": "tnAZvtSNjG8"
+  }
+ },
+ {
+  "id": 29,
+  "slug": "return-values",
+  "title": "Return: giving an answer back",
+  "keywords": [
+   "return in functions",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "The word return hands a function's answer back to you, so you can use it. Print only shows it on the screen.",
+   "payoff": "return hands it back. print only shows it.",
+   "beginner_assumptions": "Has never coded. A function = steps you write once and use by name; the round brackets hold the empty boxes (parameters). Both re-explained in a few words. A box with a name (total) holds a value.",
+   "archetype": "surprise",
+   "ending": "contrast",
+   "question_kind": "no guess question: an everyday surprise (the screen says cola, nothing comes out)",
+   "curiosity_gap": "The machine says cola, but your hand is empty. What went wrong?",
+   "viewer_wants": "To see the difference between showing something and handing it over.",
+   "answered_in_video": "Yes: the working machine hands the drink over, then return vs print in code.",
+   "works_standalone": "Yes: everyone has used a vending machine.",
+   "silent_first_frame": "Yes: 'RETURN: GIVING AN ANSWER BACK', a vending machine card whose screen says COLA, and an empty spot underneath.",
+   "hooks": [
+    {
+     "line": "You press cola. The screen says cola. But nothing comes out.",
+     "archetype": "surprise",
+     "scores": {
+      "movement": 4,
+      "relatability": 5,
+      "curiosity": 5,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "Vending machine card, screen line reading COLA, empty space below",
+     "curiosity": "Where's the drink?",
+     "link": "showing (print) is not handing over (return)"
+    },
+    {
+     "line": "Showing an answer and handing it over are not the same thing.",
+     "archetype": "comparison",
+     "scores": {
+      "movement": 2,
+      "relatability": 3,
+      "curiosity": 3,
+      "clarity": 4,
+      "relevance": 5
+     },
+     "first_frame": "Two cards side by side",
+     "curiosity": "What's the difference?",
+     "link": "return vs print, but abstract and static"
+    },
+    {
+     "line": "This function did the math. So why can't we use the answer?",
+     "archetype": "mystery",
+     "scores": {
+      "movement": 3,
+      "relatability": 2,
+      "curiosity": 4,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Code that prints a sum",
+     "curiosity": "Why can't we use it?",
+     "link": "direct, but code a beginner hasn't seen yet"
+    }
+   ],
+   "hook_choice": "24/25: everyone knows a vending machine, the empty hand is a clear surprise, and it maps exactly onto print vs return.",
+   "analogy": "A vending machine: the screen showing COLA only shows it; the drink coming out into your hand is what you can actually use.",
+   "analogy_maps": "the machine = the function; the screen showing COLA = print (shows, nothing in your hand); the drink handed out = return (the answer comes back to you); drinking or sharing it = using the returned value",
+   "application": "Apps use returned answers all the time: a price is worked out and handed back, then added to the total (shown as doubling the answer).",
+   "extra_layer": "The common mix-up: print and return look alike, but print only shows the answer; return hands it back so you can keep using it.",
+   "code_review": "def add(a, b): / return a + b / total = add(2, 3) / print(total * 2) prints 10. Checked by running it. New words: return, a box called total (= puts a value in a box, taught in EP21, re-explained), times two.",
+   "experiment": "Day 2: motion from frame one, analogy by about 8 s, planned for about 60 s with few words (26 Nov pacing rule).",
+   "scenes_plan": "card: screen says COLA, nothing comes out → card: working machine hands the drink → statement: return vs print → code: add, a and b, return → run: total = add(2, 3), use it, 10 → compare recap + next",
+   "user_note": "27 Nov: the user found the voice robotic. Same voice and speed; the script rewritten to flow (connected sentences, contractions) with fewer separate clips joined together."
+  },
+  "scenes": [
+   {
+    "type": "card",
+    "open": true,
+    "real_life": true,
+    "kicker": "{c:RETURN}: GIVING AN ANSWER BACK",
+    "title": "Vending machine",
+    "lines": [
+     "Screen: ..."
+    ],
+    "vo": "You press the button for a cola, and the screen says cola.",
+    "beats": [
+     {
+      "note": "Nothing in your {o:hand}.",
+      "vo": "But nothing comes out. And you can't drink a screen!"
+     }
+    ],
+    "shake": 1.5,
+    "press": {
+     "at": 1.8,
+     "button": "COLA",
+     "after": [
+      "Screen: COLA"
+     ]
+    }
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: THE DRINK COMES OUT",
+    "title": "Vending machine",
+    "lines": [
+     "Screen: COLA"
+    ],
+    "vo": "A working machine does something different. It hands you the drink, and now it's yours, to drink or to share.",
+    "beats": [],
+    "uses": 1,
+    "labels": [
+     "Cola"
+    ],
+    "note0": "Now it's in your {c:hand}."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "{c:return} = hand it back",
+     "{o:print} = only show it"
+    ],
+    "sub": "The drink vs the screen",
+    "vo": "Code works the same way. When a function uses the word return, it hands the answer back to you. The word print just shows it on the screen."
+   },
+   {
+    "type": "code",
+    "label": "a function that adds",
+    "instant": true,
+    "lines": [
+     "def add(a, b):",
+     "    return a + b"
+    ],
+    "active": [],
+    "vo": "Here's a small function called add. The word def just means we're making a function.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       1
+      ],
+      "text": "{o:return} hands back {c:a + b}",
+      "vo": "It has two empty boxes, a and b, and it hands back a plus b."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "using the answer",
+    "run_after_vo": true,
+    "lines": [
+     "def add(a, b):",
+     "    return a + b",
+     "",
+     "total = add(2, 3)",
+     "print(total * 2)"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "output": [
+     "10"
+    ],
+    "out_gap": 0.9,
+    "rows": 1,
+    "vo": "Now we use it. The answer comes back, so we can keep it in a box called total, and then double it.",
+    "vo_answer": "Two plus three is five, and doubled, that's ten.",
+    "note": "Handed back, so we can {c:use} it."
+   },
+   {
+    "type": "compare",
+    "kicker": "RETURN vs PRINT",
+    "left": {
+     "head": "RETURN",
+     "body": "hands it back",
+     "color": "c"
+    },
+    "right": {
+     "head": "PRINT",
+     "body": "only shows it",
+     "color": "o"
+    },
+    "sub": "Next: functions that give {o:nothing} back",
+    "vo": "So, return hands the answer back, and you can use it. Print only shows it. Next time, we'll look at functions that give nothing back at all."
+   }
+  ],
+  "caption": "You press cola. The screen says cola. Nothing comes out. 🥤\n\nReturn in functions, explained simply, for anyone starting to learn to code:\n→ return hands the answer back to you, like the drink coming out\n→ print only shows it, like the machine's screen\n→ an answer you get back, you can keep using\n\nQuick check: if we change it to add(4, 1), what shows on the screen? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-27",
+   "media_id": "18145091788628118",
+   "time_utc": "2026-11-27T08:54:42Z",
+   "slot": "reel 12:47 IST (posted 2:24 pm IST, 97 min late: the scheduled post was delayed by a worker restart)",
+   "permalink": "https://www.instagram.com/reel/DgPTAgXNPGI/",
+   "youtube_id": "5EX_lVozlpQ"
+  }
+ },
+ {
+  "id": 30,
+  "slug": "no-return",
+  "title": "Functions that give nothing back",
+  "keywords": [
+   "functions without return",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Functions",
+   "objective": "Some functions just do a job and hand nothing back. If you try to keep their answer, you get None, code's word for nothing.",
+   "payoff": "No return? It does the job, and gives back None.",
+   "beginner_assumptions": "Has never coded. def, the empty box (parameter), print and return are each re-explained in a few words.",
+   "archetype": "visual-transformation",
+   "ending": "takeaway",
+   "question_kind": "no guess question: an everyday action first (a hand flips a light switch, the room lights up)",
+   "curiosity_gap": "The light came on. But did the switch give you anything?",
+   "viewer_wants": "To see what a function gives back when it only does a job.",
+   "answered_in_video": "Yes: the switch does a job and hands nothing back; in code that nothing is called None.",
+   "works_standalone": "Yes: everyone has flipped a light switch.",
+   "silent_first_frame": "Yes: only the topic line at the top; a big dark bulb marked OFF, a switch, and a hand already moving toward it (no text card).",
+   "hooks": [
+    {
+     "line": "You flip the light switch, and the room lights up. But the switch hands you nothing.",
+     "archetype": "visual-transformation",
+     "scores": {
+      "movement": 5,
+      "relatability": 5,
+      "curiosity": 4,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "A light switch card, 'Room: dark', a hand moving in to press ON",
+     "curiosity": "What does the switch give back?",
+     "link": "a function that does a job and returns nothing"
+    },
+    {
+     "line": "This code ran perfectly. So why does the box say None?",
+     "archetype": "mystery",
+     "scores": {
+      "movement": 3,
+      "relatability": 2,
+      "curiosity": 5,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Code that prints None",
+     "curiosity": "What is None?",
+     "link": "direct, but shows code before anything is taught"
+    },
+    {
+     "line": "Some jobs give you something back. Some don't.",
+     "archetype": "comparison",
+     "scores": {
+      "movement": 2,
+      "relatability": 4,
+      "curiosity": 3,
+      "clarity": 4,
+      "relevance": 4
+     },
+     "first_frame": "Two cards side by side",
+     "curiosity": "Which is which?",
+     "link": "right idea, but static and vague"
+    }
+   ],
+   "hook_choice": "24/25: something happens in the first second (the hand flips the switch), everyone knows a light switch, and it shows a job done with nothing handed back.",
+   "analogy": "A light switch: you flip it, the job gets done (the room lights up), but nothing comes back into your hand.",
+   "analogy_maps": "the switch = the function; flipping it = using the function; the room lighting up = the job it does (the greeting shown); nothing in your hand = no return; an empty hand = None",
+   "application": "Lots of everyday app actions are jobs, not answers: showing a message, saving a photo, playing a sound (said with the greeting example).",
+   "extra_layer": "The common surprise: if you try to keep the answer of a function with no return, the box holds None.",
+   "code_review": "def greet(name): / print(\"Hi\", name) / answer = greet(\"Sam\") / print(answer) prints 'Hi Sam' then 'None'. Checked by running it. New word: None (explained as code's word for nothing).",
+   "experiment": "Day 3: a hand acts in the first second (as EP29), the switch analogy is the opening itself, planned for about 60 s. 28 Nov change: the first frame is a picture, not a text card (one variable vs EP29).",
+   "scenes_plan": "form: hand flips the switch, room bright, nothing in hand → card: a cashier hands change vs a switch does a job → statement: some functions just do a job → code: def, name, print, no return → run: answer = greet, Hi Sam then None → compare recap"
+  },
+  "scenes": [
+   {
+    "type": "form",
+    "open": true,
+    "real_life": true,
+    "kicker": "FUNCTIONS THAT GIVE {o:NOTHING} BACK",
+    "title": "Light switch",
+    "lines": [
+     "Room: dark"
+    ],
+    "press": {
+     "at": 1.0,
+     "button": "ON",
+     "after": [
+      "Room: bright"
+     ]
+    },
+    "vo": "You flip the light switch, and the room lights up.",
+    "beats": [
+     {
+      "note": "Job done. Nothing in your {o:hand}.",
+      "vo": "The job is done. But the switch doesn't hand you anything."
+     }
+    ],
+    "bulb": true
+   },
+   {
+    "type": "card",
+    "real_life": true,
+    "kicker": "{o:REAL LIFE}: TWO KINDS OF JOBS",
+    "title": "Two kinds of jobs",
+    "lines": [
+     "Cashier: hands you change",
+     "Light switch: just does it"
+    ],
+    "vo": "Some jobs hand you something back, like a cashier giving you your change. Others just get done, like the light switch."
+   },
+   {
+    "type": "statement",
+    "title": [
+     "Some functions",
+     "just {c:do a job}",
+     "and give {o:nothing} back"
+    ],
+    "sub": "Like the light switch",
+    "vo": "Functions are the same. Some just do a job, like showing a message, and hand nothing back."
+   },
+   {
+    "type": "code",
+    "label": "a function that greets",
+    "instant": true,
+    "lines": [
+     "def greet(name):",
+     "    print(\"Hi\", name)"
+    ],
+    "active": [],
+    "vo": "The word def means we're making a function. This one is called greet.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       0
+      ],
+      "text": "{c:name} = an empty box",
+      "vo": "Name is an empty box, filled in when we use it."
+     },
+     {
+      "lines": [
+       1
+      ],
+      "text": "no {o:return}: it just does the job",
+      "vo": "Inside, print shows a greeting. There's no return, so nothing comes back."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "keeping the answer?",
+    "run_after_vo": true,
+    "lines": [
+     "def greet(name):",
+     "    print(\"Hi\", name)",
+     "",
+     "answer = greet(\"Sam\")",
+     "print(answer)"
+    ],
+    "active": [
+     3,
+     4
+    ],
+    "output": [
+     "Hi Sam",
+     "None"
+    ],
+    "out_gap": 1.0,
+    "rows": 2,
+    "vo": "Now let's use it, and try to keep its answer in a box called answer.",
+    "vo_answer": "It says hi to Sam. But the box holds None, which is code's word for nothing.",
+    "note": "{o:None} = nothing came back"
+   },
+   {
+    "type": "compare",
+    "kicker": "WITH vs WITHOUT RETURN",
+    "left": {
+     "head": "RETURN",
+     "body": "hands an answer",
+     "color": "c"
+    },
+    "right": {
+     "head": "NO RETURN",
+     "body": "just does a job",
+     "color": "o"
+    },
+    "sub": "No return? You get {o:None}.",
+    "vo": "So, with return, a function hands you an answer. Without it, it just does its job, and gives back None."
+   }
+  ],
+  "caption": "You flip the switch. The room lights up. But the switch hands you nothing. 💡\n\nFunctions without return, explained simply, for anyone starting to learn to code:\n→ some functions just do a job, like showing a message\n→ with no return, nothing comes back\n→ try to keep the answer, and you get None: code's word for nothing\n\nQuick check: what would print(greet(\"Ana\")) show? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-28",
+   "media_id": "18039544376903736",
+   "time_utc": "2026-11-28T09:04:30Z",
+   "slot": "reel 12:47 IST (posted 2:34 pm IST on the user's go-ahead, after the 24 h gap from EP29)",
+   "permalink": "https://www.instagram.com/reel/DgR47KIhpgy/",
+   "youtube_id": "HSdZLR7rEew"
+  }
+ },
+ {
+  "id": 31,
+  "slug": "local-scope",
+  "title": "Local variables: wiped when the function ends",
+  "keywords": [
+   "local variables",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Scope",
+   "objective": "A box (variable) made inside a function only exists while the function runs. Outside, the computer says it doesn't exist.",
+   "payoff": "Made inside a function? It only lives inside.",
+   "beginner_assumptions": "Has never coded. A box with a name holds a value (a variable); def makes a function; print shows something; return hands something back. Each re-explained in a few words.",
+   "archetype": "mystery",
+   "ending": "application",
+   "question_kind": "no guess question: an everyday moment first (a meeting ends and the whiteboard is wiped)",
+   "curiosity_gap": "The plan was right there on the board. Where did it go?",
+   "viewer_wants": "To know why a box made inside a function disappears.",
+   "answered_in_video": "Yes: the board is wiped when the meeting ends; in code the box is wiped when the function ends.",
+   "works_standalone": "Yes: everyone has seen a whiteboard wiped after a meeting or a class.",
+   "silent_first_frame": "Yes: 'WHERE DO VARIABLES LIVE?' and a meeting-room board reading 'Plan: 3 boxes'; within a second an eraser starts sweeping it clean.",
+   "hooks": [
+    {
+     "line": "The plan was right there on the board. Then the meeting ended.",
+     "archetype": "mystery",
+     "scores": {
+      "movement": 5,
+      "relatability": 5,
+      "curiosity": 4,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "Meeting-room board with 'Plan: 3 boxes', a hand moving toward END",
+     "curiosity": "What happens to the plan?",
+     "link": "a local variable is wiped when the function ends"
+    },
+    {
+     "line": "This variable exists. Then, one line later, it doesn't.",
+     "archetype": "code-trap",
+     "scores": {
+      "movement": 3,
+      "relatability": 2,
+      "curiosity": 5,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Code ending in an error",
+     "curiosity": "How can it vanish?",
+     "link": "direct, but code before anything is taught"
+    },
+    {
+     "line": "Ever written something on a classroom board and come back to find it gone?",
+     "archetype": "real-world",
+     "scores": {
+      "movement": 2,
+      "relatability": 5,
+      "curiosity": 3,
+      "clarity": 4,
+      "relevance": 4
+     },
+     "first_frame": "A board",
+     "curiosity": "Who wiped it?",
+     "link": "right picture, but a question with nothing happening"
+    }
+   ],
+   "hook_choice": "24/25: something moves from the first frame (the hand heading for END), everyone knows a board being wiped, and it maps exactly onto a local variable.",
+   "analogy": "A meeting-room whiteboard: what you write during the meeting is wiped when the meeting ends, so people outside never see it.",
+   "analogy_maps": "the meeting = the function running; writing the plan on the board = making a box inside the function; the board wiped when the meeting ends = the box disappearing when the function ends; someone outside asking for the plan = using the box outside, which gives an error",
+   "application": "If you need something outside, hand it back with return (EP29), like taking a photo of the board before it's wiped.",
+   "extra_layer": "The common mistake: making a box inside a function and trying to use it outside. The computer says it doesn't exist (a NameError).",
+   "code_review": "def meeting(): / plan = \"3 boxes\" / print(plan) / meeting() / print(plan): prints 3 boxes, then NameError: name 'plan' is not defined. Checked by running it; the error text on screen is the real message, split over two lines.",
+   "experiment": "Day 4. EP30's picture-only first frame didn't lower the skip rate (74.6% vs 70.4%), so this goes back to a card with a hand moving from frame one (as EP29).",
+   "scenes_plan": "card: plan on the board, hand presses END, board wiped → statement: a box made inside is wiped when the function ends → code: def, plan made inside, print → run: works inside, error outside → compare: inside vs outside, keep it with return",
+   "user_note": "29 Nov: the user asked why every reel used the same hand; EP31 now opens on an eraser wiping the board (motion from the analogy itself)."
+  },
+  "scenes": [
+   {
+    "type": "board",
+    "open": true,
+    "real_life": true,
+    "kicker": "WHERE DO {c:VARIABLES} LIVE?",
+    "heading": "MEETING",
+    "text": "Plan: 3 boxes",
+    "boxes": 3,
+    "wipe_at": 4.3,
+    "wipe_dur": 2.4,
+    "vo": "During a meeting, the plan is written on the board.",
+    "beats": [
+     {
+      "note": "Meeting over. Board {o:wiped}.",
+      "vo": "Then the meeting ends, and the board is wiped clean."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "A box made {c:inside} a function",
+     "is wiped when it {o:ends}"
+    ],
+    "sub": "Coders call the box a variable",
+    "vo": "Code works the same way. A box made inside a function only lives while the function runs. When the function ends, the box is gone."
+   },
+   {
+    "type": "code",
+    "label": "a box made inside",
+    "instant": true,
+    "lines": [
+     "def meeting():",
+     "    plan = \"3 boxes\"",
+     "    print(plan)"
+    ],
+    "active": [],
+    "vo": "The word def means we're making a function, called meeting.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{o:def} = making a function"
+    },
+    "beats": [
+     {
+      "lines": [
+       1
+      ],
+      "text": "{c:plan} = a box made inside",
+      "vo": "Inside it, we make a box called plan, and put some words in it."
+     },
+     {
+      "lines": [
+       2
+      ],
+      "text": "inside, we can use it",
+      "vo": "Inside the function, we can use it. Print shows it."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "inside, then outside",
+    "run_after_vo": true,
+    "lines": [
+     "def meeting():",
+     "    plan = \"3 boxes\"",
+     "    print(plan)",
+     "",
+     "meeting()",
+     "print(plan)"
+    ],
+    "active": [
+     4,
+     5
+    ],
+    "output": [
+     "3 boxes",
+     "NameError: name 'plan'",
+     "is not defined"
+    ],
+    "out_gap": 1.0,
+    "rows": 3,
+    "vo": "Now we run the meeting, and then try to use plan outside it.",
+    "vo_answer": "Inside, it shows 3 boxes. Outside, the computer says plan doesn't exist. The box was wiped when the function ended.",
+    "note": "Made inside? Only lives {o:inside}."
+   },
+   {
+    "type": "compare",
+    "kicker": "INSIDE vs OUTSIDE",
+    "left": {
+     "head": "INSIDE",
+     "body": "the box exists",
+     "color": "c"
+    },
+    "right": {
+     "head": "OUTSIDE",
+     "body": "it's gone",
+     "color": "o"
+    },
+    "sub": "Need it outside? Hand it back with {c:return}.",
+    "vo": "So, a box made inside a function only lives inside it. If you need it outside, hand it back with return, like taking a photo of the board before it's wiped."
+   }
+  ],
+  "caption": "The plan was right there on the board. Then the meeting ended. 🧽\n\nLocal variables, explained simply, for anyone starting to learn to code:\n→ a box made inside a function only lives while the function runs\n→ when the function ends, the box is wiped\n→ need it outside? hand it back with return\n\nQuick check: what does the computer say if you use plan outside the function? Comment your answer.\n\n#LearnToCode #Functions #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-29",
+   "media_id": "18362983258222693",
+   "time_utc": "2026-11-29T09:03:36Z",
+   "slot": "reel 12:47 IST (posted 2:33 pm IST on the user's 'post now', 23 h 59 m after EP30)",
+   "permalink": "https://www.instagram.com/reel/DgUdpBGvnTw/",
+   "youtube_id": "Gh9f2zvU37M"
+  }
+ },
+ {
+  "id": 32,
+  "slug": "global-scope",
+  "title": "Global variables: read from anywhere",
+  "keywords": [
+   "global variables",
+   "learn to code"
+  ],
+  "say": {
+   "def": "deff"
+  },
+  "brief": {
+   "cluster": "Scope",
+   "objective": "A box (variable) made outside every function is a global variable: any function can read it.",
+   "payoff": "Made outside every function? Everyone can read it.",
+   "beginner_assumptions": "Has never coded. A named box holds a value; def makes a function; print shows something. Each re-explained in a few words. EP31's idea (a box made inside only lives inside) is recalled in one line, not assumed.",
+   "archetype": "surprise",
+   "ending": "series",
+   "question_kind": "no guess question: an everyday moment first (a note pinned on the office notice board)",
+   "curiosity_gap": "One note on the board, and people in every room can read it. How does code do that?",
+   "viewer_wants": "To see a box that every function can read.",
+   "answered_in_video": "Yes: the notice board, then one box read by two functions.",
+   "works_standalone": "Yes: everyone has seen a notice board at work, school or a building lobby.",
+   "silent_first_frame": "Yes: 'GLOBAL VARIABLES', a cork notice board, and a yellow note already sliding down onto it.",
+   "hooks": [
+    {
+     "line": "One note, pinned once. But people in three different rooms can all read it. How?",
+     "archetype": "surprise",
+     "scores": {
+      "movement": 5,
+      "relatability": 5,
+      "curiosity": 5,
+      "clarity": 5,
+      "relevance": 5
+     },
+     "chosen": true,
+     "first_frame": "Cork board, note sliding in and pinned; three people in different rooms appear linked to it",
+     "curiosity": "How can one note reach every room?",
+     "link": "one global variable read by every function"
+    },
+    {
+     "line": "Yesterday the box vanished. Today, every function can see it. What changed?",
+     "archetype": "mystery",
+     "scores": {
+      "movement": 2,
+      "relatability": 2,
+      "curiosity": 5,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Two code snippets",
+     "curiosity": "What's the difference?",
+     "link": "direct, but needs yesterday's reel"
+    },
+    {
+     "line": "Whiteboard in the meeting room, or notice board in the hallway?",
+     "archetype": "comparison",
+     "scores": {
+      "movement": 3,
+      "relatability": 4,
+      "curiosity": 3,
+      "clarity": 3,
+      "relevance": 5
+     },
+     "first_frame": "Two boards side by side",
+     "curiosity": "Which one lasts?",
+     "link": "good contrast, but reuses EP31's whiteboard"
+    }
+   ],
+   "hook_choice": "25/25: result plus open question in the first sentence (the EP24 pattern from the 30 Nov research).",
+   "analogy": "An office notice board in the hallway: a note pinned there can be read by people in every room.",
+   "analogy_maps": "the hallway notice board = the space outside every function; the note = the global variable; people in the kitchen and at their desks = different functions; reading the note = using the variable inside a function",
+   "application": "Apps keep things everyone needs, like the app's name or the current language, in one place every part can read.",
+   "extra_layer": "The contrast with yesterday: made inside a function, a box only lives inside (local); made outside, it can be read anywhere (global).",
+   "code_review": "office = \"Lunch at 1\" / def kitchen(): print(office) / def desk(): print(office) / kitchen() / desk() prints Lunch at 1 twice. Checked by running it. No changing the global inside a function (that's EP33).",
+   "experiment": "Day 5. Opening motion from the analogy itself (a note sliding onto a notice board); new drawing, not the hand or the whiteboard. 30 Nov test (owner chose option 1): only the opening words change, to a result plus a question; pictures, code and length unchanged.",
+   "scenes_plan": "notice: note pinned, people in three rooms read it → statement: made outside = read anywhere, called a global variable → code: office made outside, def kitchen reads it → run: kitchen and desk both show it → compare: global vs local, next: why too many globals cause bugs"
+  },
+  "scenes": [
+   {
+    "type": "notice",
+    "open": true,
+    "real_life": true,
+    "kicker": "{c:GLOBAL} VARIABLES",
+    "text": "Lunch at 1 pm",
+    "pin_at": 0.9,
+    "readers": [
+     "Kitchen",
+     "Desk",
+     "Meeting room"
+    ],
+    "vo": "One note, pinned once.",
+    "beats": [
+     {
+      "readers": 3,
+      "vo": "But people in three different rooms can all read it. How?"
+     },
+     {
+      "note": "{c:Everyone} can read it.",
+      "vo": "Because it isn't locked in one room. It's out in the hallway, for everyone."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "A box made {c:outside}",
+     "every function",
+     "can be read {o:everywhere}"
+    ],
+    "sub": "Coders call it a global variable",
+    "vo": "Code works the same way. A box made outside every function can be read from anywhere. Coders call it a global variable."
+   },
+   {
+    "type": "code",
+    "label": "one box, outside",
+    "instant": true,
+    "lines": [
+     "office = \"Lunch at 1\"",
+     "",
+     "def kitchen():",
+     "    print(office)"
+    ],
+    "active": [],
+    "vo": "First, we make a box called office, outside any function.",
+    "first": {
+     "lines": [
+      0
+     ],
+     "text": "{c:office} = made outside"
+    },
+    "beats": [
+     {
+      "lines": [
+       2
+      ],
+      "text": "{o:def} = making a function",
+      "vo": "The word def makes a function, called kitchen."
+     },
+     {
+      "lines": [
+       3
+      ],
+      "text": "it can read {c:office}",
+      "vo": "Inside, it can still read office, and print shows it."
+     }
+    ]
+   },
+   {
+    "type": "run",
+    "label": "read from two places",
+    "run_after_vo": true,
+    "lines": [
+     "office = \"Lunch at 1\"",
+     "",
+     "def kitchen():",
+     "    print(office)",
+     "",
+     "def desk():",
+     "    print(office)",
+     "",
+     "kitchen()",
+     "desk()"
+    ],
+    "active": [
+     8,
+     9
+    ],
+    "output": [
+     "Lunch at 1",
+     "Lunch at 1"
+    ],
+    "out_gap": 1.0,
+    "rows": 2,
+    "vo": "Now two functions, kitchen and desk, both read the same box.",
+    "vo_answer": "Both show lunch at one. One box, read from everywhere.",
+    "note": "One box. Read {c:everywhere}."
+   },
+   {
+    "type": "compare",
+    "kicker": "GLOBAL vs LOCAL",
+    "left": {
+     "head": "GLOBAL",
+     "body": "read anywhere",
+     "color": "c"
+    },
+    "right": {
+     "head": "LOCAL",
+     "body": "only inside",
+     "color": "o"
+    },
+    "sub": "Next: why too many globals cause {o:bugs}",
+    "vo": "So, a box made outside can be read anywhere. A box made inside only lives inside. Next, why too many global boxes can cause bugs."
+   }
+  ],
+  "caption": "One note, pinned once. People in three different rooms can all read it. How? 📌\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a box made outside every function can be read from anywhere\n→ that's called a global variable\n→ a box made inside a function only lives inside (a local variable)\n\nQuick check: if we add a third function that prints office, what does it show? Comment your answer.\n\n#LearnToCode #Variables #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-11-30",
+   "media_id": "18456932290125732",
+   "time_utc": "2026-11-30T10:49:50Z",
+   "slot": "reel 12:47 IST (posted 4:19 pm IST on the user's go-ahead; hook test: result plus question)",
+   "permalink": "https://www.instagram.com/reel/DgXNQReJE0b/",
+   "youtube_id": "gickrQNdJhM"
+  }
+ },
+ {
+  "id": 33,
+  "slug": "globals-cause-bugs",
+  "title": "Why global variables cause bugs",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "voice": "elevenlabs bella eleven_v4",
+  "video": "output/ep33_story/ep33.mp4",
+  "page": "content/drafts/stories/ep33_index.html",
+  "caption": "Three roommates. One fridge note. The note says 1 milk left, but the fridge is empty. Who changed it? 🥛\n\nGlobal variables, explained simply, for anyone starting to learn to code:\n→ a global variable is one value every part of your code shares\n→ any function can change it, like anyone can rewrite the fridge note\n→ when the value goes wrong, finding who changed it is hard\n\nQuick check: milk starts at 2. take_milk() takes 1, buy_milk() adds 3. What does print(milk) show? Comment your answer.\n\n#LearnToCode #GlobalVariables #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-12-02",
+   "media_id": "17924278161243435",
+   "time_utc": "2026-12-02T06:43:25Z",
+   "slot": "reel 12:13 pm IST, on the owner's \"post now\"; first owner-scripted, ElevenLabs-voiced story reel",
+   "permalink": "https://www.instagram.com/reel/Dgb79O5NMj4/",
+   "youtube_id": "YelzoJXg6EY"
+  }
+ },
+ {
+  "id": 34,
+  "slug": "lists-indexing",
+  "title": "Lists: why counting starts at 0",
+  "keywords": [
+   "what is a list",
+   "learn to code"
+  ],
+  "caption": "Three lockers. You want the bag, so you ask for locker one. But you get the pen. Why? 🔐\n\nLists, explained simply, for anyone starting to learn to code:\n→ a list keeps many things in order, in numbered spots\n→ the numbering starts at 0, so spot 1 is the second thing\n→ ask for a spot that doesn't exist, and you get an error\n\nNext: how to add a new locker, or take one away.\n\nQuick check: what does lockers[2] give you? Comment your answer.\n\n#LearnToCode #Lists #CodingForBeginners #TechEducation #CodeNewbie",
+  "scenes": [
+   {
+    "type": "stage",
+    "real_life": true,
+    "kicker": "{c:LISTS}: THE NUMBERED LOCKERS",
+    "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n\n#s0cam .lk .num{opacity:0}\n#s0cam .lk .door{transform:scaleX(0.04)}\n",
+    "html": "<div class=\"row\"><div class=\"lk\" id=\"a0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"a2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask1\">Open locker <span class=\"y\">1</span></div>",
+    "vo": "Three lockers. A bag, a pen, and a cap.",
+    "anim": [
+     {
+      "at": 0.2,
+      "sel": "CAM",
+      "to": {
+       "scale": 1.06,
+       "y": -20
+      },
+      "dur": 2.4,
+      "ease": "power1.inOut"
+     },
+     {
+      "at": "b0",
+      "sel": "#a0 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0+1.0",
+      "sel": "#a0 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0+1.0",
+      "sel": "#a0 .door",
+      "to": {
+       "scaleX": 1
+      },
+      "dur": 0.35
+     },
+     {
+      "at": "b0+1.1",
+      "sel": "#a1 .door",
+      "to": {
+       "scaleX": 1
+      },
+      "dur": 0.35
+     },
+     {
+      "at": "b0+1.2",
+      "sel": "#a2 .door",
+      "to": {
+       "scaleX": 1
+      },
+      "dur": 0.35
+     },
+     {
+      "at": "b0+1.6",
+      "sel": "#ask1",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b1",
+      "sel": "#a1",
+      "to": {
+       "y": -24,
+       "scale": 1.05,
+       "boxShadow": "0 0 40px rgba(255,210,60,.7)"
+      },
+      "dur": 0.35,
+      "ease": "back.out(2)"
+     },
+     {
+      "at": "b1+0.5",
+      "sel": "#a1 .door",
+      "to": {
+       "scaleX": 0.04
+      },
+      "dur": 0.5
+     },
+     {
+      "at": "b1+0.9",
+      "sel": "#a1 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b1+1.6",
+      "sel": "CAM",
+      "to": {
+       "scale": 1.14,
+       "y": -50
+      },
+      "dur": 1.0
+     },
+     {
+      "at": "b2",
+      "sel": "#ask1",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b2",
+      "sel": "#a1",
+      "to": {
+       "y": 0,
+       "scale": 1,
+       "boxShadow": "0 0 0 rgba(0,0,0,0)"
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b2",
+      "sel": "#a1 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b2",
+      "sel": "CAM",
+      "to": {
+       "scale": 1.0,
+       "y": 0
+      },
+      "dur": 0.8
+     },
+     {
+      "at": "b2+0.2",
+      "sel": ".lk .door",
+      "to": {
+       "scaleX": 0.04
+      },
+      "dur": 0.4
+     },
+     {
+      "at": "b2+2.0",
+      "sel": "#a0 .num",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b2+2.0",
+      "sel": "#a0 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b2+2.7",
+      "sel": "#a0 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b2+2.7",
+      "sel": "#a1 .num",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b2+2.7",
+      "sel": "#a1 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b2+3.4",
+      "sel": "#a1 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b2+3.4",
+      "sel": "#a2 .num",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b2+3.4",
+      "sel": "#a2 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     }
+    ],
+    "beats": [
+     {
+      "vo": "You want the bag. So you ask for locker number one."
+     },
+     {
+      "vo": "But you get... the pen. [pause] Why?"
+     },
+     {
+      "note": "Counting starts at {y:0}.",
+      "vo": "Because these lockers are numbered from zero. Zero, one, two."
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "title": [
+     "A {c:list} keeps many things",
+     "in {o:numbered} spots"
+    ],
+    "sub": "And the numbers start at 0",
+    "vo": "Code has lockers too. A list keeps many things in order, in numbered spots. [pause] And the numbering starts at zero."
+   },
+   {
+    "type": "code",
+    "label": "a list",
+    "lines": [
+     "lockers = [",
+     "    \"bag\", \"pen\", \"cap\"",
+     "]",
+     "print(lockers[1])"
+    ],
+    "active": [],
+    "vo": "In code, square brackets make a list. This one is called lockers, with three things inside.",
+    "first": {
+     "lines": [
+      0,
+      1,
+      2
+     ],
+     "text": "{c:[ ]} = a list, in order"
+    },
+    "beats": [
+     {
+      "lines": [
+       1
+      ],
+      "text": "\"bag\" is spot {y:0}, \"pen\" is spot {y:1}",
+      "vo": "Each thing goes in quotes. The bag is in spot zero, the pen in spot one, and the cap in spot two."
+     },
+     {
+      "lines": [
+       3
+      ],
+      "text": "{c:[1]} opens spot 1, {c:print} shows it",
+      "vo": "A number in square brackets opens that spot. And print shows what's inside."
+     }
+    ]
+   },
+   {
+    "type": "stage",
+    "real_life": true,
+    "kicker": "{o:COMMON MISTAKE}",
+    "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:540px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n\n.slot{position:absolute;top:520px;left:790px;width:200px;height:760px;border:6px dashed #8298B9;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column}\n.slot .n{font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#8298B9;position:absolute;top:24px}\n.slot .e{font-weight:900;font-size:46px;color:#fff;background:#e53935;padding:10px 18px;border-radius:12px;opacity:0;transform:rotate(-8deg)}\n\n#s4cam .lk .door{transform:scaleX(0.04)}\n#s4cam #slot{opacity:0}\n",
+    "html": "<div class=\"row m\"><div class=\"lk\" id=\"m0\"><div class=\"item\">bag</div><div class=\"door\"></div><div class=\"num\">0</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m1\"><div class=\"item\">pen</div><div class=\"door\"></div><div class=\"num\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"m2\"><div class=\"item\">cap</div><div class=\"door\"></div><div class=\"num\">2</div><div class=\"ring\"></div></div></div><div class=\"ask\" id=\"ask2\">Open locker <span class=\"y\">3</span></div><div class=\"pointer\" id=\"pt2\" style=\"left:154px\"></div><div class=\"wall\" id=\"wall\" style=\"left:758px\"><b>END</b></div><div class=\"slot\" id=\"slot\"><div class=\"n\">3</div><div class=\"e\" id=\"err\">ERROR</div></div>",
+    "vo": "A common mistake. You want the cap, the third thing.",
+    "anim": [
+     {
+      "at": 0.6,
+      "sel": "#m2 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0-0.3",
+      "sel": "#m2 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0",
+      "sel": "#ask2",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b0+0.2",
+      "sel": "#pt2",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0+0.5",
+      "sel": "#pt2",
+      "to": {
+       "x": 223
+      },
+      "dur": 0.4
+     },
+     {
+      "at": "b0+1.0",
+      "sel": "#pt2",
+      "to": {
+       "x": 446
+      },
+      "dur": 0.4
+     },
+     {
+      "at": "b0+1.4",
+      "sel": "#wall",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0+1.5",
+      "sel": "#pt2",
+      "to": {
+       "x": 690
+      },
+      "dur": 0.5
+     },
+     {
+      "at": "b0+2.0",
+      "sel": "#slot",
+      "to": {
+       "borderColor": "#e53935",
+       "backgroundColor": "rgba(229,57,53,.18)"
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0+2.05",
+      "sel": "#err",
+      "to": {
+       "opacity": 1,
+       "scale": 1.15
+      },
+      "dur": 0.25,
+      "ease": "back.out(3)"
+     },
+     {
+      "at": "b0+2.05",
+      "sel": "CAM",
+      "to": {
+       "x": 14
+      },
+      "dur": 0.06,
+      "ease": "none"
+     },
+     {
+      "at": "b0+2.11",
+      "sel": "CAM",
+      "to": {
+       "x": -14
+      },
+      "dur": 0.06,
+      "ease": "none"
+     },
+     {
+      "at": "b0+2.17",
+      "sel": "CAM",
+      "to": {
+       "x": 8
+      },
+      "dur": 0.06,
+      "ease": "none"
+     },
+     {
+      "at": "b0+2.23",
+      "sel": "CAM",
+      "to": {
+       "x": 0
+      },
+      "dur": 0.06,
+      "ease": "none"
+     },
+     {
+      "at": "b1-0.3",
+      "sel": "#ask2",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b1+2.0",
+      "sel": "#m2 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0+1.6",
+      "sel": "#slot",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     }
+    ],
+    "beats": [
+     {
+      "vo": "So you ask for locker three."
+     },
+     {
+      "note": "Last locker = {y:2}. No locker 3.",
+      "vo": "But there is no locker three. [pause] The last one is number two. So the computer stops, with an error."
+     }
+    ],
+    "hold": 0.5
+   },
+   {
+    "type": "stage",
+    "kicker": "PEOPLE vs CODE",
+    "css": "\n.row{position:absolute;left:90px;top:520px;width:900px;height:760px;display:flex;gap:30px}\n.lk{position:relative;flex:1;overflow:hidden;background:#5f7f9f;border:6px solid #3d5672;border-radius:18px;perspective:900px}\n.lk .num{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;color:#fff;z-index:3}\n.lk .door{position:absolute;inset:0;background:linear-gradient(#7a9bbb,#5f7f9f);border-radius:12px;transform-origin:left center;z-index:2}\n.lk .door::after{content:'';position:absolute;left:30px;right:30px;top:200px;height:8px;box-shadow:0 30px 0 #4c6884,0 60px 0 #4c6884,0 90px 0 #4c6884;background:#4c6884}\n.lk .item{position:absolute;bottom:120px;width:100%;text-align:center;font-weight:800;font-size:54px;color:#14203a;background:#f3e9c8;padding:14px 0}\n.lk .ring{position:absolute;inset:0;border:8px solid var(--yellow);border-radius:24px;opacity:0;z-index:4}\n.ask{position:absolute;top:1330px;width:100%;text-align:center;font-weight:800;font-size:64px;opacity:0}\n.ghost{position:absolute;right:-20px;top:520px;width:270px;height:760px;border:6px dashed #ff6b6b;border-radius:18px;opacity:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;color:#ff6b6b}\n\n.row.m{width:640px}\n.ghost{left:770px;right:auto}\n\n.lk .lift{position:absolute;inset:0}\n.pointer{position:absolute;top:400px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-top:54px solid var(--yellow);opacity:0;z-index:6}\n.wall{position:absolute;top:500px;width:14px;height:800px;background:#ff5252;opacity:0;box-shadow:0 0 30px #ff5252}\n.wall b{position:absolute;top:-60px;left:-40px;font-weight:900;font-size:40px;color:#ff5252}\n.stamp{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:66px;color:#ff5252;opacity:0}\n.lab{position:absolute;top:430px;width:100%;text-align:center;font-weight:800;font-size:44px}\n.nm{position:absolute;top:24px;width:100%;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:900;font-size:96px;z-index:3}\n.row.p{top:560px}\n.big{position:absolute;top:1360px;width:100%;text-align:center;font-weight:900;font-size:64px;opacity:0}\n\n.lab{top:430px !important}\n\n.nxt{position:absolute;top:1470px;width:100%;text-align:center;font-weight:800;font-size:46px;color:#8298B9;opacity:0}\n",
+    "html": "<div class=\"lab\" id=\"lab\">People count from <span class=\"o\">1</span></div><div class=\"row p\"><div class=\"lk\" id=\"p0\"><div class=\"item\">bag</div><div class=\"nm\" id=\"pn0\">1</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p1\"><div class=\"item\">pen</div><div class=\"nm\" id=\"pn1\">2</div><div class=\"ring\"></div></div><div class=\"lk\" id=\"p2\"><div class=\"item\">cap</div><div class=\"nm\" id=\"pn2\">3</div><div class=\"ring\"></div></div></div><div class=\"big\" id=\"big\">Same lockers. Counted from <span class=\"y\">0</span>.</div><div class=\"nxt\" id=\"nxt\">Next: add a locker, or take one away</div>",
+    "vo": "People number these lockers one, two, three.",
+    "anim": [
+     {
+      "at": 0,
+      "sel": "#lab",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.3
+     },
+     {
+      "at": 0.6,
+      "sel": "#p0 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     },
+     {
+      "at": 0.95,
+      "sel": "#p1 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     },
+     {
+      "at": 1.2999999999999998,
+      "sel": "#p2 .ring",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0",
+      "sel": "#p0 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0",
+      "sel": "#p1 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0",
+      "sel": "#p2 .ring",
+      "to": {
+       "opacity": 0
+      },
+      "dur": 0.2
+     },
+     {
+      "at": "b0+0.2",
+      "sel": "#pn0",
+      "to": {
+       "y": -40,
+       "opacity": 0
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0+0.45",
+      "text": "0",
+      "sel": "#pn0"
+     },
+     {
+      "at": "b0+0.46",
+      "sel": "#pn0",
+      "to": {
+       "y": 0,
+       "opacity": 1,
+       "color": "#FFD23C"
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b0+0.5",
+      "sel": "#pn1",
+      "to": {
+       "y": -40,
+       "opacity": 0
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0+0.75",
+      "text": "1",
+      "sel": "#pn1"
+     },
+     {
+      "at": "b0+0.76",
+      "sel": "#pn1",
+      "to": {
+       "y": 0,
+       "opacity": 1,
+       "color": "#FFD23C"
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b0+0.8",
+      "sel": "#pn2",
+      "to": {
+       "y": -40,
+       "opacity": 0
+      },
+      "dur": 0.25
+     },
+     {
+      "at": "b0+1.05",
+      "text": "2",
+      "sel": "#pn2"
+     },
+     {
+      "at": "b0+1.06",
+      "sel": "#pn2",
+      "to": {
+       "y": 0,
+       "opacity": 1,
+       "color": "#FFD23C"
+      },
+      "dur": 0.3
+     },
+     {
+      "at": "b0",
+      "sel": "#lab",
+      "text": "Code counts from <span class='y'>0</span>"
+     },
+     {
+      "at": "b1",
+      "sel": "#big",
+      "to": {
+       "opacity": 1
+      },
+      "dur": 0.4
+     },
+     {
+      "at": "b1+2.6",
+      "sel": "#nxt",
+      "to": {
+       "opacity": 1,
+       "y": -10
+      },
+      "dur": 0.4
+     }
+    ],
+    "beats": [
+     {
+      "vo": "Code numbers the same lockers zero, one, two."
+     },
+     {
+      "vo": "Same lockers. Just counted from zero. [pause] Next: how to add a new locker, or take one away."
+     }
+    ]
+   }
+  ],
+  "renderer": "hyperframes",
+  "posted": {
+   "date": "2026-12-01",
+   "media_id": "18192264334415680",
+   "time_utc": "2026-12-01T11:05:42Z",
+   "slot": "reel 12:47 IST (posted 4:35 pm IST on the user's go-ahead; first HyperFrames reel; posted before EP33, which is still to make)",
+   "permalink": "https://www.instagram.com/reel/DgZ1Livh6x1/",
+   "youtube_id": "QYBfiMZsceI"
+  }
+ },
+ {
+  "id": 35,
+  "slug": "lists-add-remove",
+  "title": "Lists: adding and removing items",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "voice": "elevenlabs bella eleven_v4",
+  "video": "output/ep35_story/ep35.mp4",
+  "page": "content/drafts/stories/ep35_index.html",
+  "caption": "Apple, milk, bread in the basket. Then you remember: there's milk at home. How does a computer keep up? 🧺\n\nLists, explained simply, for anyone starting to learn to code:\n→ a list keeps many items together, in order\n→ you can add a new item to the end\n→ you can take an item out, and the list shrinks\n\nQuick check: start with Apple, Milk, Bread. Add Eggs, remove Milk. What's left? Comment your answer.\n\n#LearnToCode #Lists #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-12-03",
+   "media_id": "18124022075052043",
+   "time_utc": "2026-12-03T04:07:34Z",
+   "slot": "reel 9:37 am IST on the owner's \"push now\"; first fully language-neutral reel",
+   "permalink": "https://www.instagram.com/reel/DgeO6VpBc54/",
+   "youtube_id": null
+  }
  }
 ]

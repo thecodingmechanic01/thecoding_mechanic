@@ -193,6 +193,10 @@ def icon(d, kind, cx, cy, r, a):
         for k, c in enumerate((RED, YELLOW, GREEN)):
             yy = cy - r * .7 + k * r * .7
             d.ellipse([cx - r * .28, yy - r * .28, cx + r * .28, yy + r * .28], fill=(c + (A,)) if k == on else (60, 70, 90, A))
+    elif kind == "cup":
+        d.polygon([(cx - r * .6, cy - r * .4), (cx + r * .6, cy - r * .4), (cx + r * .45, cy + r * .6), (cx - r * .45, cy + r * .6)], fill=C(WHITE))
+        d.arc([cx + r * .35, cy - r * .25, cx + r * .9, cy + r * .3], -90, 90, fill=C(WHITE), width=lw)
+        for k in (-1, 0, 1): d.arc([cx + k * r * .3 - r * .12, cy - r * 1.05, cx + k * r * .3 + r * .12, cy - r * .55], 100, 260, fill=C(MUTED), width=max(3, lw // 2))
     elif kind == "check":
         d.line([cx - r * .6, cy, cx - r * .15, cy + r * .45, cx + r * .7, cy - r * .5], fill=C(GREEN), width=lw * 2)
     elif kind == "cross":
@@ -267,11 +271,11 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
         code_part, hsh, comment = show.partition("#")
         toks = []
         for k, part in enumerate(re.split(r'("[^"]*"?)', code_part)):
-            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
+            toks += [(part, True)] if k % 2 else [(x, False) for x in re.split(r"(\bdef\b|\breturn\b|\bif\b|\belif\b|\belse\b|\bfor\b|\bin\b|\bwhile\b|\bbreak\b|\bcontinue\b|\band\b|\bor\b|\bnot\b|\bTrue\b|\bFalse\b|==|\(\))", part)]
         if hsh: toks.append((hsh + comment, True))
         for tok, plain in toks:
             if not tok: continue
-            c = WHITE if plain else ORANGE if tok in ("if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
+            c = WHITE if plain else ORANGE if tok in ("def", "return", "if", "elif", "else", "for", "in", "while", "break", "continue", "and", "or", "not", "==") else CYAN if tok in ("True", "False", "()") else WHITE
             d.text((x, ly), tok, font=fc, fill=c + (int(255 * a * dim),)); x += d.textlength(tok, font=fc)
         if typed is not None and typed < total and count <= typed <= count + len(line) and int(t * 2.5) % 2 == 0:
             d.rectangle([x + 4, ly + 4, x + 30, ly + 54], fill=CYAN + (200,))
@@ -279,7 +283,22 @@ def draw_code_card(L, s, t, a, dy, typed, active, run_p, y0=480):
     return y1
 
 
+def beat(s, t):
+    """Index of the narration beat playing at time t (-1 before the first); see "beats" in make_vo."""
+    return sum(1 for b in s.get("_beat_at", []) if t >= b) - 1
+
+
 def scene_code(L, s, t):
+    if s.get("beats"):
+        # explained line by line: each beat lights its lines and shows its caption under the card
+        a, dy = reveal(t, 0); k = beat(s, t)
+        b = s["beats"][k] if k >= 0 else s.get("first", {})      # "first": what shows during the scene's own vo
+        run_p = ease_out((t - (s["_beat_at"][k] if k >= 0 else .3)) / .4) if b.get("lines") else 0
+        y1 = draw_code_card(L, s, t, a, dy, None, b.get("lines", []), run_p)
+        if b.get("text"):
+            aa, ddy = reveal(t, s["_beat_at"][k] if k >= 0 else .3, .4); draw_rich_center(L, y1 + 80, b["text"], F_HEAD(54), aa, ddy)
+        elif s.get("note"): draw_rich_center(L, y1 + 80, s["note"], F_BODY(46), a, dy)
+        return
     a, dy = reveal(t, 0)
     total = sum(len(l) for l in s["lines"])
     # "instant": the viewer has already seen this code, so don't type it out again
@@ -517,8 +536,275 @@ def scene_run(L, s, t):
         aa, ddy = reveal(t, done_at + .6); draw_rich_center(L, yb + 20, s["note"], F_BODY(46), aa, ddy)
 
 
+def scene_card(L, s, t):
+    """REAL LIFE: a written card (a recipe), copied many times or used many times. State comes from
+    the scene fields, then each narration beat in "beats" can change it: copies (cards shown),
+    wrong (mark the line s["wrong"] as a mistake), fix (replace it with s["fix_to"]), uses (cups
+    under a single card), note (line at the bottom). "open": the first card is there on frame 0."""
+    d = ImageDraw.Draw(L, "RGBA")
+    keys = ("copies", "wrong_on", "fixed", "uses", "note", "fill", "labels")
+    st = {"copies": s.get("copies", 1), "wrong_on": s.get("wrong_on", False), "fixed": False, "uses": s.get("uses", 0), "note": s.get("note0", ""),
+          "fill": s.get("fill", ""), "labels": s.get("labels", [])}
+    since = {k: 0.0 for k in keys}; prev = dict(st)
+    starts = [0.0] + list(s.get("_beat_at", []))
+    hist = [(0.0, dict(st))]
+    for b0, b in zip(starts[1:], s.get("beats", [])):
+        nst = dict(hist[-1][1])
+        for k in keys:
+            if k in b: nst[k] = b[k]
+        hist.append((b0, nst))
+    cur_t, cur = max((h for h in hist if h[0] <= t), key=lambda h: h[0])
+    def first_time(pred):            # when a condition first became true (for animations)
+        for h0, h in hist:
+            if pred(h): return h0
+        return None
+    opening = s.get("open", False)
+    if s.get("kicker"):
+        a, dy = (1.0, 0) if opening else reveal(t, .1)
+        draw_rich_center(L, 290, s["kicker"], F_HEAD(58), a, dy)
+    lines = s["lines"]; wi = s.get("wrong")
+    PAPER = (250, 244, 228)
+    def tint(c, k):                  # paper mixed with a colour (drawing with alpha would cut through the card)
+        return tuple(int(PAPER[j] * (1 - k) + c[j] * k) for j in range(3))
+    def card(x0, y0, w, h, sc, alpha):
+        if alpha <= 0: return
+        A = lambda v: int(v * alpha)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], int(26 * sc), fill=PAPER + (A(255),), outline=ORANGE + (A(255),), width=max(3, int(5 * sc)))
+        d.text((x0 + 30 * sc, y0 + 24 * sc), s["title"], font=F_HEAD(int(54 * sc)), fill=(170, 80, 10, A(255)))
+        fl = F_BODY(int(48 * sc)); lh = 66 * sc
+        for i, ln in enumerate(lines):
+            ly = y0 + 100 * sc + i * lh; col = (30, 40, 60)
+            if i == wi and cur["fixed"]:
+                ft = first_time(lambda h: h["fixed"]); q = ease_out((t - ft) / .5)
+                ln = s["fix_to"]; col = (20, 140, 70)
+                d.rounded_rectangle([x0 + 16 * sc, ly - 6 * sc, x0 + w - 16 * sc, ly + lh - 8 * sc], int(10 * sc), fill=tint(GREEN, .35 * q) + (A(255),))
+            elif i == wi and cur["wrong_on"]:
+                ft = first_time(lambda h: h["wrong_on"]); q = ease_out((t - ft) / .4)
+                col = (200, 30, 30)
+                d.rounded_rectangle([x0 + 16 * sc, ly - 6 * sc, x0 + w - 16 * sc, ly + lh - 8 * sc], int(10 * sc), fill=tint(RED, .3 * q) + (A(255),))
+                icon(d, "cross", x0 + w - 50 * sc, ly + 26 * sc, 34 * sc * max(.01, back_out((t - ft) / .4)), alpha * q)
+            d.text((x0 + 34 * sc, ly), ln, font=fl, fill=col + (A(255),))
+        if s.get("field"):
+            # a form box: "Size: [ Large ]"; empty, filled, or marked wrong when left empty
+            fy = y0 + 100 * sc + len(lines) * lh + 10 * sc
+            d.text((x0 + 34 * sc, fy + 8 * sc), s["field"], font=fl, fill=(30, 40, 60, A(255)))
+            bx = x0 + 34 * sc + d.textlength(s["field"], font=fl) + 20 * sc
+            bad = cur["wrong_on"] and not cur["fill"]
+            edge = RED if bad else CYAN
+            d.rounded_rectangle([bx, fy - 4 * sc, x0 + w - 40 * sc, fy + 76 * sc], int(12 * sc), fill=(tint(RED, .2) if bad else (255, 255, 255)) + (A(255),), outline=edge + (A(255),), width=max(3, int(5 * sc)))
+            if cur["fill"]:
+                ft = first_time(lambda h: h["fill"] == cur["fill"]); q = ease_out((t - ft) / .4)
+                d.text((bx + 24 * sc, fy + 4 * sc), cur["fill"], font=F_HEAD(int(52 * sc)), fill=(20, 110, 170, A(255 * q)))
+            elif bad:
+                icon(d, "cross", x0 + w - 90 * sc, fy + 36 * sc, 30 * sc, alpha)
+    n = cur["copies"]
+    if n > 1:
+        # a grid of small copies: 2 per row, the odd one centred
+        w, h, sc = 450, 310, .74
+        for i in range(n):
+            t_in = first_time(lambda hh: hh["copies"] > i) or 0.0
+            appear = t_in + max(0, i - 1) * .35 if t_in > 0 else 0
+            q = 1.0 if (opening and i == 0) else ease_out((t - appear) / .45)
+            row, col = divmod(i, 2)
+            x0 = (W - w) / 2 if (i == n - 1 and n % 2 == 1) else (70 if col == 0 else W - 70 - w)
+            card(x0, 400 + row * 335 + (1 - q) * 40, w, h, sc, q)
+    else:
+        # the card is as tall as what's written on it (a form with one box stays short)
+        w, sc = 700, 1.0
+        h = 100 + len(lines) * 66 + (100 if s.get("field") else 0) + 50
+        q = 1.0 if opening else ease_out((t - .2) / APPEAR)
+        pr = s.get("press")       # {"at": s, "button": "COLA", "after": [lines once pressed]}: a hand presses a button
+        if s.get("bulb"):
+            # picture only (no text card): a big bulb that lights when the hand presses the switch
+            on = t >= pr["at"]; cx, cy = W / 2, 760
+            if on:
+                g = ease_out((t - pr["at"]) / .5)
+                for r, a in ((330, 30), (260, 50), (200, 70)):
+                    d.ellipse([cx - r * g, cy - r * g, cx + r * g, cy + r * g], fill=YELLOW + (a,))
+            col = YELLOW if on else (70, 80, 100)
+            d.ellipse([cx - 150, cy - 170, cx + 150, cy + 130], fill=col + (255,), outline=WHITE + (200,), width=6)
+            d.rounded_rectangle([cx - 70, cy + 110, cx + 70, cy + 210], 14, fill=(170, 180, 195, 255))
+            for k in range(3): d.line([cx - 70, cy + 135 + k * 25, cx + 70, cy + 135 + k * 25], fill=(110, 120, 135, 255), width=5)
+            if not on: d.text((cx, cy - 20), "OFF", font=F_HEAD(60), fill=(150, 160, 180, 255), anchor="mm")
+            bx0, by0, bx1, by1 = cx - 110, 1080, cx + 110, 1180
+            d.rounded_rectangle([bx0 - 30, by0 - 30, bx1 + 30, by1 + 30], 30, fill=(235, 235, 240, 255), outline=MUTED + (255,), width=4)
+            d.rounded_rectangle([bx0, by0, bx1, by1], 22, fill=(ORANGE if on else (200, 110, 40)) + (255,), outline=(120, 50, 0, 255), width=4)
+            d.text((cx, (by0 + by1) / 2), pr["button"], font=F_HEAD(48), fill=WHITE + (255,), anchor="mm")
+            tx, ty = cx, (by0 + by1) / 2 + 10; sxh, syh = cx + 380, 1500
+            if t < pr["at"]:
+                k = ease_io(min(1, (t + .3) / (pr["at"] + .3))); hx, hy = sxh + (tx - sxh) * k, syh + (ty - syh) * k
+            else:                     # after the press the hand leaves the frame completely
+                k = ease_io((t - pr["at"] - .5) / 1.0); hx, hy = tx + (W + 250 - tx) * k, ty + (1900 - ty) * k
+            dip = 10 if pr["at"] <= t < pr["at"] + .35 else 0
+            skin, edge = (245, 205, 170, 255), (150, 100, 70, 255)
+            d.rounded_rectangle([hx - 22, hy + dip, hx + 22, hy + 120 + dip], 20, fill=skin, outline=edge, width=3)
+            d.rounded_rectangle([hx - 30, hy + 90 + dip, hx + 110, hy + 230 + dip], 40, fill=skin, outline=edge, width=3)
+            d.rounded_rectangle([hx - 10, hy + 220 + dip, hx + 100, hy + 330 + dip], 20, fill=(46, 120, 200, 255))
+            if cur["note"]:
+                nt = first_time(lambda hh: hh["note"] == cur["note"]); a, dy = reveal(t, nt, .5)
+                draw_rich_center(L, 1300, cur["note"], F_HEAD(54), a, dy)
+            return
+        if pr and t >= pr["at"]: lines = pr.get("after", lines)
+        # "shake": the machine rattles after the press (or from frame one) for a few seconds
+        t0s = pr["at"] if pr else 0
+        sx = 12 * math.sin(t * 38) * max(0, 1 - (t - t0s) / float(s["shake"])) if s.get("shake") and t >= t0s else 0
+        x0c = (W - w) / 2 + sx
+        card(x0c, 420 + (1 - q) * 40, w, h, sc, q)
+        card_bottom = 420 + h
+        wp = s.get("wipe")       # {"at": s, "dur": s, "after": [lines]}: an eraser sweeps the card clean
+        if wp:
+            dur = float(wp.get("dur", 1.2)); p = (t - wp["at"]) / dur
+            ytop = 420 + 95; ybot = card_bottom - 18
+            if p >= 1:
+                d.rectangle([x0c + 16, ytop, x0c + w - 16, ybot], fill=PAPER + (255,))
+                for i, ln in enumerate(wp["after"]):
+                    d.text((x0c + 34, 420 + 100 + i * 66), ln, font=F_BODY(48), fill=(130, 130, 140, 255))
+            elif p > 0:
+                ex = x0c + 10 + (w - 20) * ease_io(p)
+                if ex > x0c + 16: d.rectangle([x0c + 16, ytop, ex, ybot], fill=PAPER + (255,))
+                ey = (ytop + ybot) / 2 + 18 * math.sin(p * 18)       # scrubbing up and down
+                d.rounded_rectangle([ex - 60, ey - 55, ex + 60, ey + 55], 16, fill=(40, 70, 130, 255))
+                d.rounded_rectangle([ex - 60, ey + 25, ex + 60, ey + 55], 10, fill=(220, 220, 225, 255))
+        if pr:
+            bx0, by0, bx1, by1 = x0c + w - 220, 508, x0c + w - 30, 590
+            lit = t >= pr["at"]
+            d.rounded_rectangle([bx0, by0, bx1, by1], 22, fill=(ORANGE if lit else (230, 120, 40)) + (255,), outline=(120, 50, 0, 255), width=4)
+            d.text(((bx0 + bx1) / 2, (by0 + by1) / 2), pr["button"], font=F_HEAD(40), fill=WHITE + (255,), anchor="mm")
+            # the hand: comes in from the bottom right, presses, then pulls back a little
+            tx, ty = (bx0 + bx1) / 2, (by0 + by1) / 2 + 10
+            sxh, syh = W + 120, 1250
+            if t < pr["at"]: k = ease_io(t / pr["at"])
+            else: k = 1 - ease_io((t - pr["at"] - .25) / .5)     # then leaves the frame quickly
+            hx, hy = sxh + (tx - sxh) * k, syh + (ty - syh) * k
+            dip = 10 if pr["at"] <= t < pr["at"] + .35 else 0
+            skin, edge = (245, 205, 170, 255), (150, 100, 70, 255)
+            d.rounded_rectangle([hx - 22, hy + dip, hx + 22, hy + 120 + dip], 20, fill=skin, outline=edge, width=3)       # finger
+            d.rounded_rectangle([hx - 30, hy + 90 + dip, hx + 110, hy + 230 + dip], 40, fill=skin, outline=edge, width=3)  # palm
+            d.rounded_rectangle([hx - 10, hy + 220 + dip, hx + 100, hy + 330 + dip], 20, fill=(46, 120, 200, 255))        # sleeve
+            if lit and t < pr["at"] + .6:
+                r = 40 + 120 * (t - pr["at"]); a = int(200 * (1 - (t - pr["at"]) / .6))
+                d.ellipse([tx - r, ty - 10 - r, tx + r, ty - 10 + r], outline=WHITE + (a,), width=5)
+        u = cur["uses"]
+        if u:
+            t_u = first_time(lambda hh: hh["uses"] > 0)
+            xs = [W / 2 + (k - (u - 1) / 2) * 180 for k in range(u)]
+            for k, x in enumerate(xs):
+                st0 = t_u + k * .35; p = ease_out((t - st0) / .45)
+                if p <= 0: continue
+                d.line([(W / 2, card_bottom + 20), (x, card_bottom + 20 + 140 * p)], fill=WHITE + (int(70 * p),), width=4)
+                labs = cur["labels"]; size = {"Small": .75, "Large": 1.2}.get(labs[k], 1.0) if k < len(labs) else 1.0
+                cy_cup = card_bottom + 260
+                icon(d, "cup", x, cy_cup, 80 * size * max(.01, back_out((t - st0) / .45)), p)
+                if k < len(labs):
+                    d.text((x, cy_cup + 130), labs[k], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
+                elif cur["fixed"]: icon(d, "check", x, cy_cup + 130, 34, ease_out((t - first_time(lambda hh: hh["fixed"]) - .3 - k * .15) / .4))
+                elif cur["wrong_on"] and s.get("wrong") is not None: icon(d, "cross", x, cy_cup + 130, 30, ease_out((t - first_time(lambda hh: hh["wrong_on"]) - k * .15) / .4))
+    if cur["note"]:
+        nt = first_time(lambda hh: hh["note"] == cur["note"]); a, dy = reveal(t, nt, .5)
+        ny = 1400 if n > 1 else (card_bottom + 500 if cur["uses"] else card_bottom + 90)
+        draw_rich_center(L, ny, cur["note"], F_HEAD(54), a, dy)
+
+
+def scene_board(L, s, t):
+    """REAL LIFE: a meeting-room whiteboard with marker writing and doodles; an eraser wipes it clean
+    at s["wipe_at"] over s["wipe_dur"] seconds. fields: kicker, text (marker line), boxes (doodles),
+    beats (note), open, wipe_at, wipe_dur."""
+    d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): draw_rich_center(L, 290, s["kicker"], F_HEAD(58))
+    x0, y0, x1, y1 = 90, 420, W - 90, 1060
+    d.rounded_rectangle([x0 - 18, y0 - 18, x1 + 18, y1 + 18], 18, fill=(175, 182, 192, 255))      # aluminium frame
+    d.rectangle([x0, y0, x1, y1], fill=(250, 252, 255, 255))
+    d.rounded_rectangle([x0 + 40, y1 + 18, x1 - 40, y1 + 48], 8, fill=(150, 158, 170, 255))           # tray
+    d.rounded_rectangle([x1 - 260, y1 + 4, x1 - 90, y1 + 26], 10, fill=(40, 90, 200, 255))           # marker
+    ink = (30, 80, 190, 255)
+    d.text((x0 + 60, y0 + 60), s.get("heading", "MEETING"), font=F_HEAD(52), fill=(200, 60, 40, 255))
+    d.line([x0 + 60, y0 + 130, x0 + 420, y0 + 130], fill=(200, 60, 40, 255), width=5)
+    # the plan is written as the narrator says it: letters appear one by one, then the boxes are drawn
+    wr = float(s.get("write_dur", 2.6)); txt = s["text"]
+    n = len(txt) if t >= wr else int(len(txt) * max(0, t - .2) / (wr - .9))
+    shown = txt[:max(0, min(len(txt), n))]
+    d.text((x0 + 60, y0 + 190), shown, font=F_HEAD(74), fill=ink)
+    if shown and len(shown) < len(txt):          # the marker tip follows the writing
+        mx = x0 + 60 + d.textlength(shown, font=F_HEAD(74)); my = y0 + 250
+        d.polygon([(mx, my), (mx + 30, my - 40), (mx + 150, my - 140), (mx + 125, my - 165), (mx + 10, my - 60)], fill=(40, 90, 200, 255))
+    for k in range(int(s.get("boxes", 3))):                                                          # hand-drawn boxes
+        q = max(0, min(1, (t - (wr - .7) - k * .35) / .35))
+        if q <= 0: continue
+        bx = x0 + 80 + k * 260; by = y0 + 360
+        pts = [(bx, by), (bx + 190, by + 6), (bx + 186, by + 170), (bx - 4, by + 164), (bx, by)]
+        segs = q * 4; out = [pts[0]]
+        for i in range(4):
+            f = max(0, min(1, segs - i))
+            if f <= 0: break
+            a0, a1 = pts[i], pts[i + 1]; out.append((a0[0] + (a1[0] - a0[0]) * f, a0[1] + (a1[1] - a0[1]) * f))
+        d.line(out, fill=ink, width=7)
+    wa, wd = float(s["wipe_at"]), float(s.get("wipe_dur", 2.4))
+    p = (t - wa) / wd
+    if p > 0:
+        # three sweeps left-right-left, each covering a band, leaving faint streaks
+        bands = 3; bh = (y1 - y0) / bands
+        for b in range(bands):
+            q = max(0, min(1, p * bands - b))
+            if q <= 0: continue
+            ltr = b % 2 == 0; by0, by1 = y0 + b * bh, y0 + (b + 1) * bh
+            ex = x0 + (x1 - x0) * ease_io(q) if ltr else x1 - (x1 - x0) * ease_io(q)
+            d.rectangle([min(x0, ex) if ltr else ex, by0, ex if ltr else x1, by1], fill=(250, 252, 255, 255))
+            yy = (by0 + by1) / 2                       # one faint streak where the eraser passed
+            d.line([x0 + 10 if ltr else ex, yy, ex if ltr else x1 - 10, yy + 3], fill=(232, 238, 246, 255), width=2)
+            if q < 1:
+                ey = (by0 + by1) / 2
+                d.rounded_rectangle([ex - 140, ey - 85, ex + 140, ey + 30], 24, fill=(60, 60, 70, 255))      # handle
+                d.rounded_rectangle([ex - 150, ey + 20, ex + 150, ey + 85], 12, fill=(225, 225, 230, 255))  # felt
+    k = beat(s, t)
+    if k >= 0 and s["beats"][k].get("note"):
+        a, dy = reveal(t, s["_beat_at"][k], .5); draw_rich_center(L, 1180, s["beats"][k]["note"], F_HEAD(56), a, dy)
+
+
+def scene_notice(L, s, t):
+    """REAL LIFE: an office notice board. A paper note slides in and is pinned (from frame one); then
+    people in different rooms appear around it with lines to the note. fields: kicker, text, pin_at,
+    readers [labels], beats (readers: n to show, note)."""
+    d = ImageDraw.Draw(L, "RGBA")
+    if s.get("kicker"): draw_rich_center(L, 290, s["kicker"], F_HEAD(58))
+    x0, y0, x1, y1 = 110, 400, W - 110, 900
+    d.rounded_rectangle([x0 - 16, y0 - 16, x1 + 16, y1 + 16], 14, fill=(120, 80, 45, 255))             # wooden frame
+    d.rectangle([x0, y0, x1, y1], fill=(196, 150, 100, 255))                                         # cork
+    for k in range(60):                                                                              # cork speckles
+        sx = x0 + (k * 137) % (x1 - x0); sy = y0 + (k * 89) % (y1 - y0)
+        d.ellipse([sx, sy, sx + 6, sy + 6], fill=(170, 125, 80, 255))
+    pin = float(s.get("pin_at", .8))
+    q = ease_out(min(1, (t + .2) / pin))
+    nx, ny = W / 2, y0 + 70 + (1 - q) * -160                                                          # slides down onto the board
+    note = Image.new("RGBA", (560, 300), (0, 0, 0, 0)); nd = ImageDraw.Draw(note)
+    nd.rectangle([0, 0, 559, 299], fill=(255, 245, 160, 255), outline=(200, 180, 90, 255), width=3)
+    nd.text((280, 70), "NOTICE", font=F_HEAD(44), fill=(170, 60, 40, 255), anchor="mm")
+    nd.text((280, 175), s["text"], font=F_HEAD(64), fill=(30, 40, 70, 255), anchor="mm")
+    note = note.rotate(-3 + 3 * q, resample=Image.BICUBIC, expand=True)
+    if q < 1: note.putalpha(note.getchannel("A").point(lambda v: int(v * min(1, .35 + q))))
+    L.alpha_composite(note, (int(nx - note.width / 2), int(ny)))
+    if t >= pin:                                                                                     # the pin drops in
+        sc = back_out((t - pin) / .3)
+        d.ellipse([W / 2 - 22 * sc, ny + 10 - 22 * sc, W / 2 + 22 * sc, ny + 10 + 22 * sc], fill=(220, 40, 40, 255), outline=(120, 10, 10, 255), width=3)
+    k = beat(s, t); shown = 0; note_txt = ""
+    for j in range(k + 1):
+        b = s["beats"][j]; shown = b.get("readers", shown); note_txt = b.get("note", note_txt)
+    labels = s.get("readers", []); n = len(labels)
+    for i in range(min(shown, n)):
+        st0 = s["_beat_at"][[j for j in range(k + 1) if s["beats"][j].get("readers")][0]] + i * .35
+        p = ease_out((t - st0) / .45)
+        if p <= 0: continue
+        px = 200 + i * (W - 400) / max(1, n - 1); py = 1130
+        d.line([(px, py - 80), (W / 2 + (px - W / 2) * .25, y0 + 385)], fill=WHITE + (int(90 * p),), width=4)
+        d.ellipse([px - 38, py - 120, px + 38, py - 44], fill=CYAN + (int(255 * p),))                    # head
+        d.rounded_rectangle([px - 60, py - 36, px + 60, py + 60], 30, fill=CYAN + (int(255 * p),))      # body
+        d.text((px, py + 100), labels[i], font=F_BODY(40), fill=WHITE + (int(255 * p),), anchor="mm")
+    if note_txt:
+        j = max(j for j in range(k + 1) if s["beats"][j].get("note")); a, dy = reveal(t, s["_beat_at"][j], .5)
+        draw_rich_center(L, 1290, note_txt, F_HEAD(56), a, dy)
+
+
 SCENES = {"hook": scene_hook, "analogy": scene_analogy, "eval": scene_eval, "statement": scene_statement, "code": scene_code,
-          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run}
+          "compare": scene_compare, "quiz": scene_quiz, "outro": scene_outro, "chars": scene_chars, "ask": scene_ask, "run": scene_run, "card": scene_card, "form": scene_card, "board": scene_board, "notice": scene_notice}
 
 
 # ---------- voiceover (Kokoro, female) ----------
@@ -658,6 +944,15 @@ def make_vo(ep):
     for s in ep["scenes"]:
         a = tts(pipe, s["vo"], ep.get("say")); spoken = len(a) / 24000; cues = [(LEAD, a)]
         dur = LEAD + spoken + TAIL
+        if s.get("beats"):
+            # narration in beats: each beat's line starts 0.9 s after the previous one ends, and
+            # the picture changes when its line starts (scene_card, scene_code with beats)
+            bg = float(ep.get("beat_gap", .9))
+            at, s["_beat_at"] = LEAD + spoken + bg, []
+            for b in s["beats"]:
+                c = tts(pipe, b["vo"], ep.get("say")); s["_beat_at"].append(at); cues.append((at, c))
+                at += len(c) / 24000 + bg
+            dur = at - bg + TAIL + float(s.get("hold", 0))
         if s["type"] == "code":
             type_end = 0 if s.get("instant") else .6 + sum(len(l) for l in s["lines"]) / TYPE_CPS
             s["_run_at"] = max(type_end + .6, LEAD + spoken * .55)
@@ -675,6 +970,8 @@ def make_vo(ep):
             gap = float(s.get("out_gap", .7))
             if s.get("countdown"):
                 s["_run_at"] = LEAD + spoken + .4 + COUNTDOWN
+            elif s.get("run_after_vo"):        # explain first, then run
+                s["_run_at"] = LEAD + spoken + .5
             else:
                 s["_run_at"] = float(s.get("run_at", .8))
             end = s["_run_at"] + n_out * gap
@@ -785,7 +1082,8 @@ def next_episode(eps):
 
 
 def render(ep):
-    global BG, GEAR, TAPE
+    global BG, GEAR, TAPE, SPEED
+    SPEED = float(ep.get("voice_speed", SPEED))     # an episode can be read slower (EP28: "feels rushing")
     BG, GEAR, TAPE = make_bg(), make_gear(), make_tape()
     d = ep_dir(ep["id"]); os.makedirs(d, exist_ok=True)
     wav = os.path.join(d, "voice_mix.wav"); mp4 = os.path.join(d, f"ep{ep['id']}.mp4")
@@ -797,6 +1095,16 @@ def render(ep):
             if b0 - a1 < .8: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): only {b0 - a1:.2f} s between two lines (need 0.8 s)")
         if spans[-1][1] > s["dur"]: sys.exit(f"EP{ep['id']} scene {i + 1} ({s['type']}): narration runs past the scene")
     make_audio(ep, wav, plan)
+    # review sheet: every narration line with the second it starts (the user reviews this with the video)
+    rows, t0 = [], 0.0
+    for i, (s, cues) in enumerate(zip(ep["scenes"], plan)):
+        texts = [s["vo"]] + [b["vo"] for b in s.get("beats", [])] + ([s["vo_answer"]] if s.get("vo_answer") else [])
+        for (st, c), txt in zip(cues, texts):
+            rows.append(f"| {t0 + st:5.1f} s | {t0 + st + len(c) / 24000:5.1f} s | {i + 1} {s['type']} | {txt.replace('[pause]', '(pause)')} |")
+        t0 += s["dur"]
+    with open(os.path.join(d, "review_sheet.md"), "w", encoding="utf-8") as fh:
+        fh.write(f"# EP{ep['id']} review sheet: {ep['title']}\n\nLength {t0:.1f} s. Every narration line and when it is spoken.\n\n"
+                 "| Starts | Ends | Scene | Line |\n|---|---|---|---|\n" + "\n".join(rows) + "\n")
     total = sum(s["dur"] for s in ep["scenes"]); nf = int(total * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium",

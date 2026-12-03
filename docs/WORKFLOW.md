@@ -34,6 +34,43 @@ In a Claude cloud session run `bash scripts/setup_cloud.sh` once per container f
 kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked there), and the
 renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
 
+## Daily reel (from EP33, 2 Dec): the owner's script, ElevenLabs voice, story reel
+1. **Script:** the owner sends it (timed sections, narration, on-screen text, visuals). Review it before
+   any voice is made, on six points, and report each (pass, or the line and a suggested fix):
+   1. **Concept accuracy:** is the programming idea explained correctly?
+   2. **Language neutrality:** no language named in the narration; no language-specific keyword or
+      syntax taught (`content/voice.md` "Scope").
+   3. **Real-world analogy:** would a beginner get it?
+   4. **Storytelling:** does the story build curiosity?
+   5. **Engagement:** is there a guess question or challenge?
+   6. **Technical accuracy:** run the code shown; does it print what the script claims, and do the
+      answer letters match?
+   Don't rewrite the narration yourself; the owner approves any change. On-screen notes may explain
+   what a line does in plain words.
+2. **Voice:** ElevenLabs MCP (not Composio). `creative_generate_speech` with the whole narration as one
+   prompt, voice Bella `hpp4J3VqNfWAUOO0d1Us`, `model_id` `eleven_v4`, `generations_count` 1. Poll
+   `creative_get_flow_run_status`, then `curl` the `content_url` into `output/ep<id>_story/vo_elevenlabs.mp3`
+   (`elevenlabsusercontent.com` is in the environment's allowed hosts; if a link returns 403, poll the status
+   again for a fresh one, which costs nothing). Never call generate twice to retry.
+3. **Timing:** `ffmpeg -af silencedetect=n=-35dB:d=0.3` gives the gaps between lines. Keep the take as one
+   piece; only cut it to insert silent thinking time (countdown) before an answer. Cut only at the quietest
+   point near a gap (measure the audio; ElevenLabs word times can be 0.15 s off), with 20–30 ms fades,
+   or a word gets split and sounds like two voices colliding (EP35). Write `vo.wav`.
+4. **Picture:** hand-build `output/ep<id>_story/hf/index.html` (copy `hyperframes.json`/`meta.json` from
+   `output/ep33_story/hf/`; each episode's page is also saved to `content/drafts/stories/ep<id>_index.html`), with a GSAP timeline keyed to the voice times. Motion from frame one; fade out at the end.
+5. **Render:** `npx -y hyperframes@0.10.2 render --output ../silent.mp4` in `hf/` (about 4 min for 60 s), then
+   mux: `ffmpeg -i silent.mp4 -i vo.wav -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 18
+   -af "apad,loudnorm=I=-14:TP=-1.5:LRA=11" -t <len> -c:a aac -b:a 192k ep<id>.mp4`.
+6. **Check:** a contact sheet of frames (overlaps, hidden captions), fix, then send to the owner. Post only on "post".
+
+## New renderer: HyperFrames (30 Nov, being tried)
+`python3 pipeline/render_hf.py --id <n>` (or `--spec file.json` for a draft) builds each scene as a web
+page (HTML + GSAP) and renders it with HyperFrames (Node 22, `npx hyperframes@0.10.2`), then adds the
+same Kokoro voice. Real camera moves (zoom, pan), one yellow highlight at a time, scenes that flow
+instead of slides. Same narration checks and review sheet as render.py. Scene types and fields are
+documented at the top of `pipeline/render_hf.py`; the HTML project stays in `output/ep<id>/hf/`.
+First episode made with it: the EP34 draft, `content/drafts/ep34_lists_hf.json`.
+
 ## Scenes (`content/topics.json`)
 Episode fields: `id`, `slug`, `title`, `keywords` (2 search phrases that must appear in the caption),
 `brief`, `scenes`, `caption`, and `posted` once it's live. Colour words with `{c:cyan}` / `{o:orange}`.
@@ -50,6 +87,12 @@ Episode fields: `id`, `slug`, `title`, `keywords` (2 search phrases that must ap
 | `compare` | two cards side by side | `kicker`, `left`/`right` {`head`, `body`, `color` c or o}, `sub`, `vo` |
 | `statement` | the payoff card | `title` [lines], `sub`, `vo` |
 | `hook` | big title card | `title`, `sub`, `vo` |
+| `card` | REAL LIFE: a written card (a recipe), copied many times or used many times; a mistake marked and fixed | `kicker`, `title`, `lines`, `copies`, `wrong` (line index), `wrong_on`, `fix_to`, `uses`, `beats`, `open` |
+
+**`beats`** (`card`, `code`): narration in short lines, each `{vo, ...}`; the picture changes when its
+line starts (copies, wrong_on, fixed, uses, note for `card`; `lines` lit + caption `text` for `code`,
+with `first` for what shows during the scene's own `vo`). `run_after_vo` on a `run` scene runs the code
+after the explanation. The renderer writes `output/ep<id>/review_sheet.md` (every line and its start time).
 
 `"open": true` makes a scene fully visible on frame 0 (for openings). Icons for `analogy`: umbrella,
 sun, box, scale, light_red/yellow/green, check, cross, question. Code lines: 26 characters or fewer.
@@ -72,7 +115,7 @@ never delete and repost. Posting waits for the user's yes unless they have autho
 runs (SCHEDULE_PROMPTS.md).
 
 ## Review
-- **After each post (48 h):** pull insights for every reel through Composio
+- **After each post (24 h and 72 h, docs/EXPERIMENT_14DAY.md):** pull insights for every reel through Composio
   (`INSTAGRAM_GET_IG_MEDIA_INSIGHTS`: views, reach, likes, comments, saved, shares,
   `ig_reels_avg_watch_time`, `reels_skip_rate`; `YOUTUBE_GET_VIDEO_DETAILS_BATCH` for YouTube) and
   append rows to `content/research/metrics.csv`.

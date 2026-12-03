@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loops cheat sheet (carousel)</title>
+<style>
+  :root {
+    --navy: #081124; --navy2: #0E1E3A; --cyan: #2EC5FF; --orange: #FF8A1F;
+    --white: #F0F6FF; --muted: #8298B9; --green: #3CDC78; --card: rgba(4,10,22,.88);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden; color: var(--white);
+    background:
+      radial-gradient(ellipse at 50% 42%, var(--navy2) 0%, var(--navy) 70%),
+      var(--navy);
+    padding: 150px 120px 140px;
+    display: flex; flex-direction: column; justify-content: center; gap: 44px;
+  }
+  .slide::before {            /* blueprint grid */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(46,197,255,.07) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(46,197,255,.07) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+  .slide > * { position: relative; }
+  .badge {
+    position: absolute; top: 56px; left: 60px; font-weight: 700; font-size: 26px; letter-spacing: 1px;
+    color: var(--cyan); border: 2px solid rgba(46,197,255,.6); border-radius: 30px; padding: 10px 24px;
+    background: rgba(46,197,255,.10);
+  }
+  .num { position: absolute; top: 64px; right: 64px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 30px; color: var(--orange); }
+  .handle { position: absolute; bottom: 56px; right: 64px; font-weight: 700; font-size: 30px; color: var(--muted); }
+  .gear { position: absolute; bottom: -90px; left: -90px; width: 300px; height: 300px; border-radius: 50%;
+          border: 3px dashed rgba(255,138,31,.25); }
+  .kicker { font-weight: 700; font-size: 34px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; }
+  h1 { font-family: "DejaVu Sans", sans-serif; font-weight: 800; font-size: 92px; line-height: 1.05; letter-spacing: -1px; }
+  h2 { font-weight: 800; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; }
+  p { font-size: 42px; line-height: 1.35; font-weight: 600; }
+  .sub { font-size: 44px; color: var(--muted); font-weight: 600; line-height: 1.3; }
+  .c { color: var(--cyan); } .o { color: var(--orange); } .g { color: var(--green); }
+  .code {
+    font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 46px; line-height: 1.55;
+    background: var(--card); border: 3px solid rgba(46,197,255,.45); border-radius: 26px; padding: 36px 44px 34px;
+    white-space: pre;
+  }
+  .code .dots { display: block; margin-bottom: 14px; font-size: 26px; letter-spacing: 6px; }
+  .code .cm { color: var(--muted); }
+  .row { display: flex; gap: 28px; }
+  .card { flex: 1; border-radius: 26px; padding: 34px 32px; border: 3px solid; }
+  .card.c { border-color: var(--cyan); background: rgba(46,197,255,.10); color: var(--white); }
+  .card.o { border-color: var(--orange); background: rgba(255,138,31,.10); color: var(--white); }
+  .card .h { font-weight: 800; font-size: 56px; margin-bottom: 14px; }
+  .card.c .h { color: var(--cyan); } .card.o .h { color: var(--orange); }
+  .card .b { font-size: 36px; line-height: 1.3; font-weight: 600; }
+  .icon { font-size: 120px; line-height: 1; }
+  ol.recap { list-style: none; counter-reset: r; display: flex; flex-direction: column; gap: 22px; }
+  ol.recap li { counter-increment: r; font-size: 44px; font-weight: 700; line-height: 1.25;
+                background: var(--card); border: 2px solid rgba(46,197,255,.35); border-radius: 20px; padding: 20px 28px 20px 96px; position: relative; }
+  ol.recap li::before { content: counter(r); position: absolute; left: 28px; top: 50%; transform: translateY(-50%);
+                        font-family: "DejaVu Sans Mono", monospace; color: var(--orange); font-size: 46px; font-weight: 800; }
+  .save { display: inline-block; align-self: flex-start; background: var(--orange); color: var(--navy);
+          font-weight: 800; font-size: 54px; border-radius: 60px; padding: 26px 56px; }
+  .pic { font-size: 130px; line-height: 1; }
+  .out { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 40px; color: var(--green);
+         background: rgba(2,6,14,.92); border: 2px solid rgba(60,220,120,.5); border-radius: 20px; padding: 20px 36px; white-space: pre; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">1/10</div>
+  <div class="kicker">Coding foundations</div>
+  <h1>LOOPS: THE <span class="c">CHEAT SHEET</span></h1>
+  <p class="sub">Repeat things without writing them again.<br>In 8 swipes. →</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s2">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">2/10</div>
+  <div class="pic">🍽️</div>
+  <h2>Wash <span class="o">100 plates</span>.</h2>
+  <p>Would you write "wash a plate" 100 times? Code doesn't either. It uses a <span class="c">loop</span>.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s3">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">3/10</div>
+  <div class="kicker">The idea</div>
+  <div class="pic">🏃</div>
+  <h2>A loop = <span class="c">"do it again"</span></h2>
+  <p>Like running laps on a track: run a lap, check if you're done, run again.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s4">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">4/10</div>
+  <div class="kicker">Step 1 · for</div>
+  <h2>for: repeat a <span class="c">set number</span> of times</h2>
+  <p>Do 3 laps, then stop. The word range(3) means "3 times".</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span><span class="o">for</span> lap <span class="o">in</span> range(3):
+    print("Lap")</div>
+  <div class="out">Lap
+Lap
+Lap</div>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s5">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">5/10</div>
+  <div class="kicker">Step 2 · while</div>
+  <div class="pic">🥛</div>
+  <h2>while: keep going while it's <span class="c">True</span></h2>
+  <p>Fill the glass while it isn't full. It checks before every round.</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span>glass = 0
+<span class="o">while</span> glass &lt; 3:
+    glass = glass + 1</div>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s6">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">6/10</div>
+  <div class="kicker">Step 3 · break</div>
+  <div class="pic">🚌</div>
+  <h2>break: <span class="o">stop</span> the whole loop</h2>
+  <p>Looking for a free seat on the bus? Found one: stop looking. The word break leaves the loop right away.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s7">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">7/10</div>
+  <div class="kicker">Step 4 · continue</div>
+  <div class="pic">🎵</div>
+  <h2>continue: <span class="c">skip</span> this round</h2>
+  <p>A song you don't like comes on? Skip it, and the playlist keeps playing. The word continue skips just one round.</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s8">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">8/10</div>
+  <div class="kicker">Don't do this</div>
+  <h2>Nothing changes = <span class="o">never stops</span></h2>
+  <p>This glass never gets fuller, so the loop runs forever: an <span class="o">infinite loop</span>.</p>
+  <div class="code"><span class="dots"><span style="color:#ff5f56">●</span><span style="color:#ffbd2e">●</span><span style="color:#27c93f">●</span></span>glass = 0
+<span class="o">while</span> glass &lt; 3:
+    print("Filling")</div>
+  <p class="sub">Fix: change something each round (glass = glass + 1).</p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s9">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">9/10</div>
+  <div class="kicker">Recap · screenshot this</div>
+  <h2>Loops in 5 lines</h2>
+  <ol class="recap">
+    <li>A loop repeats steps for you</li>
+    <li><span class="o">for</span>: a set number of times</li>
+    <li><span class="o">while</span>: as long as it's True</li>
+    <li><span class="o">break</span> stops, <span class="c">continue</span> skips one</li>
+    <li>Change something each round, or it never ends</li>
+  </ol>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+<section class="slide" id="s10">
+  <div class="badge">THE CODING MECHANIC</div><div class="num">10/10</div>
+  <h2>Save this for the next time you <span class="o">repeat</span> something.</h2>
+  <div class="save">SAVE 🔖</div>
+  <p class="sub">A new coding concept every day, explained simply.<br><span class="c">@thecoding_mechanic</span></p>
+  <div class="gear"></div><div class="handle">@thecoding_mechanic</div>
+</section>
+
+</body>
+</html>

@@ -33,7 +33,7 @@ def tool(rel, *args, text=None):
 
 SPOKEN_FAIL = [(r"[=<>*%\[\]{}`#_|\\^~]", "code symbol"), (r"\w/\w", "slash"), (r"[()]", "brackets"),
                (r"\b(e\.g|i\.e|etc)\b\.?", "abbreviation"), (r"\bvs\.?\b", "'vs' (say 'versus')")]
-SPOKEN_FAIL += [(r"\bPython\b", "names Python (we teach concepts, not a language: say 'code' or 'the computer')")]
+SPOKEN_FAIL += [(r"\b(Python|JavaScript|Java|TypeScript|C\+\+|C#|Ruby|Rust|Golang|Kotlin|Swift)\b", "names a programming language (we teach fundamentals: say 'code' or 'the computer')")]
 SPOKEN_WARN = [(r"—|--", "em dash (use a comma or a full stop)"),
                (r"\b(an|the) (if|else|elif)\b(?! (statement|check|block|chain|line|part|keyword|if))",
                 "bare keyword (say 'an if statement', 'the else block')")]
@@ -70,9 +70,10 @@ def spoken(ep):
     from render import speakable
     fails, warns = [], []
     for i, sc in enumerate(ep["scenes"]):
-        for key in ("vo", "vo_answer"):
-            if not sc.get(key): continue
-            said = speakable(sc[key].replace("[pause]", " "), ep.get("say"))   # [pause] = a deliberate beat
+        lines = [(k, sc[k]) for k in ("vo", "vo_answer") if sc.get(k)]
+        lines += [(f"beat {j + 1}", b["vo"]) for j, b in enumerate(sc.get("beats", []))]
+        for key, text in lines:
+            said = speakable(text.replace("[pause]", " "), ep.get("say"))   # [pause] = a deliberate beat
             where = f"scene {i + 1} {key}"
             for pat, what in SPOKEN_FAIL:
                 if re.search(pat, said): fails.append(f"{where}: {what}: {said!r}")
@@ -93,7 +94,10 @@ STANDARD_FROM = 22
 ARCHETYPES = {"prediction", "code-trap", "challenge", "surprise", "mistake", "comparison", "real-world",
               "mystery", "myth-busting", "visual-transformation"}
 ENDINGS = {"takeaway", "contrast", "challenge", "application", "series", "cta"}
-CRITERIA = ("stop", "curiosity", "clarity", "visual", "relevance")
+CRITERIA_OLD = ("stop", "curiosity", "clarity", "visual", "relevance")
+# from EP28 (14-day experiment, docs/EXPERIMENT_14DAY.md): scored out of 25 on these
+CRITERIA_NEW = ("movement", "relatability", "curiosity", "clarity", "relevance")
+CRITERIA = CRITERIA_OLD
 GAP_QUESTIONS = ("curiosity_gap", "viewer_wants", "answered_in_video", "works_standalone", "silent_first_frame")
 BANNED_OPENERS = [r"^today\b", r"^in python\b", r"^in programming\b", r"^let'?s (understand|learn|talk)",
                   r"^have you ever wondered", r"^welcome\b", r"^hi\b", r"^hello\b", r"^hey\b",
@@ -101,13 +105,14 @@ BANNED_OPENERS = [r"^today\b", r"^in python\b", r"^in programming\b", r"^let'?s 
 MAX_SCREEN_WORDS = 12          # one on-screen text line: no paragraphs
 
 
-def total(c): return sum(int(c["scores"][k]) for k in CRITERIA)
+def total(c): return sum(int(v) for v in c["scores"].values())
 
 
 def standard(ep, eps):
     """Problems with an episode's brief against the production standard; [] if it passes."""
     if ep["id"] < STANDARD_FROM: return []
     b = ep.get("brief"); p = []
+    CRITERIA = CRITERIA_NEW if ep["id"] >= 28 else CRITERIA_OLD
     if not b: return ["no brief (docs/PRODUCTION_STANDARD.md section 10)"]
     for k in ("objective", "payoff", "archetype", "ending"):
         if not b.get(k): p.append(f"brief.{k} missing")
@@ -152,13 +157,16 @@ def standard(ep, eps):
     if (s0["type"] in ("quiz", "ask") or s0.get("countdown")) and not b.get("guessable_because"):
         p.append("the opening asks for a guess with a countdown: add brief.guessable_because (how a "
                  "beginner works it out without the new concept), or show the result first and ask how")
-    real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask") or s.get("real_life")]
+    real = [i for i, s in enumerate(ep["scenes"]) if s["type"] in ("analogy", "chars", "ask", "card", "form", "board", "notice") or s.get("real_life")]
     if not real: p.append("no real-world analogy scene (analogy, chars, ask, or real_life: true)")
     elif real[0] > 2: p.append("the real-world analogy must come within the first three scenes")
     # not too much code (22 Nov): at most 2 scenes that show code; the rest is pictures and plain words
     if ep["id"] >= 25:
         n_code = sum(1 for s in ep["scenes"] if s["type"] in ("code", "run", "quiz"))
         if n_code > 2: p.append(f"{n_code} code scenes: at most 2 (show uses and mistakes as pictures, not more code)")
+    # 14-day experiment (26 Nov): something moves from frame one, so no static title card opening
+    if ep["id"] >= 28 and ep["scenes"][0]["type"] in ("hook", "statement"):
+        p.append("opens on a static title card: open on something happening (docs/EXPERIMENT_14DAY.md)")
     first = ep["scenes"][0]["vo"].strip().lower()
     for pat in BANNED_OPENERS:
         if re.search(pat, first): p.append(f"opener matches a banned pattern ({pat}): hook before explanation")
@@ -167,6 +175,11 @@ def standard(ep, eps):
             v = s.get(k)
             if isinstance(v, str) and len(re.sub(r"\{[co]:|\}", "", v).split()) > MAX_SCREEN_WORDS:
                 p.append(f"{s['type']}.{k} is over {MAX_SCREEN_WORDS} words on screen")
+        for b in s.get("beats", []):
+            for k in ("text", "note"):
+                v = b.get(k)
+                if isinstance(v, str) and len(re.sub(r"\{[co]:|\}", "", v).split()) > MAX_SCREEN_WORDS:
+                    p.append(f"{s['type']} beat {k} is over {MAX_SCREEN_WORDS} words on screen")
         if s["type"] == "statement" and "follow" in s["vo"].lower():
             p.append("no 'follow' asks in the ending (section 7)")
     return p
@@ -174,7 +187,8 @@ def standard(ep, eps):
 
 def lint(ep, eps=None):
     hook = ep["scenes"][0]["vo"].replace("[pause]", " ")
-    script = "\n".join(s["vo"] + (" " + s["vo_answer"] if "vo_answer" in s else "") for s in ep["scenes"]).replace("[pause]", " ")
+    script = "\n".join(" ".join([s["vo"]] + [b["vo"] for b in s.get("beats", [])] + ([s["vo_answer"]] if "vo_answer" in s else []))
+                       for s in ep["scenes"]).replace("[pause]", " ")
     hs = tool("ig-reel/hookscore.py", "--json", text=hook)
     try:
         j = json.loads(hs); score = (j[0] if isinstance(j, list) else j)["score"]

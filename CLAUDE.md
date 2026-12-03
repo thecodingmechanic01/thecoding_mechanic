@@ -17,10 +17,26 @@ A beginner must understand every line the first time they hear it.
 - Before a reel is posted, read every line and ask: would a beginner understand this, exactly as
   heard? If not, rewrite it in simpler words.
 
+## Teach from zero (25 Nov)
+Assume the viewer has never written a single line of code. We teach coding from zero, not coding
+words: never assume a viewer knows a word because programmers use it every day. Every new coding
+word is explained in plain words the moment it appears.
+
+## Daily reel (from EP33, 2 Dec)
+**The owner writes the script every day.** Claude checks it (don't rewrite the narration; report fixes),
+voices it with **ElevenLabs** (Bella, `eleven_v4`, through the owner's ElevenLabs MCP, never Composio),
+and builds a story reel in HyperFrames. Steps: [docs/WORKFLOW.md](docs/WORKFLOW.md) "Daily reel".
+
+## Language neutral (permanent, from EP33)
+We teach programming fundamentals, not Python. Never name a language in the narration; explain what the
+computer does; Python-style code is fine, but no language-specific keywords (like `global`) or syntax
+lessons. Rule: `content/voice.md` "Scope". Every script gets the six-point review in WORKFLOW.md first.
+
 ## How every reel is made (from EP22)
 **[docs/PRODUCTION_STANDARD.md](docs/PRODUCTION_STANDARD.md)** is permanent. In short:
-- **Structure:** hook → challenge or curiosity question → reveal → **real-world analogy** →
-  explanation → where you'd use it → a common mistake or second layer → payoff.
+- **Structure (from EP27):** everyday life + the problem → **real-world analogy** → introduce the
+  concept → a very small code example → explain every new word → a second layer or common mistake →
+  a simple visual recap.
 - **Fair questions:** ask viewers to guess (with a 5-second countdown) only what they can work out
   without the new concept. For a new concept, show the surprising result first and ask how.
 - **Length:** about a minute of real teaching, 55 to 90 s. Never padding.
@@ -31,11 +47,16 @@ A beginner must understand every line the first time they hear it.
   `pipeline/lint_content.py` fails it if anything is missing.
 - **Words:** [content/voice.md](content/voice.md) (writing for the ear, pronunciation).
 
+## 14-day experiment (26 Nov to 9 Dec)
+The owner's growth brief is in **[docs/EXPERIMENT_14DAY.md](docs/EXPERIMENT_14DAY.md)**: motion from frame one,
+analogy by about 3 to 8 s, about 60 s, hooks scored /25, metrics at 24 h and 72 h, review on 9 Dec.
+
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: up to **EP26** (infinite loops, the rocket countdown; the Loops cluster is done). Next:
-  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)** from EP27 (why functions exist), from
+- Live: EP32 (global scope), EP33, EP35 (lists: adding and removing, 3 Dec) and **EP34** (lists, the numbered lockers; posted 1 Dec ahead of EP33 at the
+  user's request, first reel on the HyperFrames renderer). **EP33** (why globals cause bugs, the owner's script, ElevenLabs voice) posted 2 Dec. Next:
+  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)**, from
   `content/scripts/programming-fundamentals-7-55.md` 11.1 onward.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
