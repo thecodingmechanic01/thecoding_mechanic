@@ -54,17 +54,17 @@ analogy by about 3 to 8 s, about 60 s, hooks scored /25, metrics at 24 h and 72 
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: EP32 (global scope), EP33, EP35 (lists: adding and removing, 3 Dec) and **EP34** (lists, the numbered lockers; posted 1 Dec ahead of EP33 at the
-  user's request, first reel on the HyperFrames renderer). **EP33** (why globals cause bugs, the owner's script, ElevenLabs voice) posted 2 Dec. Next:
-  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)**, from
-  `content/scripts/programming-fundamentals-7-55.md` 11.1 onward.
+- Live: EP15 to EP35 (latest: EP35, lists: adding and removing, 3 Dec). EP33 and EP35 are the owner's
+  story reels (ElevenLabs voice). Next: **EP36** (going through a list, outline 13.3), from
+  **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)**.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
 
 ## Quality gate (23 Nov)
 - **Nothing posts until the user has watched the final video.** Render a day ahead; send the video
   and its review sheet (every narration line with its start time). "Release now" still means the
-  user has seen it first.
+  user has seen it first. When the owner approves a video, record `approved` in `topics.json`
+  (WORKFLOW.md "Daily reel" step 7); the scheduled run posts only approved episodes.
 - New example every episode; never reuse an earlier episode's example or analogy.
 
 ## Posting

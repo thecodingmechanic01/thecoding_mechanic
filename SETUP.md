@@ -1,7 +1,7 @@
 # Setup: use this project with any account
 
-This repo turns scripts into narrated reels of about a minute (Kokoro voice, Python renderer) and posts
-them to Instagram Reels and YouTube Shorts. Everything account-specific lives in one file,
+This repo turns the owner's scripts into narrated story reels of about a minute (ElevenLabs voice,
+HyperFrames renderer) and posts them to Instagram Reels and YouTube Shorts. Everything account-specific lives in one file,
 `config/account.json`. Follow these steps to run it for your own brand.
 
 ## 1. Get the code
@@ -55,22 +55,19 @@ Check only: `python3 scripts/setup_account.py --check`.
 The brand name appears in the badge on every reel and the handle on the closing card.
 
 ## 6. Make your first reel
-**Daily story reels (current, from EP33):** the owner writes the script; Claude reviews it, voices it with
-ElevenLabs and builds it in HyperFrames. The steps are in `docs/WORKFLOW.md` "Daily reel".
+**Daily story reels (the current way, from EP33):** the owner writes the script; Claude reviews it, voices
+it with ElevenLabs and builds it in HyperFrames, then sends the video for the owner to watch. The steps
+are in `docs/WORKFLOW.md` "Daily reel".
 
-**Older template reels** (Kokoro voice, `topics.json` scenes):
-```bash
-python3 pipeline/lint_content.py 20     # spoken-clarity and pronunciation checks
-python3 pipeline/run_daily.py --id 20   # renders output/ep20/ep20.mp4 and runs QA
-```
-Look at `output/ep20/contact_sheet.png`, watch the video, then ask Claude to post it ("post ep20").
-Episodes live in `content/topics.json`; replace them with your own topics (format: docs/WORKFLOW.md).
+The older template reels (Kokoro voice, `topics.json` scenes, `pipeline/run_daily.py`) are legacy, kept
+only to re-render old episodes: `docs/WORKFLOW.md` "Legacy pipeline".
 
-## 7. Post automatically, once a day
-Copy the prompt in `docs/SCHEDULE_PROMPTS.md` into a cloud session. Each run posts the next
-episode to Instagram and YouTube, prepares the one after, writes new episodes from
-`content/scripts/` when the queue runs low, and schedules the next run. Set your posting times in
-`posting_times_utc` (reels) and `carousel_times_utc` (carousels) in the config.
+## 7. Post on schedule, once a day
+When the owner approves a finished video, Claude records the approval in `topics.json`
+(`docs/WORKFLOW.md` "Daily reel" step 7). The daily prompt in `docs/SCHEDULE_PROMPTS.md` then posts
+approved reels only, at the time in `posting_times_utc`, pulls the 24 h and 72 h numbers and replies to
+comments. It never writes or renders an episode. The evening carousel prompt prepares the slides for
+the owner to post from the Instagram app (`carousel_times_utc`).
 
 ## What each file is for
 | File | What it does |
@@ -81,9 +78,9 @@ episode to Instagram and YouTube, prepares the one after, writes new episodes fr
 | `content/topics.json` | Every episode: scenes, narration, caption, posting record |
 | `content/scripts/` | Source scripts that new episodes are built from |
 | `content/pronunciations.json` | Respellings so Kokoro says tech words correctly |
-| `pipeline/render.py` | Builds the reel: visuals and the Kokoro voice (no music) |
+| `pipeline/render.py` | Legacy: builds a scenes reel with the Kokoro voice (old episodes only) |
 | `pipeline/lint_content.py` | Clarity, pronunciation and caption checks before rendering |
-| `pipeline/run_daily.py` | Lint, render and QA for one episode |
+| `pipeline/run_daily.py` | Legacy: lint, render and QA for one scenes episode |
 | `scripts/upload_to_composio.sh` | Uploads a finished reel to Composio storage for posting |
 
 ## Good to know

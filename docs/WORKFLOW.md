@@ -1,38 +1,14 @@
 # The workflow
 
-How an episode goes from idea to a posted reel. **What a reel must contain** (structure, hooks,
-analogy, length, endings) is in `docs/PRODUCTION_STANDARD.md`; **which rules are current** is in
-`docs/DECISIONS.md`. This file covers the steps and the tools.
+How an episode goes from the owner's script to a posted reel. **What a reel must contain** is in
+`docs/PRODUCTION_STANDARD.md`; **which rules are current** is in `docs/DECISIONS.md`. This file covers
+the steps and the tools.
 
-```
- 1 PLAN ─► 2 BRIEF ─► 3 WRITE ─► 4 CHECK ─► 5 VOICE + RENDER ─► 6 QA ─► 7 POST ─► 8 MEASURE ─┐
-    ▲                                       └──── pipeline/run_daily.py ────┘                  │
-    └───────────────────────── review every 3 reels / weekly ◄──────────────────────────────┘
-```
-
-| Step | Tool | Input → output |
-|---|---|---|
-| 1 Plan | `docs/PLAN_NEXT_10.md` | the next topic, its hook archetype, analogy, opening scene and ending |
-| 2 Brief | `content/topics.json` → `brief` | objective, payoff, five hook-readiness answers, 3 scored hooks, analogy and what maps to what, application, mistake or second layer, ending |
-| 3 Write | `content/topics.json` → `scenes`, `caption` | narration per `content/voice.md`; scenes per the standard |
-| 4 Check | `pipeline/lint_content.py` | brief complete, banned openers, rotation, analogy, on-screen text length, pronunciation, caption rules → `output/ep<id>/content_report.txt` |
-| 5 Voice + render | `pipeline/render.py` (Kokoro `af_heart`, speed 0.9) | `output/ep<id>/ep<id>.mp4`, 1080×1920, 30 fps; scene length follows the narration |
-| 6 QA | `pipeline/qa.py` + a frame grid by eye | format, 55 to 90 s from EP22, about −14 LUFS, `contact_sheet.png`; nothing runs off a card; run every code example and check it prints what the narration says |
-| 7 Post | Composio (see below) | Instagram Reel + YouTube Short; record `posted` in `topics.json` |
-| 8 Measure | Composio insights → `content/research/metrics.csv` | per reel: views, reach, skip rate, average watch, % watched, likes, comments, saves, shares |
-
-## Commands
-```bash
-python3 pipeline/lint_content.py            # check every unposted episode (fast, no render)
-python3 pipeline/lint_content.py 22         # one episode
-python3 pipeline/run_daily.py               # check → voice → render → QA the next unposted episode
-python3 pipeline/run_daily.py --id 22       # a specific episode
-python3 pipeline/qa.py 22                   # QA an existing render again
-```
-On Windows use `.venv\Scripts\python` instead of `python3` (set up with `scripts/setup.ps1`).
-In a Claude cloud session run `bash scripts/setup_cloud.sh` once per container first: it installs
-kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked there), and the
-renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
+**Current path (from EP33): "Daily reel" below.** The owner writes the script; Claude checks it, voices
+it with ElevenLabs and builds a HyperFrames story reel; the owner watches it and approves it; then it
+is posted. The older `topics.json` scenes pipeline (Kokoro, `render.py`, `render_hf.py`,
+`run_daily.py`) made EP15 to EP32 and EP34. It is **legacy**: kept to re-render old episodes and as a
+regression check, never used for a new episode. Its steps are under "Legacy pipeline".
 
 ## Daily reel (from EP33, 2 Dec): the owner's script, ElevenLabs voice, story reel
 1. **Script:** the owner sends it (timed sections, narration, on-screen text, visuals). Review it before
@@ -61,9 +37,45 @@ renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes
 5. **Render:** `npx -y hyperframes@0.10.2 render --output ../silent.mp4` in `hf/` (about 4 min for 60 s), then
    mux: `ffmpeg -i silent.mp4 -i vo.wav -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 18
    -af "apad,loudnorm=I=-14:TP=-1.5:LRA=11" -t <len> -c:a aac -b:a 192k ep<id>.mp4`.
-6. **Check:** a contact sheet of frames (overlaps, hidden captions), fix, then send to the owner. Post only on "post".
+6. **Check:** a contact sheet of frames (overlaps, hidden captions), fix, then send the video and its review
+   sheet to the owner.
+7. **Approve:** when the owner says "post" (or "approved"), upload that exact file to Composio storage and
+   add `"approved": {date, by, video, sha256, s3key, length_s}` to the episode in `content/topics.json`;
+   commit and push. Then post now if the owner asked to, or leave it for the scheduled 12:47 pm IST run
+   (`docs/SCHEDULE_PROMPTS.md`), which posts only approved episodes.
 
-## New renderer: HyperFrames (30 Nov, being tried)
+## Legacy pipeline (EP32 and earlier; not for new episodes)
+
+```
+ 1 PLAN ─► 2 BRIEF ─► 3 WRITE ─► 4 CHECK ─► 5 VOICE + RENDER ─► 6 QA ─► 7 POST ─► 8 MEASURE
+                                            └──── pipeline/run_daily.py ────┘
+```
+
+| Step | Tool | Input → output |
+|---|---|---|
+| 1 Plan | `docs/PLAN_NEXT_10.md` | the next topic, its hook archetype, analogy, opening scene and ending |
+| 2 Brief | `content/topics.json` → `brief` | objective, payoff, five hook-readiness answers, 3 scored hooks, analogy and what maps to what, application, mistake or second layer, ending |
+| 3 Write | `content/topics.json` → `scenes`, `caption` | narration per `content/voice.md`; scenes per the standard |
+| 4 Check | `pipeline/lint_content.py` | brief complete, banned openers, rotation, analogy, on-screen text length, pronunciation, caption rules → `output/ep<id>/content_report.txt` |
+| 5 Voice + render | `pipeline/render.py` (Kokoro `af_heart`, speed 0.9) | `output/ep<id>/ep<id>.mp4`, 1080×1920, 30 fps; scene length follows the narration |
+| 6 QA | `pipeline/qa.py` + a frame grid by eye | format, 55 to 90 s from EP22, about −14 LUFS, `contact_sheet.png`; nothing runs off a card; run every code example and check it prints what the narration says |
+| 7 Post | Composio (see below) | Instagram Reel + YouTube Short; record `posted` in `topics.json` |
+| 8 Measure | Composio insights → `content/research/metrics.csv` | per reel: views, reach, skip rate, average watch, % watched, likes, comments, saves, shares |
+
+### Legacy commands
+```bash
+python3 pipeline/lint_content.py            # check every unposted episode (fast, no render)
+python3 pipeline/lint_content.py 22         # one episode
+python3 pipeline/run_daily.py               # check → voice → render → QA the next unposted episode
+python3 pipeline/run_daily.py --id 22       # a specific episode
+python3 pipeline/qa.py 22                   # QA an existing render again
+```
+On Windows use `.venv\Scripts\python` instead of `python3` (set up with `scripts/setup.ps1`).
+In a Claude cloud session run `bash scripts/setup_cloud.sh` once per container first: it installs
+kokoro-onnx and the model files from GitHub releases (Hugging Face is blocked there), and the
+renderer uses Linux stand-in fonts. A one-minute reel renders in about 2 minutes in the cloud.
+
+### Legacy: the scenes renderer on HyperFrames (`render_hf.py`, made EP34)
 `python3 pipeline/render_hf.py --id <n>` (or `--spec file.json` for a draft) builds each scene as a web
 page (HTML + GSAP) and renders it with HyperFrames (Node 22, `npx hyperframes@0.10.2`), then adds the
 same Kokoro voice. Real camera moves (zoom, pan), one yellow highlight at a time, scenes that flow
@@ -71,7 +83,7 @@ instead of slides. Same narration checks and review sheet as render.py. Scene ty
 documented at the top of `pipeline/render_hf.py`; the HTML project stays in `output/ep<id>/hf/`.
 First episode made with it: the EP34 draft, `content/drafts/ep34_lists_hf.json`.
 
-## Scenes (`content/topics.json`)
+### Legacy: scenes (`content/topics.json`)
 Episode fields: `id`, `slug`, `title`, `keywords` (2 search phrases that must appear in the caption),
 `brief`, `scenes`, `caption`, and `posted` once it's live. Colour words with `{c:cyan}` / `{o:orange}`.
 
@@ -109,10 +121,11 @@ The exact steps, including the double-post check, are in `docs/SCHEDULE_PROMPTS.
    category 27). Titles and tags name the concept, not a language.
 5. Add `"posted": {date, media_id, time_utc, slot, permalink, youtube_id}` to the episode and push.
 
+Only an episode with an `approved` record is posted.
 Rules: one reel a day at 07:17 UTC (12:47 pm IST) and one carousel at 14:00 UTC (7:30 pm IST)
 (docs/CAROUSEL_STANDARD.md); render once, publish once;
-never delete and repost. Posting waits for the user's yes unless they have authorized the scheduled
-runs (SCHEDULE_PROMPTS.md).
+never delete and repost. Posting always waits for the owner's approval of the
+finished video; the scheduled run posts only what is already approved.
 
 ## Review
 - **After each post (24 h and 72 h, docs/EXPERIMENT_14DAY.md):** pull insights for every reel through Composio

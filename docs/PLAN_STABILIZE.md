@@ -1,6 +1,9 @@
 # Stabilization plan for the story-reel workflow (3 Dec 2026)
 
-**Status: proposal. Nothing here is a rule until the owner approves it.** Once a work package is
+**Status (3 Dec):** the owner approved WP1, WP6 and the WP5 backfill. **Done:** WP1 (the approval
+is an `approved` record in `topics.json` for now; it moves into `state.json` with WP3), WP6, and the
+Instagram part of the WP5 backfill. **Still to do:** the YouTube part of the backfill (daily quota),
+WP2 to WP4, `hook_report.py`, WP7. The rest is still a proposal. Once a work package is
 approved and done, record it in `docs/DECISIONS.md` and the file that defines the rule.
 
 **Scope:** make today's workflow (the owner's script, ElevenLabs voice, HyperFrames story reel)

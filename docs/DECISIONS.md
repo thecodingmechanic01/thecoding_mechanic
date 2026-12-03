@@ -5,11 +5,11 @@ session has to piece it together from older notes. When a new decision is made: 
 history, mark what it replaces as superseded, and update the "Current rules" list. Don't append
 amendments to other docs.
 
-Last cleaned up: 25 Nov 2026.
+Last cleaned up: 3 Dec 2026.
 
 ---
 
-## Current rules (as of 2 Dec 2026)
+## Current rules (as of 3 Dec 2026)
 
 | Topic | Rule | Defined in |
 |---|---|---|
@@ -31,6 +31,7 @@ Last cleaned up: 25 Nov 2026.
 | Carousels | One every evening at 7:30 pm IST: a normal **carousel post with music** (10 slides, 1080×1350). The API can't add music, so Claude prepares the slides, caption and a music mood and sends them; the user posts from the Instagram app and picks the track. | `docs/CAROUSEL_STANDARD.md` |
 | Code on screen | **At most two code scenes per reel** (from EP25); uses and mistakes are shown as pictures and plain words. Keywords are always "the word break", explained in plain words the moment they appear. | `PRODUCTION_STANDARD.md` §1, `content/voice.md` |
 | Review | **Nothing posts until the user has watched the final video.** Render a day ahead and send the video with its review sheet (`output/ep<id>/review_sheet.md`: every line and when it starts). Never reuse an earlier episode's example. | this file, `content/voice.md` |
+| Approval and scheduled posting | **From 3 Dec:** when the owner approves a finished video, Claude uploads that exact file to Composio storage and records `approved` (date, video, sha256, s3key, length) in `topics.json`. The scheduled daily run posts **only** approved episodes; it never writes, voices or renders one. The old `topics.json` scenes pipeline (Kokoro, `run_daily.py`) is legacy: old episodes and regression checks only. | `docs/SCHEDULE_PROMPTS.md`, `docs/WORKFLOW.md` "Daily reel" |
 | Narration | Written for the ear (if it feels rushed, say less; never slow the voice or stretch the gaps): no symbols, "the word and" (never "and and or"), short sentences, every word the voice can say. | `content/voice.md` |
 | Brief | Each episode from EP22 has a `brief` in `topics.json`; `pipeline/lint_content.py` fails it if anything is missing. | `PRODUCTION_STANDARD.md` §10 |
 | Comments | Reply to every comment, warmly: praise the attempt, give the answer and the reason, and find what was right about a wrong answer. Never just "wrong". | `content/voice.md` "Replying to comments" |
@@ -52,8 +53,9 @@ last 10 reels), not generic benchmarks.
 | Saves + shares per reel | 0 to 1 | 2 or more |
 | Follows per 1,000 views | about 5 | 10 or more (the main goal) |
 
-**Next review: 26 Nov 2026.** Compare EP22 onward (the production standard) with EP20 and EP21
-(the older 60 s format). Raw numbers: `content/research/metrics.csv`.
+**Next review: 9 Dec 2026** (the end of the 14-day experiment, `docs/EXPERIMENT_14DAY.md`). Raw numbers:
+`content/research/metrics.csv`, which from 3 Dec also records skip rate, hook type, renderer, the actual
+posting time and the reel's age at the pull. Earlier rows leave those blank.
 
 ## Where things are recorded
 
@@ -65,6 +67,7 @@ last 10 reels), not generic benchmarks.
 | Look and sound of the video | `docs/STYLE.md` |
 | Pipeline steps, commands, posting | `docs/WORKFLOW.md`, `docs/SCHEDULE_PROMPTS.md` |
 | The next 10 episodes | `docs/PLAN_NEXT_10.md` |
+| Stabilization plan for the story workflow (proposal) | `docs/PLAN_STABILIZE.md` |
 | Every episode (scripts, briefs, what's posted) | `content/topics.json` (`posted` field = live) |
 | Numbers per reel | `content/research/metrics.csv` (current); `analytics/posts.csv` (17 Nov snapshot of the older text reels) |
 | Analyses behind decisions (data only) | `content/research/analytics-2026-11-19.md`, `channel-research.md`, `attention-ideas-2026-11-20.md`, `posting-time-test.md` |
@@ -77,6 +80,7 @@ Status: **current**, **superseded** (replaced; don't follow), or **done** (one-o
 
 | Date | Decision | Status | Why |
 |---|---|---|---|
+| 3 Dec | The scheduled daily run posts only owner-approved episodes (an `approved` record in `topics.json`); it no longer renders with Kokoro or writes new episodes. The `topics.json` scenes pipeline becomes legacy. metrics.csv gains skip rate, follows, hook type, renderer, posting time and age | **current** | The owner approved the stabilization plan's first steps. The old prompt still said "authorized … without asking" and wrote its own Kokoro episodes when the queue ran low, against the owner-script, ElevenLabs and watch-first rules. Metrics had stopped after EP31 |
 | 2 Dec | Language neutrality made permanent; EP38 to EP40 renamed to general ideas (text as a list of characters; text to a list and back; values you can't change); a six-point review of every script before release | **current** | The owner: "I want the audience to learn how programming works, not accidentally think they are taking a Python course." EP33 and the story test named Python and used `global` |
 | 2 Dec | The owner provides the script every day; Claude checks it, makes the voice with ElevenLabs (Bella, `eleven_v4`) through the owner's MCP and builds a story reel in HyperFrames | **current** | The owner liked the story-format test and EP33: "from now on I will provide the script every day". The owner asked for ElevenLabs instead of Kokoro, and not through Composio |
 | 1 Dec | Earn the surprise: set up the expectation before the unexpected result. Voice emphasis comes from the script (key word last, a pause before every reveal) | **current** | The owner's review of the EP34 draft: "you get the pen, not the bag" came before the viewer knew they wanted the bag |

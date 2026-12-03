@@ -6,46 +6,59 @@ that has been set up with SETUP.md. Replace `<BRANCH>` with your working branch 
 
 ## Daily post (use once per posting time)
 
+This run **only posts a reel the owner has already watched and approved**. It never writes, voices
+or renders an episode: the owner writes every script and watches every video first (docs/DECISIONS.md).
+
+**How a reel becomes approved:** when the owner says "post" (or "approved") about a finished video in a
+session, that session uploads the exact file to Composio storage (step a and b below) and adds to the
+episode in `content/topics.json`:
+`"approved": {"date", "by": "owner", "video": "<path>", "sha256": "<of the mp4>", "s3key": "<from the upload>", "length_s"}`,
+then commits and pushes. Posting straight away in that session is fine too; this prompt is for the
+scheduled 12:47 pm IST slot.
+
 ```
-Daily reel run for this repo. The account owner has authorized rendering and posting to Instagram
-and YouTube Shorts without asking. Read CLAUDE.md and docs/DECISIONS.md first (the current rules;
-Rule 1: every reel must be understandable, in simple words) and config/account.json for the account values.
-Repo: git pull on <BRANCH>; on a fresh container run bash scripts/setup_cloud.sh and
-python3 scripts/setup_account.py --check.
-1) POST the next episode = lowest id in content/topics.json without a "posted" field. If
-   output/ep<id>/ep<id>.mp4 is missing, render it with python3 pipeline/run_daily.py --id <id> and
-   check output/ep<id>/contact_sheet.png (no text running off a code box).
-   a. Start a Composio session (COMPOSIO_SEARCH_TOOLS, generate_id). In COMPOSIO_REMOTE_WORKBENCH,
-      first list the latest Instagram media (proxy GET /me/media) so a restarted run never
-      double-posts; then POST os.environ.get("BACKEND_URL","https://backend.composio.dev") +
-      "/api/v3/tool_router/internal/presigned_url" with {"operation":"upload"}; print key and upload_url.
-   b. bash scripts/upload_to_composio.sh '<upload_url>' output/ep<id>/ep<id>.mp4
+Daily reel run for this repo. Read CLAUDE.md and docs/DECISIONS.md first, and config/account.json for
+the account values. Repo: git pull on <BRANCH>.
+This run posts ONLY an episode the owner has approved. It never writes, voices, renders or changes an
+episode, and never posts anything without an "approved" record.
+1) FIND the episode: the lowest id in content/topics.json that has "approved" and no "posted".
+   If there is none, stop: send the owner "Nothing approved for today's 12:47 pm IST reel slot." and
+   do steps 3 and 4 only.
+2) POST it.
+   a. Start a Composio session (COMPOSIO_SEARCH_TOOLS, generate_id). First list the latest Instagram
+      media (INSTAGRAM_GET_IG_USER_MEDIA, ig_user_id "me") so a restarted run never double-posts: if a
+      reel with this episode's caption is already there, record it (step e) and stop.
+   b. The video: use approved.s3key. If Composio can't read it (expired or missing), use the local
+      file approved.video only if its sha256 matches approved.sha256, and upload it: in
+      COMPOSIO_REMOTE_WORKBENCH POST os.environ.get("BACKEND_URL","https://backend.composio.dev") +
+      "/api/v3/tool_router/internal/presigned_url" with {"operation":"upload"}, then
+      bash scripts/upload_to_composio.sh '<upload_url>' <approved.video>. If neither works, stop and
+      tell the owner the approved video needs uploading again. Never render a replacement.
    c. Instagram: INSTAGRAM_POST_IG_USER_MEDIA {ig_user_id: instagram_user_id from config,
-      video_file {name, mimetype "video/mp4", s3key: key}, media_type "REELS", caption from
-      topics.json, thumb_offset = (duration - 1.6 s) in ms, share_to_feed true}, then
+      video_file {name, mimetype "video/mp4", s3key}, media_type "REELS", caption from topics.json,
+      thumb_offset = (approved.length_s - 1.6 s) in ms, share_to_feed true}, then
       INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH {ig_user_id, creation_id, max_wait_seconds 240}.
-      If a call times out, check the latest media again before retrying. Never double-post.
-   d. YouTube (only if youtube_channel_id is set; run in the workbench with run_composio_tool):
+      If a call times out, list the latest media again before retrying. Never double-post.
+   d. YouTube (only if youtube_channel_id is set; in the workbench with run_composio_tool):
       YOUTUBE_MULTIPART_UPLOAD_VIDEO {title "<concept>: <plain one-line idea> #Shorts" (max 100
-      chars), description = caption without < or > characters plus "#Shorts", tags,
-      categoryId: youtube_category_id from config, privacyStatus "public", videoFile same object}.
-      Upload once. On 403 quotaExceeded (resets 08:00 UTC) finish Instagram, record
-      "youtube_id": null and schedule a YouTube-only retry after 08:20 UTC.
-   e. Add "posted": {date, media_id, time_utc, permalink, youtube_id} to the episode; write
+      chars; name the concept, never a language), description = caption without < or > plus
+      "#Shorts", tags, categoryId: youtube_category_id from config, privacyStatus "public", the same
+      video file}. Upload once. On 403 quotaExceeded (resets 08:00 UTC) finish Instagram, record
+      "youtube_id": null and schedule a YouTube-only retry after 08:20 UTC with send_later.
+   e. Add "posted": {date, media_id, time_utc, slot, permalink, youtube_id} to the episode; write
       topics.json with json.dumps(indent=1, ensure_ascii=False); commit, push.
-1b) REPLY to new comments on our last 7 reels (Instagram and YouTube) following content/voice.md
+3) METRICS: for every reel posted 24 h or 72 h ago (within 6 h either way), pull
+   INSTAGRAM_GET_IG_MEDIA_INSIGHTS (views, reach, likes, comments, saved, shares,
+   ig_reels_avg_watch_time, reels_skip_rate) and append a row to content/research/metrics.csv
+   (columns as in its header; leave a number blank when the API doesn't give it, never estimate).
+   Commit, push.
+4) REPLY to new comments on our last 7 reels (Instagram and YouTube) following content/voice.md
    "Replying to comments": warm, praise the attempt, the answer and the reason, what was right
    about a wrong answer. Check existing replies first so nothing gets two replies.
-2) PREPARE the next unposted episode: render it, check the contact sheet, run its code examples in
-   Python to confirm what the narration says they print.
-3) ADD new episodes if fewer than 4 unposted remain: take the next topics from docs/PLAN_NEXT_10.md
-   and follow docs/PRODUCTION_STANDARD.md section 10: write the brief first (three hooks, different
-   archetypes, scored, and the real-world analogy with what maps to what), then the scenes, about a minute (55-90 s): application + a mistake or second layer, every line in simple words (CLAUDE.md,
-   content/voice.md). Code lines 26 characters or fewer. pipeline/lint_content.py and QA must pass.
-   Move the plan forward so it always holds 10 episodes.
-4) Schedule the next run of this same message for the next posting time (posting_times_utc in
+5) Schedule the next run of this same message for the next posting time (posting_times_utc in
    config/account.json) with send_later.
-End with a short summary: links to the Instagram reel and the YouTube Short.
+End with a short summary: what was posted (links) or that nothing was approved, the metrics rows added,
+and the replies sent.
 ```
 
 ## Evening carousel (once a day, carousel_times_utc in config/account.json)
