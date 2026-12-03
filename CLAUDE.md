@@ -54,7 +54,7 @@ analogy by about 3 to 8 s, about 60 s, hooks scored /25, metrics at 24 h and 72 
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: EP32 (global scope), EP33 and **EP34** (lists, the numbered lockers; posted 1 Dec ahead of EP33 at the
+- Live: EP32 (global scope), EP33, EP35 (lists: adding and removing, 3 Dec) and **EP34** (lists, the numbered lockers; posted 1 Dec ahead of EP33 at the
   user's request, first reel on the HyperFrames renderer). **EP33** (why globals cause bugs, the owner's script, ElevenLabs voice) posted 2 Dec. Next:
   **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)**, from
   `content/scripts/programming-fundamentals-7-55.md` 11.1 onward.

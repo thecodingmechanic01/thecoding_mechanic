@@ -3614,5 +3614,24 @@
    "permalink": "https://www.instagram.com/reel/DgZ1Livh6x1/",
    "youtube_id": "QYBfiMZsceI"
   }
+ },
+ {
+  "id": 35,
+  "slug": "lists-add-remove",
+  "title": "Lists: adding and removing items",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "voice": "elevenlabs bella eleven_v4",
+  "video": "output/ep35_story/ep35.mp4",
+  "page": "content/drafts/stories/ep35_index.html",
+  "caption": "Apple, milk, bread in the basket. Then you remember: there's milk at home. How does a computer keep up? 🧺\n\nLists, explained simply, for anyone starting to learn to code:\n→ a list keeps many items together, in order\n→ you can add a new item to the end\n→ you can take an item out, and the list shrinks\n\nQuick check: start with Apple, Milk, Bread. Add Eggs, remove Milk. What's left? Comment your answer.\n\n#LearnToCode #Lists #CodingForBeginners #TechEducation #CodeNewbie",
+  "posted": {
+   "date": "2026-12-03",
+   "media_id": "18124022075052043",
+   "time_utc": "2026-12-03T04:07:34Z",
+   "slot": "reel 9:37 am IST on the owner's \"push now\"; first fully language-neutral reel",
+   "permalink": "https://www.instagram.com/reel/DgeO6VpBc54/",
+   "youtube_id": null
+  }
  }
 ]
