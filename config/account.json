@@ -6,8 +6,18 @@
   "youtube_channel_id": "UCxLPf6W1aBGqw3diTy59SeA",
   "youtube_category_id": "27",
   "timezone": "Asia/Kolkata",
-  "posting_times_utc": ["07:17"],
-  "carousel_times_utc": ["14:00"],
+  "posting_times_utc": [
+    "07:17"
+  ],
+  "carousel_times_utc": [
+    "14:00"
+  ],
   "voice": "af_heart",
-  "voice_speed": 0.9
+  "voice_speed": 0.9,
+  "voice_engine": "elevenlabs",
+  "elevenlabs_voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "elevenlabs_voice_name": "Bella",
+  "elevenlabs_model": "eleven_v4",
+  "renderer": "hyperframes@0.10.2",
+  "_voice_note": "Daily reels: ElevenLabs through its MCP connector (never Composio), one take per script. voice/voice_speed are the Kokoro fallback."
 }

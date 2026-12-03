@@ -43,13 +43,18 @@ def check(cfg):
     kd = os.environ.get("KOKORO_DIR") or os.path.expanduser("~/.cache/kokoro")
     have = all(os.path.exists(os.path.join(kd, f)) for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"))
     line(have, f"Kokoro voice files in {kd}" + ("" if have else ": run bash scripts/setup_cloud.sh"))
+    import subprocess
+    nv = subprocess.run(["node", "-p", "process.versions.node"], capture_output=True, text=True).stdout.strip() if shutil.which("node") else ""
+    line(nv.split(".")[0].isdigit() and int(nv.split(".")[0]) >= 22, f"Node {nv or 'missing'} (22+ for HyperFrames story reels)")
     print("Account (config/account.json)")
     line(bool(cfg.get("brand_name")), f"brand_name: {cfg.get('brand_name')!r}")
     line(str(cfg.get("handle", "")).startswith("@"), f"handle: {cfg.get('handle')!r}")
     line(str(cfg.get("instagram_user_id", "")).isdigit(), f"instagram_user_id: {cfg.get('instagram_user_id')!r}")
     yt = cfg.get("youtube_channel_id", "")
     print(f"  {'OK  ' if yt.startswith('UC') else 'SKIP'}  youtube_channel_id: {yt!r}" + ("" if yt else " (YouTube posting off)"))
-    print("Posting connections (Instagram, YouTube) are made in Composio, not here: SETUP.md step 3.")
+    line(bool(cfg.get("elevenlabs_voice_id")), f"ElevenLabs voice: {cfg.get('elevenlabs_voice_name')} {cfg.get('elevenlabs_voice_id')!r}, model {cfg.get('elevenlabs_model')!r}")
+    print("Posting connections (Instagram, YouTube) are made in Composio, and the voice in the ElevenLabs")
+    print("connector, not here: SETUP.md steps 3 and 3b.")
     return ok
 
 

@@ -13,7 +13,8 @@ them to Instagram Reels and YouTube Shorts. Everything account-specific lives in
 bash scripts/setup_cloud.sh
 ```
 It installs the Python packages (kokoro-onnx, soundfile, numpy, pillow, cmudict), downloads the
-Kokoro voice files from GitHub, and installs ffmpeg if it's missing. Run it again any time; it skips
+Kokoro voice files from GitHub (the fallback voice), installs ffmpeg if it's missing, and checks that
+Node 22+ and HyperFrames 0.10.2 (the story-reel renderer) are ready. Run it again any time; it skips
 what's already there.
 
 ## 3. Connect your accounts in Composio (free plan is enough)
@@ -23,6 +24,13 @@ Posting goes through [Composio](https://composio.dev), which acts with your own 
 2. In the Composio dashboard, connect **Instagram**. It must be a **Business or Creator** account
    (Instagram app, Settings, Account type). Personal accounts can't post through the API.
 3. Connect **YouTube** with the Google account that owns your channel (optional).
+
+## 3b. Connect ElevenLabs (the voice)
+Daily reels are voiced by ElevenLabs (voice Bella, model `eleven_v4`), through the **ElevenLabs MCP
+connector**, not Composio. Add the ElevenLabs connector to Claude (claude.ai, Settings, Connectors).
+The free plan gives 10,000 credits a month, about 600 to 900 per reel. In a cloud environment, allow the
+host `elevenlabsusercontent.com` (environment settings, Network access) so the audio can be downloaded.
+The voice and model are in `config/account.json` (`elevenlabs_voice_id`, `elevenlabs_model`).
 
 ## 4. Find your account IDs
 Ask Claude in a session with Composio connected:
@@ -47,6 +55,10 @@ Check only: `python3 scripts/setup_account.py --check`.
 The brand name appears in the badge on every reel and the handle on the closing card.
 
 ## 6. Make your first reel
+**Daily story reels (current, from EP33):** the owner writes the script; Claude reviews it, voices it with
+ElevenLabs and builds it in HyperFrames. The steps are in `docs/WORKFLOW.md` "Daily reel".
+
+**Older template reels** (Kokoro voice, `topics.json` scenes):
 ```bash
 python3 pipeline/lint_content.py 20     # spoken-clarity and pronunciation checks
 python3 pipeline/run_daily.py --id 20   # renders output/ep20/ep20.mp4 and runs QA
