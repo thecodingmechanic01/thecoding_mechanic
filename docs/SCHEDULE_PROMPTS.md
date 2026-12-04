@@ -26,6 +26,9 @@ python3 scripts/setup_account.py --check.
       INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH {ig_user_id, creation_id, max_wait_seconds 240}.
       If a call times out, check the latest media again before retrying. Never double-post.
    d. YouTube (only if youtube_channel_id is set; run in the workbench with run_composio_tool):
+      FIRST confirm the connected account is our channel: YOUTUBE_LIST_CHANNELS {mine: true} must return
+      youtube_channel_id from config. If it is any other channel, STOP and tell the user (4 Dec: the
+      Composio YouTube connection had been switched to another channel and EP35 uploaded there).
       YOUTUBE_MULTIPART_UPLOAD_VIDEO {title "<concept>: <plain one-line idea> #Shorts" (max 100
       chars), description = caption without < or > characters plus "#Shorts", tags,
       categoryId: youtube_category_id from config, privacyStatus "public", videoFile same object}.
