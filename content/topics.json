@@ -3647,6 +3647,20 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 71.2
+  "length_s": 71.2,
+  "approved": {
+   "date": "2026-12-05",
+   "by": "owner",
+   "video": "output/ep36_story/ep36.mp4",
+   "sha256": "e76d40abaea799d6bedc0af6d02420252f1be650f33dd029656e0daaf8fdbce3",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_g2ZbgJXp2wp8/files/qd5inar9s0h6",
+   "length_s": 71.2
+  },
+  "youtube": {
+   "id": "D1cShuMTEUc",
+   "time_utc": "2026-12-05T14:29:01Z",
+   "title": "Loops: how a computer goes through a list ✈️ Anna, Ben, Chris. What appears? #Shorts",
+   "note": "Instagram waiting for the owner to reconnect it (OAuth token rejected since 3 Dec)"
+  }
  }
 ]
