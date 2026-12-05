@@ -219,4 +219,15 @@ if __name__ == "__main__":
     every = json.load(open(os.path.join(ROOT, "content", "topics.json"), encoding="utf-8"))
     if len(sys.argv) > 1: eps = [e for e in every if e["id"] == int(sys.argv[1])]
     else: eps = [e for e in every if "posted" not in e]      # posted reels can't change any more
-    sys.exit(0 if all([lint(e, every) for e in eps]) else 1)
+    # Story reels (from EP33) have no scenes: the six-point script review in docs/WORKFLOW.md checks
+    # them. Only their caption rules are checked here.
+    ok = True
+    for e in eps:
+        if "scenes" in e: ok = lint(e, every) and ok; continue
+        tags = len(re.findall(r"#\w+", e.get("caption", "")))
+        bad = [m for m, c in [(f"{tags} hashtags (want 5)", tags != 5),
+                              ("first hashtag isn't #LearnToCode", not re.search(r"#\w+", e.get("caption", "")) or re.search(r"#\w+", e["caption"]).group() != "#LearnToCode"),
+                              ("caption has a language hashtag", re.search(r"#(learn)?python\b", e.get("caption", ""), re.I))] if c]
+        print(f"EP {e['id']:>3}  story reel  tags {tags}  " + ("OK" if not bad else "PROBLEMS: " + "; ".join(bad)))
+        ok = ok and not bad
+    sys.exit(0 if ok else 1)

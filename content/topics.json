@@ -3634,5 +3634,19 @@
    "youtube_id": "M_9R5KMLWCg",
    "youtube_note": "uploaded by the owner from the YouTube app on 4 Dec (API quota was out)"
   }
+ },
+ {
+  "id": 36,
+  "slug": "going-through-a-list",
+  "title": "Loops: going through a list",
+  "caption": "The plane can't leave until every name is checked. 5 names is easy. 500? ✈️\n\nA loop goes through a list one item at a time, in order. It never skips, never repeats, never loses its place.\n\nQuick check: the list is Anna, Ben, Chris. A loop shows each name. What appears on the screen? Comment your answer.\n\n#LearnToCode #Loops #CodingForBeginners #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep36_index.html",
+  "script": "content/drafts/stories/ep36_script.md",
+  "voice_file": "content/drafts/stories/ep36_vo_elevenlabs.mp3",
+  "video": "output/ep36_story/ep36.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 71.2
  }
 ]

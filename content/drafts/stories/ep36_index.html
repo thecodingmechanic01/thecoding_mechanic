@@ -1,0 +1,246 @@
+<!doctype html><html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--yellow:#FFD23C;--white:#F0F6FF;--red:#ff4d4d;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+#ep{position:absolute;right:60px;top:110px;padding:12px 26px;border-radius:30px;background:rgba(255,210,60,.12);color:var(--yellow);font-weight:800;font-size:28px;border:2px solid rgba(255,210,60,.5)}
+#topic{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+.g{position:absolute;inset:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;font-size:62px;opacity:0}
+.y{color:var(--yellow)}.r{color:var(--red)}.gr{color:var(--green)}.cy{color:var(--cyan)}.mono{font-family:"DejaVu Sans Mono",monospace}
+/* airport */
+#win{position:absolute;left:60px;top:400px;width:960px;height:360px;border-radius:24px;overflow:hidden;border:6px solid #33476a;background:linear-gradient(#5aa9e6,#a9d8ff 70%,#cfd8e3 70%)}
+#win .mul{position:absolute;top:0;bottom:0;width:6px;background:#33476a}
+#plane{position:absolute;left:0;top:150px;width:420px;height:120px}
+#plane .bd{position:absolute;left:0;top:40px;width:380px;height:60px;border-radius:30px 60px 60px 30px;background:#f4f7fb;border:4px solid #7d93b2}
+#plane .nose{position:absolute;left:330px;top:46px;width:40px;height:22px;border-radius:0 20px 0 0;background:#2b3e5c}
+#plane .tl{position:absolute;left:8px;top:0;width:60px;height:60px;background:var(--cyan);clip-path:polygon(0 0,40% 0,100% 100%,0 100%)}
+#plane .wg{position:absolute;left:150px;top:74px;width:150px;height:40px;background:#c9d4e3;clip-path:polygon(20% 0,100% 0,60% 100%,0 100%)}
+#plane .wd{position:absolute;top:56px;width:18px;height:16px;border-radius:5px;background:#5aa9e6}
+#sign{position:absolute;right:20px;top:20px;padding:10px 22px;border-radius:12px;background:#0b1830;color:var(--yellow);font-weight:900;font-size:32px;font-family:"DejaVu Sans Mono",monospace}
+#lamp{position:absolute;left:20px;top:20px;padding:10px 22px;border-radius:12px;background:#0b1830;font-weight:900;font-size:30px;color:var(--red)}
+#man{position:absolute;left:70px;top:940px;width:240px;height:560px;z-index:5}
+#man .hd{position:absolute;left:60px;top:0;width:120px;height:120px;border-radius:60px;background:#a86f4c;border:4px solid #6b4128}
+#man .hair{position:absolute;left:56px;top:-6px;width:128px;height:46px;border-radius:64px 64px 10px 10px;background:#1d1410}
+#man .cap{position:absolute;left:48px;top:-24px;width:144px;height:40px;border-radius:20px 20px 4px 4px;background:#1f4fa8;border-bottom:8px solid #163a7d}
+#man .ey{position:absolute;top:58px;width:12px;height:12px;border-radius:6px;background:#1a0f08}
+#man .mo{position:absolute;left:100px;top:86px;width:40px;height:14px;border-bottom:5px solid #1a0f08;border-radius:0 0 20px 20px}
+#man .jk{position:absolute;left:30px;top:116px;width:180px;height:260px;background:#1f4fa8;border-radius:30px 30px 10px 10px}
+#man .tie{position:absolute;left:110px;top:120px;width:20px;height:110px;background:var(--yellow);clip-path:polygon(0 0,100% 0,80% 85%,50% 100%,20% 85%)}
+#man .lg{position:absolute;top:376px;width:30px;height:150px;background:#24324d}
+#man .arm{position:absolute;left:196px;top:140px;width:28px;height:160px;background:#1f4fa8;border-radius:14px;transform:rotate(-40deg);transform-origin:top center}
+#sweat{position:absolute;left:200px;top:20px;width:22px;height:32px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7fd3ff;opacity:0}
+#desk{position:absolute;left:0;right:0;top:1490px;height:70px;background:#33476a;border-top:8px solid #4d6690}
+#plist{position:absolute;left:380px;top:820px;width:640px;height:650px;border-radius:24px;border:4px solid var(--cyan);background:rgba(4,10,22,.94);padding:24px 34px;overflow:hidden;opacity:0}
+#plist h3{font-size:36px;color:var(--cyan);margin-bottom:10px;letter-spacing:1px}
+#rows{position:relative}
+.pr{position:relative;height:100px;font-size:54px;font-weight:900;line-height:100px;padding-left:96px;border-radius:14px}
+.pr .bx{position:absolute;left:8px;top:22px;width:56px;height:56px;border-radius:10px;border:5px solid #6f86ad}
+.pr .tk{position:absolute;left:14px;top:-4px;font-size:64px;color:var(--green);opacity:0}
+#mclip{position:absolute;left:34px;right:34px;top:84px;bottom:20px;overflow:hidden}
+#many{position:absolute;left:0;right:0;top:0;opacity:0}
+#many div{height:52px;font-size:36px;font-weight:700;color:#b8c7e0;border-bottom:2px solid rgba(255,255,255,.08);line-height:52px}
+#cnt{position:absolute;right:20px;top:14px;padding:6px 18px;border-radius:30px;background:var(--red);color:#fff;font-weight:900;font-size:40px;opacity:0}
+.prob{position:absolute;top:1600px;height:96px;padding:0 26px;border-radius:48px;background:rgba(255,77,77,.16);border:4px solid var(--red);font-weight:900;font-size:40px;line-height:88px;opacity:0;white-space:nowrap}
+/* loop */
+#loopv{position:absolute;inset:0;opacity:0}
+.nb{position:absolute;top:900px;width:176px;height:150px;border-radius:20px;border:5px solid var(--cyan);background:rgba(4,10,22,.92);font-weight:900;font-size:42px;text-align:center;line-height:140px}
+.nb i{position:absolute;right:-14px;top:-26px;font-style:normal;font-size:56px;color:var(--green);opacity:0}
+#ring{position:absolute;top:880px;left:52px;width:196px;height:190px;border-radius:26px;border:8px solid var(--yellow);box-shadow:0 0 40px rgba(255,210,60,.7);opacity:0}
+#step{position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:46px;font-weight:900;opacity:0}
+.ok{position:absolute;left:150px;height:96px;padding:0 30px;border-radius:48px;background:rgba(61,220,132,.16);border:4px solid var(--green);font-weight:900;font-size:44px;line-height:88px;opacity:0;white-space:nowrap}
+#cmp{position:absolute;inset:0;opacity:0}
+.stack{position:absolute;top:900px;width:400px;border-radius:22px;border:4px solid var(--cyan);background:rgba(4,10,22,.92);padding:20px;text-align:center}
+.stack b{display:block;font-size:80px;color:var(--yellow)}
+.stack span{font-size:38px;font-weight:800}
+#two{position:absolute;left:90px;top:1270px;width:900px;padding:24px 34px;border-radius:24px;border:4px solid var(--yellow);background:rgba(4,10,22,.95);opacity:0}
+#two .l{opacity:1}
+/* code */
+#code{position:absolute;left:60px;top:300px;width:960px;padding:26px 34px;border-radius:24px;border:4px solid var(--cyan);background:rgba(4,10,22,.95);opacity:0}
+.l{font-family:"DejaVu Sans Mono",monospace;font-weight:700;font-size:40px;height:62px;line-height:62px;white-space:pre;opacity:0;border-radius:8px;padding-left:8px}
+.s{color:#c3e88d}.f{color:var(--cyan)}.k{color:#ff9e64}
+.note{position:absolute;left:60px;right:60px;text-align:center;font-size:40px;font-weight:800;opacity:0}
+.ch{position:absolute;width:960px;left:60px;height:110px;border-radius:22px;border:5px solid #3b4e6b;background:rgba(4,10,22,.9);font-weight:900;font-size:50px;line-height:100px;padding-left:36px;opacity:0}
+#cd{position:absolute;left:440px;top:1400px;width:200px;height:200px;border-radius:100px;border:10px solid var(--yellow);opacity:0}
+#cd span{position:absolute;inset:0;text-align:center;line-height:180px;font-weight:900;font-size:110px;opacity:0}
+#out{position:absolute;left:290px;top:1380px;width:500px;height:300px;border-radius:22px;border:4px solid var(--green);background:#04100a;padding:16px 30px;opacity:0}
+#out h4{font-size:30px;color:var(--green);margin-bottom:4px;letter-spacing:2px}
+#out div{font-family:"DejaVu Sans Mono",monospace;font-size:52px;font-weight:700;height:72px;line-height:72px;opacity:0;color:#d7ffe6}
+#ord{position:absolute;left:0;right:0;top:1720px;text-align:center;font-size:44px;font-weight:900;opacity:0}
+/* end */
+#fin{position:absolute;inset:0;opacity:0}
+.fb{position:absolute;top:900px;width:280px;height:150px;border-radius:20px;border:5px solid var(--green);background:rgba(4,10,22,.92);font-weight:900;font-size:52px;text-align:center;line-height:140px;box-shadow:0 0 40px rgba(61,220,132,.5)}
+.fb i{position:absolute;right:-16px;top:-30px;font-style:normal;font-size:64px;color:var(--green)}
+#gridt{position:absolute;left:390px;top:1230px;width:300px;height:300px;opacity:0}
+#gridt div{position:absolute;width:88px;height:88px;border-radius:14px;border:4px solid var(--cyan);background:rgba(46,197,255,.12)}
+#prog{position:absolute;left:0;bottom:0;height:10px;width:1080px;background:var(--cyan);transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="71.2" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="71.2" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="71.2" data-track-index="1"><div id="badge">THE CODING MECHANIC</div><div id="ep">EP 36</div><div id="topic">LOOPS · GOING THROUGH A LIST</div></div>
+<div class="clip" data-start="0" data-duration="71.2" data-track-index="2">
+<div class="g" id="air">
+ <div id="win"><div class="mul" style="left:318px"></div><div class="mul" style="left:636px"></div>
+  <div id="plane"><div class="tl"></div><div class="bd"></div><div class="nose"></div><div class="wg"></div>
+   <div class="wd" style="left:90px"></div><div class="wd" style="left:130px"></div><div class="wd" style="left:170px"></div><div class="wd" style="left:210px"></div><div class="wd" style="left:250px"></div><div class="wd" style="left:290px"></div></div>
+  <div id="sign">GATE 7 · BOARDING</div><div id="lamp">⛔ CAN'T LEAVE YET</div>
+ </div>
+ <div id="desk"></div>
+ <div id="man"><div class="lg" style="left:80px"></div><div class="lg" style="left:130px"></div><div class="jk"></div><div class="tie"></div><div class="arm"></div><div class="hd"><div class="ey" style="left:34px"></div><div class="ey" style="left:74px"></div></div><div class="hair"></div><div class="cap"></div><div class="mo"></div><div id="sweat"></div></div>
+ <div id="plist"><h3>PASSENGER LIST</h3><div id="cnt">500</div>
+  <div id="rows">
+   <div class="pr" id="p0"><span class="bx"></span><span class="tk">✓</span>Maya</div>
+   <div class="pr" id="p1"><span class="bx"></span><span class="tk">✓</span>Omar</div>
+   <div class="pr" id="p2"><span class="bx"></span><span class="tk">✓</span>Leo</div>
+   <div class="pr" id="p3"><span class="bx"></span><span class="tk">✓</span>Sara</div>
+   <div class="pr" id="p4"><span class="bx"></span><span class="tk">✓</span>Tom</div>
+  </div>
+  <div id="mclip"><div id="many"></div></div>
+ </div>
+ <div class="prob" id="pb0" style="left:40px">✗ missed</div>
+ <div class="prob" id="pb1" style="left:330px">✓✓ repeated</div>
+ <div class="prob" id="pb2" style="left:690px">? lost track</div>
+</div>
+<div class="c" id="c1" style="top:290px;font-size:50px"><span class="y">5</span> PASSENGERS. <span class="y">5</span> NAMES TO CHECK.</div>
+<div class="c" id="c2" style="top:280px">Two names <span class="r">still unchecked!</span></div>
+<div class="c" id="c3" style="top:280px"><span class="r">TOO MANY NAMES!</span></div>
+<div id="loopv">
+ <div class="c" id="c4" style="top:420px;font-size:80px">A <span class="y">LOOP</span></div>
+ <div class="c" id="c5" style="top:560px;font-size:46px">goes through a list, <span class="y">one item at a time</span></div>
+ <div class="nb" id="n0" style="left:62px">Maya<i>✓</i></div><div class="nb" id="n1" style="left:250px">Omar<i>✓</i></div><div class="nb" id="n2" style="left:438px">Leo<i>✓</i></div><div class="nb" id="n3" style="left:626px">Sara<i>✓</i></div><div class="nb" id="n4" style="left:814px">Tom<i>✓</i></div>
+ <div id="ring"></div>
+ <div id="step">ONE ITEM <span class="y">→</span> NEXT ITEM <span class="y">→</span> NEXT ITEM</div>
+ <div class="ok" id="ok0" style="top:1300px">✓ never skips a name</div>
+ <div class="ok" id="ok1" style="top:1420px">✓ never repeats one</div>
+ <div class="ok" id="ok2" style="top:1540px">✓ never loses its place</div>
+</div>
+<div id="cmp">
+ <div class="stack" style="left:90px"><b>3</b><span>names</span></div>
+ <div class="stack" style="left:590px"><b>500</b><span>names</span></div>
+ <div class="c" id="c6" style="top:1160px;font-size:50px">the <span class="y">same two lines</span> check them all</div>
+ <div id="two"><div class="l"><span class="k">for</span> name <span class="k">in</span> names:</div><div class="l">    <span class="f">print</span>(name)</div></div>
+</div>
+<div id="code">
+ <div class="l" id="L0">names = [<span class="s">"Anna"</span>, <span class="s">"Ben"</span>, <span class="s">"Chris"</span>]</div>
+ <div class="l"> </div>
+ <div class="l" id="L2"><span class="k">for</span> name <span class="k">in</span> names:</div>
+ <div class="l" id="L3">    <span class="f">print</span>(name)</div>
+</div>
+<div class="note" id="nt0" style="top:650px"><span class="mono y">for … in</span> = do this once for each name</div>
+<div class="note" id="nt1" style="top:715px"><span class="mono y">print</span> = show it on the screen</div>
+<div class="ch" id="A" style="top:820px">A) Anna only</div>
+<div class="ch" id="B" style="top:950px">B) Anna, Ben, Chris</div>
+<div class="ch" id="C" style="top:1080px">C) Chris only</div>
+<div class="ch" id="D" style="top:1210px">D) Ben, Anna, Chris</div>
+<div id="cd"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+<div id="out"><h4>SCREEN</h4><div id="o0">Anna</div><div id="o1">Ben</div><div id="o2">Chris</div></div>
+<div id="ord"><span class="y">1</span> Anna → <span class="y">2</span> Ben → <span class="y">3</span> Chris</div>
+<div id="fin">
+ <div class="fb" id="f0" style="left:60px">Anna<i>✓</i></div><div class="fb" id="f1" style="left:400px">Ben<i>✓</i></div><div class="fb" id="f2" style="left:740px">Chris<i>✓</i></div>
+ <div class="c" id="c7" style="top:1100px;font-size:50px">Next: <span class="y">rows</span> and <span class="cy">columns?</span></div>
+ <div id="gridt"></div>
+</div>
+<div id="prog"></div>
+</div></div>
+<script>
+// long list for the 500 passengers
+const NM=["Ava","Noah","Zara","Ivan","Mia","Ravi","Lena","Kofi","Yuki","Sam","Nina","Ali","Rosa","Finn","Hana","Jon","Ema","Raj","Ola","Tim"];
+let h=""; for(let i=0;i<40;i++) h+="<div>"+(i+6)+". "+NM[i%NM.length]+"</div>"; document.getElementById("many").innerHTML=h;
+let gh=""; for(let r=0;r<3;r++)for(let c=0;c<3;c++) gh+='<div style="left:'+(c*104)+'px;top:'+(r*104)+'px"></div>'; document.getElementById("gridt").innerHTML=gh;
+const tl=gsap.timeline({paused:true});
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.4},t); if(d) tl.to(id,{opacity:0,duration:.3},d);};
+tl.to("#prog",{scaleX:1,duration:71.2,ease:"none"},0);
+// 0-7.3 the plane taxis to the gate; the list of five
+tl.fromTo("#plane",{x:-430},{x:120,duration:2.4,ease:"power2.out"},0);
+tl.fromTo("#man",{x:-320},{x:0,duration:1.0,ease:"power2.out"},0);
+tl.to("#man",{y:-12,duration:.16,yoyo:true,repeat:5},0);
+tl.fromTo("#sign",{opacity:0},{opacity:1,duration:.3},0.3);
+tl.fromTo("#lamp",{opacity:0},{opacity:1,duration:.3},4.6);
+tl.to("#lamp",{scale:1.08,duration:.25,yoyo:true,repeat:5},4.9);
+tl.fromTo("#plist",{opacity:0,x:80},{opacity:1,x:0,duration:.5},2.3);
+tl.fromTo(".pr",{opacity:0,x:-30},{opacity:1,x:0,duration:.25,stagger:.18},2.6);
+show("#c1",2.4,7.4);
+// 7.8-11 first, second, third ticked
+const tick=(i,t)=>{tl.to("#p"+i,{backgroundColor:"rgba(255,210,60,.22)",duration:.15},t-.25);tl.to("#p"+i+" .tk",{opacity:1,scale:1.2,duration:.2},t);tl.to("#p"+i,{backgroundColor:"rgba(255,210,60,0)",duration:.2},t+.45);};
+tick(0,8.1); tick(1,9.4); tick(2,10.4);
+tl.to("#man .arm",{rotation:-60,duration:.2,yoyo:true,repeat:5},8.0);
+// 11.3-15.8 two more names
+show("#c2",11.5,16.0);
+tl.to("#p3,#p4",{backgroundColor:"rgba(255,77,77,.28)",duration:.25,yoyo:true,repeat:5},11.4);
+tl.to("#p3 .bx,#p4 .bx",{borderColor:"#ff4d4d",duration:.3},11.4);
+// 16.3-19.5 five hundred
+tl.to("#rows",{opacity:0,duration:.3},16.3);
+tl.to("#many",{opacity:1,duration:.3},16.4);
+tl.fromTo("#many",{y:0},{y:-1500,duration:7.5,ease:"none"},16.4);
+tl.fromTo("#cnt",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},17.6);
+show("#c3",17.3,24.2);
+tl.to("#sweat",{opacity:1,duration:.3},18.4);
+tl.to("#sweat",{y:40,duration:.8,repeat:4},18.4);
+// 20-24 miss, repeat, lose track
+tl.fromTo("#pb0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},20.3);
+tl.fromTo("#pb1",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},21.5);
+tl.fromTo("#pb2",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},22.6);
+tl.to("#man .hd",{rotation:-12,duration:.3,yoyo:true,repeat:3},22.6);
+// 24.6-33.5 a loop goes through the list
+tl.to("#air,.prob",{opacity:0,scale:.92,duration:.6},24.4);
+tl.to("#loopv",{opacity:1,duration:.3},24.6);
+show("#c4",24.7,null);
+tl.fromTo(".nb",{opacity:0,y:60},{opacity:1,y:0,duration:.35,stagger:.12},25.0);
+show("#c5",27.3,null);
+tl.to("#ring",{opacity:1,duration:.2},28.4);
+[0,1,2,3,4].forEach(k=>{const t=28.4+k*0.95; tl.to("#ring",{left:52+k*188,duration:.35,ease:"power2.inOut"},t); tl.to("#n"+k+" i",{opacity:1,scale:1.2,duration:.2},t+.35);});
+show("#step",29.0,null);
+tl.to("#ring",{opacity:0,duration:.3},33.4);
+tl.to(".nb",{borderColor:"#3ddc84",duration:.3},33.2);
+// 34-38.6 never skips, repeats, loses its place
+tl.to("#step",{opacity:0,duration:.3},33.8);
+tl.fromTo("#ok0",{opacity:0,x:-60},{opacity:1,x:0,duration:.3},34.2);
+tl.fromTo("#ok1",{opacity:0,x:-60},{opacity:1,x:0,duration:.3},35.5);
+tl.fromTo("#ok2",{opacity:0,x:-60},{opacity:1,x:0,duration:.3},36.8);
+// 39-43.4 three names or five hundred: the same two lines
+tl.to("#loopv",{opacity:0,duration:.4},38.7);
+tl.to("#cmp",{opacity:1,duration:.3},39.0);
+tl.fromTo(".stack",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,stagger:.7,ease:"back.out(1.8)"},39.1);
+show("#c6",41.2,null);
+tl.fromTo("#two",{opacity:0,y:40},{opacity:1,y:0,duration:.4},41.6);
+tl.to("#two",{boxShadow:"0 0 50px rgba(255,210,60,.6)",duration:.3,yoyo:true,repeat:1},42.6);
+tl.to("#cmp",{opacity:0,duration:.4},43.5);
+// 44-52 the code and the question (no highlighting of the output)
+tl.to("#code",{opacity:1,duration:.4},44.0);
+tl.to("#L0",{opacity:1,duration:.3},44.2);
+tl.to("#code .l:nth-child(2)",{opacity:1,duration:.1},44.2);
+tl.to("#L2",{opacity:1,duration:.3},44.6); tl.to("#L3",{opacity:1,duration:.3},44.9);
+const hi=(ids,t,d)=>{tl.to(ids,{backgroundColor:"rgba(255,210,60,.25)",duration:.2},t);tl.to(ids,{backgroundColor:"rgba(255,210,60,0)",duration:.2},d);};
+hi("#L0",45.5,47.1); hi("#L2",47.5,48.9); hi("#L3",48.9,50.3);
+show("#nt0",47.5,null); show("#nt1",48.9,null);
+tl.fromTo(".ch",{opacity:0,x:40},{opacity:1,x:0,duration:.35,stagger:.15},50.8);
+// 52.75-57.65 five seconds to think
+tl.to("#cd",{opacity:1,duration:.3},52.6);
+[0,1,2,3,4].forEach(k=>{tl.fromTo("#cd span:nth-child("+(k+1)+")",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25},52.75+k*.98);
+ tl.to("#cd span:nth-child("+(k+1)+")",{opacity:0,duration:.15},52.75+k*.98+.83);});
+tl.to("#cd",{opacity:0,duration:.3},57.5);
+// 57.7-64 answer B: the loop prints each name in order
+tl.to("#B",{borderColor:"#3ddc84",backgroundColor:"rgba(61,220,132,.25)",scale:1.04,duration:.3},57.9);
+tl.to("#A,#C,#D",{opacity:.25,duration:.3},57.9);
+tl.to("#out",{opacity:1,duration:.3},58.9);
+[0,1,2].forEach(k=>{const t=59.5+k*0.62; tl.to("#L3",{backgroundColor:"rgba(61,220,132,.3)",duration:.12},t-.1); tl.to("#L3",{backgroundColor:"rgba(61,220,132,0)",duration:.15},t+.3);
+ tl.fromTo("#o"+k,{opacity:0,x:-30},{opacity:1,x:0,duration:.25},t);});
+show("#ord",61.8,null);
+// 64.5-71.2 all checked; the plane can leave; next: rows and columns
+tl.to("#code,.note,.ch,#out,#ord",{opacity:0,duration:.5},64.2);
+tl.to("#fin",{opacity:1,duration:.3},64.4);
+tl.fromTo(".fb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,stagger:.2,ease:"back.out(1.8)"},64.5);
+tl.set("#plist,#man,#desk",{opacity:0},64.0);
+tl.set("#lamp",{textContent:"✓ READY TO GO"},64.0); tl.set("#sign",{textContent:"GATE 7 · DEPARTED"},64.0); tl.set("#lamp",{color:"#3ddc84"},64.0);
+tl.set("#air",{scale:1},64.0);
+tl.to("#air",{opacity:1,duration:.4},64.6);
+tl.to("#plane",{x:1100,y:-140,rotation:-12,duration:2.6,ease:"power2.in"},65.2);
+show("#c7",67.0,null);
+tl.fromTo("#gridt",{opacity:0},{opacity:1,duration:.3},67.6);
+tl.fromTo("#gridt div",{scale:0},{scale:1,duration:.25,stagger:.08,ease:"back.out(2)"},67.7);
+tl.to("#root",{opacity:0,y:-30,duration:.8},70.4);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>
