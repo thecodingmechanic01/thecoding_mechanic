@@ -3656,11 +3656,15 @@
    "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_g2ZbgJXp2wp8/files/qd5inar9s0h6",
    "length_s": 71.2
   },
-  "youtube": {
-   "id": "D1cShuMTEUc",
-   "time_utc": "2026-12-05T14:29:01Z",
-   "title": "Loops: how a computer goes through a list ✈️ Anna, Ben, Chris. What appears? #Shorts",
-   "note": "Instagram waiting for the owner to reconnect it (OAuth token rejected since 3 Dec)"
+  "posted": {
+   "date": "2026-12-05",
+   "media_id": "18114482261263658",
+   "time_utc": "2026-12-05T15:54:58Z",
+   "slot": "reel 9:24 pm IST on the owner's \"post the video\" (Instagram waited for a reconnect; the 12:47 slot had passed)",
+   "permalink": "https://www.instagram.com/reel/DgkpbYDBGdR/",
+   "youtube_id": "D1cShuMTEUc",
+   "youtube_time_utc": "2026-12-05T14:29:01Z",
+   "youtube_title": "Loops: how a computer goes through a list ✈️ Anna, Ben, Chris. What appears? #Shorts"
   }
  }
 ]
