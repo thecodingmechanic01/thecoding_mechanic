@@ -1,0 +1,213 @@
+<!doctype html><html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--yellow:#FFD23C;--white:#F0F6FF;--red:#ff4d4d;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans","Noto Color Emoji",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+#ep{position:absolute;right:60px;top:110px;padding:12px 26px;border-radius:30px;background:rgba(255,210,60,.12);color:var(--yellow);font-weight:800;font-size:28px;border:2px solid rgba(255,210,60,.5)}
+#topic{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+.g{position:absolute;inset:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;font-size:62px;opacity:0}
+.y{color:var(--yellow)}.r{color:var(--red)}.gr{color:var(--green)}.cy{color:var(--cyan)}.mono{font-family:"DejaVu Sans Mono",monospace}
+/* map */
+#map{position:absolute;left:180px;top:440px;width:720px;height:720px;border-radius:26px;background:radial-gradient(circle at 40% 35%,#f3dfae,#d9b877 75%,#b98f4e);border:8px solid #8a5a2b;box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0}
+.cell{position:absolute;width:220px;height:220px;border:4px dashed rgba(110,70,30,.55);font-size:110px;text-align:center;line-height:212px}
+.q{position:absolute;inset:0;text-align:center;line-height:212px;font-size:110px;font-weight:900;color:#8a5a2b;opacity:0;font-family:"DejaVu Sans",sans-serif}
+#xm{position:absolute;font-size:120px;color:#c0392b;font-weight:900;opacity:0}
+.band{position:absolute;border:10px solid var(--yellow);border-radius:20px;box-shadow:0 0 40px rgba(255,210,60,.7);background:rgba(255,210,60,.15);opacity:0}
+.cl{position:absolute;width:80px;margin-left:-40px;text-align:center;font-size:56px;font-weight:900;color:var(--yellow);opacity:0}
+.rl{position:absolute;height:80px;margin-top:-40px;line-height:80px;width:80px;text-align:center;font-size:56px;font-weight:900;color:var(--yellow);opacity:0}
+.fig{position:absolute;width:240px;height:460px;z-index:5;opacity:0}
+.fig .hd{position:absolute;left:60px;top:0;width:120px;height:120px;border-radius:60px;border:4px solid #6b4128}
+.fig .ey{position:absolute;top:58px;width:12px;height:12px;border-radius:6px;background:#1a0f08}
+.fig .mo{position:absolute;left:44px;top:84px;width:32px;height:14px;border-bottom:5px solid #1a0f08;border-radius:0 0 20px 20px}
+.fig .hat{position:absolute;left:30px;top:-20px;width:180px;height:40px;border-radius:50%;background:#7a4a1e}
+.fig .hat2{position:absolute;left:66px;top:-54px;width:108px;height:56px;border-radius:40px 40px 6px 6px;background:#8f5a26}
+.fig .jk{position:absolute;left:40px;top:116px;width:160px;height:220px;border-radius:30px 30px 10px 10px}
+.fig .lg{position:absolute;top:336px;width:30px;height:120px;background:#3d2f22}
+.fig .tool{position:absolute;font-size:110px;top:120px;opacity:0}
+#bub{position:absolute;left:470px;top:1225px;padding:18px 34px;border-radius:40px;background:#fff;color:#0b1830;font-weight:900;font-size:50px;opacity:0;white-space:nowrap}
+.chip{position:absolute;top:1260px;height:110px;padding:0 40px;border-radius:55px;border:5px solid var(--yellow);background:rgba(4,10,22,.92);font-weight:900;font-size:54px;line-height:100px;opacity:0;white-space:nowrap}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:56px;font-weight:900;opacity:0}
+/* code */
+#code{position:absolute;left:60px;top:290px;width:960px;padding:22px 34px;border-radius:24px;border:4px solid var(--cyan);background:rgba(4,10,22,.95);opacity:0}
+.l{font-family:"DejaVu Sans Mono","Noto Color Emoji",monospace;font-weight:700;font-size:40px;height:60px;line-height:60px;white-space:pre;opacity:0;border-radius:8px;padding-left:8px}
+.s{color:#c3e88d}.f{color:var(--cyan)}.k{color:#ff9e64}
+.hl{border-radius:8px;padding:0 4px}
+.note{position:absolute;left:40px;right:40px;text-align:center;font-size:40px;font-weight:800;opacity:0}
+.ch{position:absolute;width:960px;left:60px;height:104px;border-radius:22px;border:5px solid #3b4e6b;background:rgba(4,10,22,.9);font-weight:900;font-size:50px;line-height:94px;padding-left:36px;opacity:0}
+#cd{position:absolute;left:440px;top:1420px;width:200px;height:200px;border-radius:100px;border:10px solid var(--yellow);opacity:0}
+#cd span{position:absolute;inset:0;text-align:center;line-height:180px;font-weight:900;font-size:110px;opacity:0}
+#ag{position:absolute;left:330px;top:1020px;width:420px;height:420px;opacity:0}
+#ag .gc{position:absolute;width:140px;height:140px;border:4px solid #3b4e6b;background:rgba(4,10,22,.9);font-size:80px;text-align:center;line-height:132px;border-radius:14px}
+#ag .cl,#ag .rl{opacity:1;font-size:46px}
+.aband{position:absolute;border:8px solid var(--yellow);border-radius:18px;box-shadow:0 0 30px rgba(255,210,60,.7);opacity:0}
+/* end */
+#fin{position:absolute;inset:0;opacity:0}
+#lt{position:absolute;left:0;right:0;top:1500px;text-align:center;opacity:0}
+#lt span{display:inline-block;width:120px;height:130px;margin:0 8px;border-radius:18px;border:5px solid var(--cyan);background:rgba(46,197,255,.12);font-size:76px;font-weight:900;line-height:120px}
+#prog{position:absolute;left:0;bottom:0;height:10px;width:1080px;background:var(--cyan);transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="63.6" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="63.6" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="63.6" data-track-index="1"><div id="badge">THE CODING MECHANIC</div><div id="ep">EP 37</div><div id="topic">GRIDS · ROWS AND COLUMNS</div></div>
+<div class="clip" data-start="0" data-duration="63.6" data-track-index="2">
+<div class="c" id="c0" style="top:268px;font-size:58px"><span class="y">ROWS</span> + <span class="cy">COLUMNS</span> = GRID</div>
+<div class="g" id="story">
+ <div id="map"></div>
+ <div class="band" id="rb"></div><div class="band" id="cb"></div><div class="band" id="xb" style="border-color:var(--green);box-shadow:0 0 40px rgba(61,220,132,.8)"></div>
+ <div class="cl" id="k0" style="left:320px;top:362px">0</div><div class="cl" id="k1" style="left:540px;top:362px">1</div><div class="cl" id="k2" style="left:760px;top:362px">2</div>
+ <div class="rl" id="r0" style="left:90px;top:580px">0</div><div class="rl" id="r1" style="left:90px;top:800px">1</div><div class="rl" id="r2" style="left:90px;top:1020px">2</div>
+ <div class="fig" id="exp" style="left:90px;top:1340px"><div class="lg" style="left:84px"></div><div class="lg" style="left:126px"></div><div class="jk" style="background:#2f7d4f"></div><div class="hd" style="background:#c98b5e"><div class="ey" style="left:34px"></div><div class="ey" style="left:74px"></div><div class="mo"></div></div><div class="hat"></div><div class="hat2"></div></div>
+ <div class="fig" id="fr" style="left:760px;top:1340px"><div class="lg" style="left:84px"></div><div class="lg" style="left:126px"></div><div class="jk" style="background:#b5473a"></div><div class="hd" style="background:#8d5a3b"><div class="ey" style="left:34px"></div><div class="ey" style="left:74px"></div><div class="mo"></div></div><div class="tool" style="left:-70px">⛏️</div></div>
+ <div id="bub">Where do I dig?</div>
+ <div class="tag" id="nine" style="top:1200px"><span class="y">9</span> SQUARES · <span class="y">1</span> TREASURE</div>
+ <div class="chip" id="ch1" style="left:140px">1. ROW</div><div class="chip" id="ch2" style="left:560px">2. COLUMN</div>
+ <div class="tag" id="z0" style="top:1250px">Computers count from <span class="y">0</span></div>
+ <div class="tag" id="z1" style="top:1380px;font-size:50px">First row = <span class="y">0</span></div>
+ <div class="tag" id="z2" style="top:1480px;font-size:50px">First column = <span class="y">0</span></div>
+</div>
+<div id="code">
+ <div class="l" id="L0">grid = [</div>
+ <div class="l" id="L1">    [<span class="s">"🌳"</span>, <span class="s">"🌳"</span>, <span class="s">"⭐"</span>],</div>
+ <div class="l" id="L2">    [<span class="s">"🌳"</span>, <span class="s">"🌳"</span>, <span class="s">"💎"</span>],</div>
+ <div class="l" id="L3">    [<span class="s">"🌳"</span>, <span class="s">"🌳"</span>, <span class="s">"🌳"</span>]</div>
+ <div class="l" id="L4">]</div>
+ <div class="l" id="L6"><span class="f">print</span>(grid<span class="hl" id="i1">[1]</span><span class="hl" id="i2">[2]</span>)</div>
+</div>
+<div class="note" id="nt0" style="top:790px"><span class="mono y">[1]</span> = row 1 (the second row)</div>
+<div class="note" id="nt1" style="top:850px"><span class="mono y">[2]</span> = spot 2 in that row (the third)</div>
+<div class="ch" id="A" style="top:830px">A) 🌳 Tree</div>
+<div class="ch" id="B" style="top:950px">B) ⭐ Star</div>
+<div class="ch" id="C" style="top:1070px">C) 💎 Diamond</div>
+<div class="ch" id="D" style="top:1190px">D) Nothing</div>
+<div class="c" id="cq" style="top:1310px;font-size:48px">row <span class="y">1</span>, column <span class="y">2</span> = ?</div>
+<div id="cd"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+<div id="ag"><div class="aband" id="arb"></div><div class="aband" id="acb" style="border-color:var(--green);box-shadow:0 0 30px rgba(61,220,132,.8)"></div><div class="aband" id="atb" style="border-color:var(--red);box-shadow:0 0 30px rgba(255,77,77,.8)"></div></div>
+<div class="c" id="cw" style="top:880px;font-size:48px">C) <span class="gr">💎 Diamond!</span></div>
+<div class="tag" id="t0" style="top:1480px;font-size:44px">⭐ is row <span class="r">0</span>: you counted from 1</div>
+<div class="tag" id="t1" style="top:1570px;font-size:44px">row <span class="y">1</span> = the <span class="y">second</span> row</div>
+<div class="tag" id="t2" style="top:1480px;font-size:50px"><span class="y">1.</span> find the ROW</div>
+<div class="tag" id="t3" style="top:1570px;font-size:50px"><span class="gr">2.</span> find the COLUMN</div>
+<div id="fin">
+ <div class="tag" id="e0" style="top:1210px;font-size:54px"><span class="y">ROW</span> first, then <span class="cy">COLUMN</span></div>
+ <div class="tag" id="e1" style="top:1300px;font-size:48px">both start at <span class="y">0</span></div>
+ <div class="tag" id="e2" style="top:1400px;font-size:50px">Next: a word = a list of letters?</div>
+ <div id="lt"><span>W</span><span>O</span><span>R</span><span>D</span></div>
+</div>
+<div id="prog"></div>
+</div></div>
+<script>
+const M=document.getElementById("map"); const TR=[["🌳","🌳","🌳"],["🌳","🌳","🌳"],["🌳","🌳","🌳"]];
+let mh=""; for(let r=0;r<3;r++)for(let c=0;c<3;c++) mh+='<div class="cell" id="m'+r+c+'" style="left:'+(26+c*220)+'px;top:'+(26+r*220)+'px"><span class="em">'+TR[r][c]+'</span><span class="q">?</span></div>'; M.innerHTML=mh;
+const G=[["🌳","🌳","⭐"],["🌳","🌳","💎"],["🌳","🌳","🌳"]]; let ah="";
+for(let r=0;r<3;r++)for(let c=0;c<3;c++) ah+='<div class="gc" id="g'+r+c+'" style="left:'+(c*140)+'px;top:'+(r*140)+'px">'+G[r][c]+'</div>';
+for(let i=0;i<3;i++){ ah+='<div class="cl" style="left:'+(70+i*140)+'px;top:-62px">'+i+'</div><div class="rl" style="left:-80px;top:'+(70+i*140)+'px">'+i+'</div>'; }
+document.getElementById("ag").insertAdjacentHTML("beforeend",ah);
+// bands over the map: cell (r,c) at x=206+c*220, y=466+r*220 (map 180,440 + border 8 + 18)
+const bx=c=>214+c*220-4, by=r=>474+r*220-4;
+const tl=gsap.timeline({paused:true});
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.4},t); if(d) tl.to(id,{opacity:0,duration:.3},d);};
+tl.to("#prog",{scaleX:1,duration:63.6,ease:"none"},0);
+// 0-1.4 a treasure map unrolls
+show("#c0",0.1,null);
+tl.fromTo("#map",{opacity:0,scaleY:.05,rotation:-4},{opacity:1,scaleY:1,rotation:-2,duration:.9,ease:"back.out(1.4)"},0);
+tl.fromTo("#exp",{opacity:0,x:-300},{opacity:1,x:0,duration:.8,ease:"power2.out"},0.2);
+tl.to("#exp",{y:-14,duration:.18,yoyo:true,repeat:5},0.3);
+// 1.8-5 nine squares, treasure hidden in one
+tl.to("#map",{rotation:0,duration:.4},1.6);
+tl.fromTo(".cell",{scale:.4},{scale:1,duration:.3,stagger:.12,ease:"back.out(2)"},1.8);
+tl.to(".cell .em",{opacity:0,duration:.3},3.4); tl.to(".cell .q",{opacity:1,duration:.3},3.4);
+show("#nine",2.2,5.3);
+tl.to(".cell .q",{scale:1.15,duration:.3,yoyo:true,repeat:5,stagger:.05},3.8);
+// 5.5-8.3 the friend has to dig in exactly the right square
+tl.fromTo("#fr",{opacity:0,x:300},{opacity:1,x:0,duration:.7,ease:"power2.out"},5.5);
+tl.to("#fr .tool",{opacity:1,duration:.2},6.0);
+tl.to("#fr .tool",{rotation:-35,duration:.25,yoyo:true,repeat:5,transformOrigin:"80% 80%"},6.3);
+// 8.8-10.1 where do I dig?
+tl.fromTo("#bub",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},8.8);
+tl.to("#exp .hd",{rotation:-12,duration:.3,yoyo:true,repeat:1},9.0);
+// 10.5-16.6 two pieces of information: row, then position in the row (not the answer cell)
+tl.to("#exp,#fr,#bub",{opacity:0,duration:.4},10.3);
+tl.to(".cell .q",{opacity:0,duration:.3},10.4); tl.to(".cell .em",{opacity:1,duration:.3},10.4);
+tl.fromTo("#ch1",{opacity:0,y:30},{opacity:1,y:0,duration:.35},11.0);
+tl.fromTo("#ch2",{opacity:0,y:30},{opacity:1,y:0,duration:.35},11.6);
+tl.set("#rb",{left:bx(0),top:by(2),width:668,height:228},0);
+tl.to("#rb",{opacity:1,duration:.3},12.9); tl.to("#ch1",{scale:1.12,borderColor:"#2EC5FF",duration:.25,yoyo:true,repeat:1},12.9);
+tl.set("#xb",{left:bx(0),top:by(2),width:228,height:228},0);
+tl.to("#xb",{opacity:1,duration:.3},14.7); tl.to("#ch2",{scale:1.12,borderColor:"#2EC5FF",duration:.25,yoyo:true,repeat:1},14.7);
+tl.to("#xb",{scale:1.08,duration:.3,yoyo:true,repeat:3},15.0);
+tl.to("#rb,#xb,#ch1,#ch2",{opacity:0,duration:.3},16.7);
+// 17-27.4 counting from zero on both edges
+tl.fromTo("#k0,#k1,#k2",{opacity:0,y:-20},{opacity:1,y:0,duration:.3,stagger:.15},17.2);
+tl.fromTo("#r0,#r1,#r2",{opacity:0,x:-20},{opacity:1,x:0,duration:.3,stagger:.15},17.7);
+show("#z0",19.5,null);
+tl.to("#k0,#r0",{scale:1.4,color:"#3ddc84",duration:.3,yoyo:true,repeat:3},20.8);
+tl.set("#rb",{left:bx(0),top:by(0),width:668,height:228},21.0);
+tl.to("#rb",{opacity:1,duration:.3},22.2); show("#z1",22.2,null);
+tl.to("#r0",{scale:1.4,duration:.3,yoyo:true,repeat:1},23.4);
+tl.set("#cb",{left:bx(0),top:by(0),width:228,height:668},21.0);
+tl.to("#rb",{opacity:0,duration:.3},24.8);
+tl.to("#cb",{opacity:1,duration:.3},24.95); show("#z2",24.95,null);
+tl.to("#k0",{scale:1.4,duration:.3,yoyo:true,repeat:1},26.2);
+// 27.6-34.2 the code and the question (no highlighting of the answer)
+tl.to("#story,#c0",{opacity:0,duration:.4},27.4);
+tl.to("#code",{opacity:1,duration:.4},27.8);
+tl.to("#code .l",{opacity:1,duration:.25,stagger:.12},27.9);
+tl.to("#L6",{backgroundColor:"rgba(46,197,255,.2)",duration:.2},29.9);
+show("#cq",30.0,null);
+tl.fromTo(".ch",{opacity:0,x:40},{opacity:1,x:0,duration:.35,stagger:.15},30.4);
+tl.to("#L6",{backgroundColor:"rgba(46,197,255,0)",duration:.2},33.4);
+// 34.3-39.2 five seconds to think
+tl.to("#cq",{opacity:0,duration:.2},34.0);
+tl.to("#cd",{opacity:1,duration:.3},34.1);
+[0,1,2,3,4].forEach(k=>{tl.fromTo("#cd span:nth-child("+(k+1)+")",{opacity:0,scale:1.5},{opacity:1,scale:1},34.25+k*.98);
+ tl.to("#cd span:nth-child("+(k+1)+")",{opacity:0,duration:.15},34.25+k*.98+.83);});
+tl.to("#cd",{opacity:0,duration:.3},39.1);
+// 39.2-41 answer C
+tl.to("#C",{borderColor:"#3ddc84",backgroundColor:"rgba(61,220,132,.25)",scale:1.04,duration:.3},39.3);
+tl.to("#A,#B,#D",{opacity:.25,duration:.3},39.3);
+// 41.8 the grid with numbers; the star trap (row 0)
+tl.to(".ch",{opacity:0,duration:.3},41.6);
+show("#cw",41.7,null); 
+tl.to("#ag",{opacity:1,duration:.4},41.8);
+tl.set("#atb",{left:276,top:-4,width:148,height:148},0);
+tl.to("#atb",{opacity:1,duration:.3},42.2); show("#t0",42.4,45.3);
+tl.to("#g02",{scale:1.15,duration:.25,yoyo:true,repeat:3},42.5);
+tl.to("#atb",{opacity:0,duration:.3},45.2);
+tl.set("#arb",{left:-4,top:136,width:428,height:148},0);
+tl.to("#arb",{opacity:1,duration:.3},45.4); show("#t1",45.4,47.6);
+// 47.7-51.5 row first, then column (the notes under the code)
+tl.to("#cw",{opacity:0,duration:.3},47.4);
+show("#nt0",47.7,null); tl.to("#i1",{backgroundColor:"rgba(255,210,60,.35)",duration:.2},47.7); show("#t2",47.8,null);
+tl.to("#arb",{scale:1.04,duration:.25,yoyo:true,repeat:1},48.0);
+tl.set("#acb",{left:276,top:136,width:148,height:148},0);
+show("#nt1",50.0,null); tl.to("#i2",{backgroundColor:"rgba(61,220,132,.35)",duration:.2},50.0); show("#t3",50.0,null);
+tl.to("#acb",{opacity:1,duration:.3},50.1); tl.to("#g12",{scale:1.25,duration:.3,yoyo:true,repeat:3},50.3);
+// 52-63.6 recap: the explorer finds the treasure; next: letters
+tl.to("#code,.note,#ag,#t1,#t2,#t3",{opacity:0,duration:.4},51.9);
+tl.set("#exp,#fr,#bub,#nine,#z0,#z1,#z2,#rb,#cb,#xb",{opacity:0},51.9);
+tl.set(".cell .em",{opacity:1},51.9);
+tl.set("#m12 .em",{opacity:0},51.9); tl.set("#m12 .q",{opacity:0},51.9);
+tl.to("#story,#c0",{opacity:1,duration:.4},52.1);
+tl.set("#rb",{left:bx(0),top:by(1),width:668,height:228},52.0);
+tl.set("#xb",{left:bx(2),top:by(1),width:228,height:228,scale:1},52.0);
+tl.to("#rb",{opacity:1,duration:.3},52.4);
+tl.to("#xb",{opacity:1,duration:.3},53.2);
+tl.set("#fr",{left:420,top:1300},52.0);
+tl.to("#fr",{opacity:1,duration:.3},53.4);
+tl.to("#fr .tool",{rotation:-35,duration:.22,yoyo:true,repeat:5,transformOrigin:"80% 80%"},53.6);
+tl.set("#m12 .em",{textContent:"💎"},52.0);
+tl.fromTo("#m12 .em",{opacity:0,scale:.2,y:40},{opacity:1,scale:1.3,y:0,duration:.5,ease:"back.out(2.5)",immediateRender:false},54.9);
+tl.to("#fin",{opacity:1,duration:.2},54.9);
+tl.to("#fr",{opacity:0,duration:.3},55.0);
+show("#e0",55.0,null); show("#e1",56.6,null);
+tl.to("#k0,#r0",{scale:1.4,color:"#3ddc84",duration:.3,yoyo:true,repeat:1},56.8);
+show("#e2",59.0,null);
+tl.fromTo("#lt",{opacity:0},{opacity:1,duration:.2},59.6);
+tl.fromTo("#lt span",{opacity:0,y:40},{opacity:1,y:0,duration:.3,stagger:.15,ease:"back.out(2)"},59.7);
+tl.to("#root",{opacity:0,y:-30,duration:.8},62.7);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>
