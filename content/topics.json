@@ -3679,6 +3679,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 63.6
+  "length_s": 63.6,
+  "approved": {
+   "date": "2026-12-07",
+   "by": "owner",
+   "video": "output/ep37_story/ep37.mp4",
+   "sha256": "7f67bd72c0581a16139677cc364a8678cbf44491ddba3226d4cbc2c646fc0e81",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_GQ-XDIY1XGu_/files/h5ofhmdzf091",
+   "length_s": 63.6
+  },
+  "posted": {
+   "date": "2026-12-07",
+   "media_id": "18124527809079734",
+   "time_utc": "2026-12-07T16:24:51Z",
+   "slot": "reel 9:54 pm IST on the owner's \"post the video\"",
+   "permalink": "https://www.instagram.com/reel/Dgp2d6AI2FI/",
+   "youtube_id": "54sJanmnbV4",
+   "youtube_time_utc": "2026-12-07T16:24:02Z",
+   "youtube_title": "Grids: how a computer finds row 1, column 2 🗺️ What does it find? #Shorts"
+  }
  }
 ]
