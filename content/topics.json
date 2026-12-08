@@ -3711,6 +3711,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 77.0
+  "length_s": 77.0,
+  "approved": {
+   "date": "2026-12-08",
+   "by": "owner",
+   "video": "output/ep38_story/ep38.mp4",
+   "sha256": "869e7380c122e6c52b91382294dccf9fd85ec43c48ebb820f048d995f5d699ff",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_OqA_u4W4DwLh/files/lo028g8kuj0f",
+   "length_s": 77.0
+  },
+  "posted": {
+   "date": "2026-12-08",
+   "media_id": "18652372768036074",
+   "time_utc": "2026-12-08T18:50:36Z",
+   "slot": "reel 12:20 am IST (9 Dec) on the owner's \"post the video\"",
+   "permalink": "https://www.instagram.com/reel/Dgsr8OiCApd/",
+   "youtube_id": "XynNVOs_OXw",
+   "youtube_time_utc": "2026-12-08T18:49:46Z",
+   "youtube_title": "Does a space count? How a computer reads text 📻 BIG SKY, position 4? #Shorts"
+  }
  }
 ]
