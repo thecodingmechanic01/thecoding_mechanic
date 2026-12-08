@@ -3698,5 +3698,19 @@
    "youtube_time_utc": "2026-12-07T16:24:02Z",
    "youtube_title": "Grids: how a computer finds row 1, column 2 🗺️ What does it find? #Shorts"
   }
+ },
+ {
+  "id": 38,
+  "slug": "text-is-a-list-of-characters",
+  "title": "Text: a list of characters",
+  "caption": "A secret message reaches the radio station: HI YOU. Where is the Y? Count carefully 📻\n\nTo a computer, text is a list of characters, and every letter, number, space and symbol has a position, starting from zero.\n\nQuick check: in BIG SKY, which character is at position 4? Comment your answer.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep38_index.html",
+  "script": "content/drafts/stories/ep38_script.md",
+  "voice_file": "content/drafts/stories/ep38_vo_elevenlabs.mp3",
+  "video": "output/ep38_story/ep38.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 77.0
  }
 ]
