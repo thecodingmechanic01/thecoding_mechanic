@@ -3730,5 +3730,19 @@
    "youtube_time_utc": "2026-12-08T18:49:46Z",
    "youtube_title": "Does a space count? How a computer reads text 📻 BIG SKY, position 4? #Shorts"
   }
+ },
+ {
+  "id": 39,
+  "slug": "split-and-join-text",
+  "title": "Text: split into a list and join back",
+  "caption": "Your message arrives as MEETATNOON. Where did the spaces go? 🚃\n\nA computer can split text into a list of words, and join the words back into a sentence. But whatever you split at disappears, so you have to put it back.\n\nQuick check: split \"TEA,MILK,EGGS\" at every comma. What list do you get? Comment your answer.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep39_index.html",
+  "script": "content/drafts/stories/ep39_script.md",
+  "voice_file": "content/drafts/stories/ep39_vo_elevenlabs.mp3",
+  "video": "output/ep39_story/ep39.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 70.0
  }
 ]

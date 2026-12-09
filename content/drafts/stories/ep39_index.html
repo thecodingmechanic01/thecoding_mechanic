@@ -1,0 +1,184 @@
+<!doctype html><html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--yellow:#FFD23C;--white:#F0F6FF;--red:#ff4d4d;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans","Noto Color Emoji",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+#ep{position:absolute;right:60px;top:110px;padding:12px 26px;border-radius:30px;background:rgba(255,210,60,.12);color:var(--yellow);font-weight:800;font-size:28px;border:2px solid rgba(255,210,60,.5)}
+#topic{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+.g{position:absolute;inset:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;font-size:62px;opacity:0}
+.y{color:var(--yellow)}.r{color:var(--red)}.gr{color:var(--green)}.cy{color:var(--cyan)}.mono{font-family:"DejaVu Sans Mono",monospace}
+/* scene 1 */
+#scr{position:absolute;left:90px;top:360px;width:900px;height:420px;border-radius:26px;background:#0b1830;border:14px solid #33476a;box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0}
+#notif{position:absolute;left:30px;top:24px;padding:10px 24px;border-radius:30px;background:#1f4a80;color:#fff;font-weight:800;font-size:32px;opacity:0}
+#msg{position:absolute;left:40px;top:170px;width:792px;height:140px}
+#msg span{position:absolute;top:0;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:110px;line-height:140px;color:var(--white)}
+.fig{position:absolute;width:240px;height:460px;z-index:5;opacity:0}
+.fig .hd{position:absolute;left:60px;top:0;width:120px;height:120px;border-radius:60px;border:4px solid #6b4128}
+.fig .ey{position:absolute;top:58px;width:12px;height:12px;border-radius:6px;background:#1a0f08}
+.fig .mo{position:absolute;left:44px;top:88px;width:30px;height:10px;border-top:5px solid #1a0f08;border-radius:20px 20px 0 0}
+.fig .hair{position:absolute;left:58px;top:-4px;width:124px;height:40px;border-radius:62px 62px 10px 10px;background:#2a1a10}
+.fig .jk{position:absolute;left:40px;top:116px;width:160px;height:220px;border-radius:30px 30px 10px 10px}
+.fig .lg{position:absolute;top:336px;width:30px;height:120px;background:#24324d}
+#qm{position:absolute;left:290px;top:1180px;font-size:120px;font-weight:900;color:var(--yellow);opacity:0}
+/* train */
+#train{position:absolute;left:0;top:820px;width:1080px;height:300px;opacity:0}
+.car{position:absolute;top:40px;width:280px;height:170px;border-radius:22px;background:#1f4fa8;border:6px solid #2EC5FF;text-align:center}
+.car b{display:block;margin:30px 20px 0;height:80px;border-radius:12px;background:#0b1830;font-family:"DejaVu Sans Mono",monospace;font-size:60px;line-height:80px;color:var(--white)}
+.car .wh{position:absolute;bottom:-34px;width:56px;height:56px;border-radius:28px;background:#24324d;border:8px solid #9fb3d1}
+.car .n{position:absolute;left:0;right:0;top:-70px;font-size:50px;font-weight:900;color:var(--yellow);opacity:0}
+.cp{position:absolute;top:100px;width:50px;height:40px;background:#9fb3d1;border-radius:8px}
+.cp i{position:absolute;left:-30px;top:46px;width:110px;text-align:center;font-style:normal;font-size:22px;font-weight:800;color:#b8c7e0}
+#rail{position:absolute;left:0;right:0;top:1100px;height:10px;background:#4d6690;opacity:0}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:54px;font-weight:900;opacity:0}
+/* reveal */
+.sb{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.sb span{display:inline-block;padding:16px 34px;border-radius:20px;border:5px solid var(--cyan);background:rgba(4,10,22,.92);font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:56px}
+.arr{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:900;color:var(--yellow);opacity:0}
+/* code */
+#code{position:absolute;left:60px;top:290px;width:960px;padding:22px 34px;border-radius:24px;border:4px solid var(--cyan);background:rgba(4,10,22,.95);opacity:0}
+.l{font-family:"DejaVu Sans Mono",monospace;font-weight:700;font-size:42px;height:62px;line-height:62px;white-space:pre;opacity:0;border-radius:8px;padding-left:8px}
+.s{color:#c3e88d}.f{color:var(--cyan)}
+.hl{border-radius:8px;padding:0 4px}
+#rcpt{position:absolute;left:150px;top:560px;width:780px;height:100px;border-radius:18px;background:#f4f1e8;color:#1b2333;font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:50px;line-height:100px;text-align:center;opacity:0}
+#rcpt .cm{display:inline-block;color:#c0392b}
+.note{position:absolute;left:40px;right:40px;text-align:center;font-size:38px;font-weight:800;opacity:0}
+.ch{position:absolute;width:960px;left:60px;height:100px;border-radius:22px;border:5px solid #3b4e6b;background:rgba(4,10,22,.9);font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:40px;line-height:90px;padding-left:30px;opacity:0;white-space:pre}
+#cd{position:absolute;left:440px;top:1300px;width:200px;height:200px;border-radius:100px;border:10px solid var(--yellow);opacity:0}
+#cd span{position:absolute;inset:0;text-align:center;line-height:180px;font-weight:900;font-size:110px;opacity:0}
+#prog{position:absolute;left:0;bottom:0;height:10px;width:1080px;background:var(--cyan);transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="70.0" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="70.0" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="70.0" data-track-index="1"><div id="badge">THE CODING MECHANIC</div><div id="ep">EP 39</div><div id="topic">TEXT · SPLIT AND JOIN</div></div>
+<div class="clip" data-start="0" data-duration="70.0" data-track-index="2">
+<div class="c" id="c0" style="top:262px;font-size:54px">TEXT <span class="y">⇄</span> LIST OF <span class="cy">WORDS</span></div>
+<div class="g" id="s1">
+ <div id="scr"><div id="notif">📩 Message received!</div><div id="msg"><span id="w0" style="left:0">MEET</span><span id="w1" style="left:264px">AT</span><span id="w2" style="left:396px">NOON</span></div></div>
+ <div class="fig" id="per" style="left:90px;top:1200px"><div class="lg" style="left:84px"></div><div class="lg" style="left:126px"></div><div class="jk" style="background:#2f7d4f"></div><div class="hd" style="background:#c98b5e"><div class="ey" style="left:34px"></div><div class="ey" style="left:74px"></div><div class="mo"></div></div><div class="hair"></div></div>
+ <div id="qm">?!</div>
+ <div class="tag" id="t1" style="top:880px;font-size:50px">It should say <span class="gr">MEET AT NOON</span></div>
+</div>
+<div class="g" id="tr" style="opacity:0"><div class="car" id="trc0" style="left:70px;top:820px"><span class="n">0</span><b>MEET</b><span class="wh" style="left:40px"></span><span class="wh" style="right:40px"></span></div><div class="car" id="trc1" style="left:400px;top:820px"><span class="n">1</span><b>AT</b><span class="wh" style="left:40px"></span><span class="wh" style="right:40px"></span></div><div class="car" id="trc2" style="left:730px;top:820px"><span class="n">2</span><b>NOON</b><span class="wh" style="left:40px"></span><span class="wh" style="right:40px"></span></div><div class="cp" id="trp0" style="left:356px;top:910px"><i>SPACE</i></div><div class="cp" id="trp1" style="left:686px;top:910px"><i>SPACE</i></div></div>
+<div id="rail"></div>
+<div class="tag" id="t2" style="top:1270px;font-size:50px"><span class="y">3</span> separate words!</div>
+<div class="tag" id="t3" style="top:1360px;font-size:50px"><span class="r">The spaces are gone!</span></div>
+<div class="tag" id="t4" style="top:1450px;font-size:48px">MEET + AT + NOON = <span class="r">MEETATNOON</span></div>
+<div class="g" id="rv" style="opacity:0">
+ <div class="sb" id="v0" style="top:480px"><span>"MEET AT NOON"</span></div>
+ <div class="arr" id="v1" style="top:620px">↓ SPLIT at each space</div>
+ <div class="sb" id="v2" style="top:700px"><span class="y">["MEET", "AT", "NOON"]</span></div>
+ <div class="arr" id="v3" style="top:840px">↓ JOIN with spaces between</div>
+ <div class="sb" id="v4" style="top:920px"><span class="gr">"MEET AT NOON"</span></div>
+ <div class="tag" id="v5" style="top:1120px;font-size:50px">SENTENCE → <span class="y">WORDS</span> → SENTENCE</div>
+</div>
+<div id="code">
+ <div class="l" id="L0">order = <span class="s">"TEA,MILK,EGGS"</span></div>
+ <div class="l" id="L1">items = order.<span class="f">split</span><span class="hl" id="sp">(<span class="s">","</span>)</span></div>
+ <div class="l" id="L2"><span class="f">print</span>(items)</div>
+</div>
+<div id="rcpt">🛒 TEA<span class="cm" id="k0">,</span>MILK<span class="cm" id="k1">,</span>EGGS</div>
+<div class="note" id="nt0" style="top:690px"><span class="mono y">split(",")</span> = cut wherever there's a comma</div>
+<div class="note" id="nt1" style="top:745px">→ a list of the pieces</div>
+<div class="ch" id="A" style="top:820px">A) ["TEA,MILK,EGGS"]</div>
+<div class="ch" id="B" style="top:935px">B) ["TEA", "MILK", "EGGS"]</div>
+<div class="ch" id="C" style="top:1050px">C) ["TEA,", "MILK,", "EGGS"]</div>
+<div class="ch" id="D" style="top:1165px">D) ["T", "E", "A"]</div>
+<div id="cd"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+<div class="tag" id="a0" style="top:1310px;font-size:46px">The <span class="r">commas</span> are gone, like the spaces</div>
+<div class="tag" id="a1" style="top:1400px;font-size:46px">What you split at <span class="y">disappears</span></div>
+<div class="tag" id="a2" style="top:1490px;font-size:46px">Rebuild? <span class="gr">Put it back!</span></div>
+<div class="g" id="tf" style="opacity:0"><div class="car" id="tfc0" style="left:70px;top:820px"><span class="n">0</span><b>MEET</b><span class="wh" style="left:40px"></span><span class="wh" style="right:40px"></span></div><div class="car" id="tfc1" style="left:400px;top:820px"><span class="n">1</span><b>AT</b><span class="wh" style="left:40px"></span><span class="wh" style="right:40px"></span></div><div class="car" id="tfc2" style="left:730px;top:820px"><span class="n">2</span><b>NOON</b><span class="wh" style="left:40px"></span><span class="wh" style="right:40px"></span></div><div class="cp" id="tfp0" style="left:356px;top:910px"><i>SPACE</i></div><div class="cp" id="tfp1" style="left:686px;top:910px"><i>SPACE</i></div></div>
+<div class="tag" id="e0" style="top:600px;font-size:52px">Text comes <span class="y">apart</span>… and back <span class="gr">together</span>!</div>
+<div id="prog"></div>
+</div></div>
+<script>
+const tl=gsap.timeline({paused:true});
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.4,immediateRender:false},t); if(d) tl.to(id,{opacity:0,duration:.3},d);};
+tl.to("#prog",{scaleX:1,duration:70.0,ease:"none"},0);
+// 0-3 MEETATNOON arrives
+show("#c0",0.05,28.2);
+tl.fromTo("#scr",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.4,ease:"back.out(1.6)"},0);
+tl.fromTo("#notif",{opacity:0,y:-20},{opacity:1,y:0,duration:.3},0.2);
+tl.to("#msg",{x:66,duration:.01},0);
+tl.set("#msg span",{color:"#ff4d4d"},0);
+tl.to("#msg",{x:"+=10",duration:.06,yoyo:true,repeat:7},0.5);
+tl.fromTo("#per",{opacity:0,x:-260},{opacity:1,x:0,duration:.6},0.3);
+tl.fromTo("#qm",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2.5)"},1.0);
+tl.to("#per .hd",{rotation:-14,duration:.3,yoyo:true,repeat:3},1.4);
+// 3.1 it should say MEET AT NOON
+tl.to("#msg",{x:0,duration:.4},3.2);
+tl.to("#w1",{left:330,duration:.4},3.2); tl.to("#w2",{left:528,duration:.4},3.2);
+tl.to("#msg span",{color:"#3ddc84",duration:.3},3.2);
+show("#t1",3.3,5.6);
+// 5.8 the spaces vanish again
+tl.to("#w1",{left:264,duration:.35,ease:"power2.in"},5.9); tl.to("#w2",{left:396,duration:.35,ease:"power2.in"},5.9);
+tl.to("#msg",{x:66,duration:.35},5.9);
+tl.to("#msg span",{color:"#ff4d4d",duration:.2},6.2);
+tl.to("#msg",{scale:1.06,duration:.15,yoyo:true,repeat:3},6.3);
+// 8.7-17 the train
+tl.to("#s1",{opacity:0,duration:.4},8.5);
+tl.to("#tr",{opacity:1,duration:.1},8.8); tl.to("#rail",{opacity:1,duration:.3},8.8);
+tl.fromTo("#tr",{x:-1150},{x:0,duration:2.0,ease:"power2.out"},8.8);
+tl.to("#tr .wh",{rotation:720,duration:2.0,ease:"power2.out"},8.8);
+tl.to("#trp0,#trp1",{backgroundColor:"#FFD23C",duration:.3,yoyo:true,repeat:3},11.2);
+// 14.6 disconnect
+tl.to("#trc0",{x:-50,duration:.6,ease:"power2.out"},14.8); tl.to("#trc2",{x:50,duration:.6,ease:"power2.out"},14.8);
+tl.to("#trp0,#trp1",{y:240,rotation:30,duration:.7,ease:"power2.in"},15.0);
+// 17.6 three separate words
+tl.to("#tr .n",{opacity:1,duration:.3,stagger:.2},17.6); show("#t2",17.7,null);
+// 20.2 spaces gone
+tl.to("#trp0,#trp1",{backgroundColor:"#ff4d4d",duration:.3},20.3);
+tl.to("#trp0,#trp1",{opacity:0,duration:.6},21.5);
+show("#t3",21.1,null);
+// 23-28 pushed together: MEETATNOON
+tl.to("#trc0",{x:50,duration:.6,ease:"power2.in"},24.4); tl.to("#trc2",{x:-50,duration:.6,ease:"power2.in"},24.4);
+tl.to("#tr",{x:"+=8",duration:.05,yoyo:true,repeat:5},25.0);
+show("#t4",26.3,null);
+// 28.4-38.2 split and join
+tl.to("#tr,#rail,#t2,#t3,#t4",{opacity:0,duration:.4},28.2);
+tl.to("#rv",{opacity:1,duration:.1},28.5);
+show("#v5",28.6,null);
+show("#v0",30.0,null);
+show("#v1",31.3,null); show("#v2",32.3,null);
+show("#v3",34.2,null); show("#v4",36.0,null);
+tl.to("#v4 span",{boxShadow:"0 0 40px rgba(61,220,132,.7)",duration:.3,yoyo:true,repeat:1},37.0);
+// 38.9-50.4 the test
+tl.to("#rv",{opacity:0,duration:.4},38.6);
+tl.to("#code",{opacity:1,duration:.4},38.9);
+tl.to("#code .l",{opacity:1,duration:.3,stagger:.2},39.0);
+tl.fromTo("#rcpt",{opacity:0,y:30},{opacity:1,y:0,duration:.4,immediateRender:false},40.1);
+tl.to("#k0,#k1",{scale:1.6,duration:.25,yoyo:true,repeat:3},44.0);
+tl.to("#sp",{backgroundColor:"rgba(46,197,255,.3)",duration:.2},45.8);
+show("#nt0",45.8,null); show("#nt1",47.0,null);
+tl.fromTo(".ch",{opacity:0,x:40},{opacity:1,x:0,duration:.3,stagger:.15,immediateRender:false},47.6);
+// 50.5-55.4 five seconds to think
+tl.to("#cd",{opacity:1,duration:.3},50.4);
+[0,1,2,3,4].forEach(k=>{tl.fromTo("#cd span:nth-child("+(k+1)+")",{opacity:0,scale:1.5},{opacity:1,scale:1},50.55+k*.98);
+ tl.to("#cd span:nth-child("+(k+1)+")",{opacity:0,duration:.15},50.55+k*.98+.83);});
+tl.to("#cd",{opacity:0,duration:.3},55.4);
+// 55.95 answer B
+tl.to("#B",{borderColor:"#3ddc84",backgroundColor:"rgba(61,220,132,.25)",scale:1.03,duration:.3},55.95);
+tl.to("#A,#D",{opacity:.25,duration:.3},55.95);
+// 57.6 commas gone; C was the trap
+tl.to("#k0,#k1",{y:60,opacity:0,duration:.6,ease:"power2.in"},57.7);
+tl.to("#C",{borderColor:"#ff4d4d",duration:.3},57.7);
+show("#a0",57.7,null);
+tl.to("#C",{opacity:.25,duration:.3},60.4);
+show("#a1",60.7,null);
+// 63 put it back
+tl.to("#k0,#k1",{y:0,opacity:1,color:"#3ddc84",duration:.4,ease:"back.out(2)"},63.4);
+show("#a2",63.3,null);
+// 66.1 closing: the train, coupled again with spaces, moves off
+tl.to("#code,#rcpt,.note,.ch,#a0,#a1,#a2",{opacity:0,duration:.4},65.8);
+tl.to("#tf",{opacity:1,duration:.3},66.1); tl.to("#rail",{opacity:1,duration:.3},66.1);
+tl.fromTo("#tfp0,#tfp1",{scale:0},{scale:1,duration:.3,stagger:.2,ease:"back.out(2)",immediateRender:false},66.4);
+show("#e0",66.2,null);
+tl.to("#tf",{x:1200,duration:2.4,ease:"power2.in"},67.4);
+tl.to("#tf .wh",{rotation:720,duration:2.4,ease:"power2.in"},67.4);
+tl.to("#root",{opacity:0,y:-30,duration:.6},69.4);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>
