@@ -3743,6 +3743,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 70.0
+  "length_s": 70.0,
+  "approved": {
+   "date": "2026-12-10",
+   "by": "owner",
+   "video": "output/ep39_story/ep39.mp4",
+   "sha256": "2aaa26be386478024015bf3665ab8abd4aa959525e676e132e35396dbc1692e0",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_XgNdxIVU-QGE/files/u2ish4fsfakz",
+   "length_s": 70.0
+  },
+  "posted": {
+   "date": "2026-12-10",
+   "media_id": "18400455616164467",
+   "time_utc": "2026-12-10T01:49:16Z",
+   "slot": "reel 7:19 am IST on the owner's \"post the video\"",
+   "permalink": "https://www.instagram.com/reel/DgwApuOBGyN/",
+   "youtube_id": "3ojMFo6IJDk",
+   "youtube_time_utc": "2026-12-10T01:48:26Z",
+   "youtube_title": "MEETATNOON? Where did the spaces go? Split and join text 🚃 #Shorts"
+  }
  }
 ]
