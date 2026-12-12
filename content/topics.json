@@ -3775,6 +3775,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 80.8
+  "length_s": 80.8,
+  "approved": {
+   "date": "2026-12-12",
+   "by": "owner",
+   "video": "output/ep40_story/ep40.mp4",
+   "sha256": "6a0c10300ff84ca739971b9dfa4d77cbb217f396f950f9fcea230d79e7f05635",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_0geOV4u5wTO3/files/pticqr0net00",
+   "length_s": 80.8
+  },
+  "posted": {
+   "date": "2026-12-12",
+   "media_id": "18123762752277821",
+   "time_utc": "2026-12-12T16:53:28Z",
+   "slot": "reel 10:23 pm IST on the owner's \"post the video\"",
+   "permalink": "https://www.instagram.com/reel/Dg2xt3sBzQJ/",
+   "youtube_id": "FBbtDAC0mbo",
+   "youtube_time_utc": "2026-12-12T16:52:40Z",
+   "youtube_title": "Why can't you change this text? zara → ZARA, but print shows zara 🧾 #Shorts"
+  }
  }
 ]
