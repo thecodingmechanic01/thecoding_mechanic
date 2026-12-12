@@ -3762,5 +3762,19 @@
    "youtube_time_utc": "2026-12-10T01:48:26Z",
    "youtube_title": "MEETATNOON? Where did the spaces go? Split and join text 🚃 #Shorts"
   }
+ },
+ {
+  "id": 40,
+  "slug": "values-you-cant-change",
+  "title": "Text you can't change: make a new copy",
+  "caption": "The receipt says zara. The customer wants ZARA. You can't rub out ink, so you print a new one 🧾\n\nIn many languages text works the same way: the computer can't change it where it sits, it makes a new copy. If you don't keep the copy, it's gone.\n\nQuick check: name = \"zara\", then name.upper(), then print(name). What do you see? Comment your answer.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep40_index.html",
+  "script": "content/drafts/stories/ep40_script.md",
+  "voice_file": "content/drafts/stories/ep40_vo_elevenlabs.mp3",
+  "video": "output/ep40_story/ep40.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 80.8
  }
 ]
