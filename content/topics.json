@@ -3807,6 +3807,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 81.6
+  "length_s": 81.6,
+  "approved": {
+   "date": "2026-12-14",
+   "by": "owner",
+   "video": "output/ep41_story/ep41.mp4",
+   "sha256": "6be3010cf39815d6188b1944a92bb19c9ced58a5aa05382c8ea5cd0ce1d942b9",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_QlH9a2VQD4kA/files/3zx9muy8wmfi",
+   "length_s": 81.6
+  },
+  "posted": {
+   "date": "2026-12-14",
+   "media_id": "18124784650972695",
+   "time_utc": "10:46",
+   "slot": "manual (owner said post)",
+   "permalink": "https://www.instagram.com/reel/Dg7RTKqh30D/",
+   "youtube_id": "ecRvCcsm8rc",
+   "youtube_time_utc": "10:45",
+   "youtube_title": "How does your phone know Mom's number? 📱 Look it up by name #Shorts"
+  }
  }
 ]

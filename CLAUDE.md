@@ -54,8 +54,8 @@ analogy by about 3 to 8 s, about 60 s, hooks scored /25, metrics at 24 h and 72 
 ## Series order
 - The user decides the order. Reels follow `content/topics.json` by id; an episode with a `posted`
   field is live and must not change.
-- Live: EP15 to EP40 (latest: EP40, text you can't change, 12 Dec). EP33 and EP35 to EP40 are the owner's
-  story reels (ElevenLabs voice). Next: **EP41** (dictionaries: keys and values), from
+- Live: EP15 to EP41 (latest: EP41, dictionaries: keys and values, 14 Dec). EP33 and EP35 to EP41 are the owner's
+  story reels (ElevenLabs voice). Next: **EP42** (adding, reading and changing entries), from
   **[docs/PLAN_NEXT_10.md](docs/PLAN_NEXT_10.md)**.
 - When the user inserts a topic, renumber the unposted episodes after it and re-render them (the
   EP number is drawn into every video), then update PLAN_NEXT_10.md.
