@@ -3794,5 +3794,19 @@
    "youtube_time_utc": "2026-12-12T16:52:40Z",
    "youtube_title": "Why can't you change this text? zara → ZARA, but print shows zara 🧾 #Shorts"
   }
+ },
+ {
+  "id": 41,
+  "slug": "dictionaries-keys-and-values",
+  "title": "Dictionaries: look it up by name",
+  "caption": "You tap Mom and your phone calls her. You never typed her number 📱\n\nA dictionary stores pairs: a key (the name) and a value (what goes with it). You look things up by the key, not by a position number.\n\nQuick check: prices = {\"mango\": 60, \"guava\": 25}. What does prices[\"guava\"] give? Comment your answer.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep41_index.html",
+  "script": "content/drafts/stories/ep41_script.md",
+  "voice_file": "content/drafts/stories/ep41_vo_elevenlabs.mp3",
+  "video": "output/ep41_story/ep41.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 81.6
  }
 ]
