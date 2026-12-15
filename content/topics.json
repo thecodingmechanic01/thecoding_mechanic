@@ -3839,6 +3839,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 68.6
+  "length_s": 68.6,
+  "approved": {
+   "date": "2026-12-15",
+   "by": "owner",
+   "video": "output/ep42_story/ep42.mp4",
+   "sha256": "43d78411f5938c037475c4ccef990d87cd5b8a59b5cc9e96582996c5938d2795",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_oidwST0FUjje/files/kb6o5vsn66wj",
+   "length_s": 68.6
+  },
+  "posted": {
+   "date": "2026-12-15",
+   "media_id": "18086744366715486",
+   "time_utc": "16:46",
+   "slot": "manual (owner said post)",
+   "permalink": "https://www.instagram.com/reel/Dg-fSrkBexW/",
+   "youtube_id": "mhHCvz0Ye5o",
+   "youtube_time_utc": "16:45",
+   "youtube_title": "Arjun hits a boundary. What should the scoreboard show? 🏏 #Shorts"
+  }
  }
 ]
