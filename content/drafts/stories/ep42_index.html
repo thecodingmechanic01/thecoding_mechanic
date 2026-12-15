@@ -1,0 +1,183 @@
+<!doctype html><html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--yellow:#FFD23C;--white:#F0F6FF;--red:#ff4d4d;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans","Noto Color Emoji",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+#ep{position:absolute;right:60px;top:110px;padding:12px 26px;border-radius:30px;background:rgba(255,210,60,.12);color:var(--yellow);font-weight:800;font-size:28px;border:2px solid rgba(255,210,60,.5)}
+#topic{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+.g{position:absolute;inset:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;font-size:62px;opacity:0}
+.y{color:var(--yellow)}.r{color:var(--red)}.gr{color:var(--green)}.cy{color:var(--cyan)}.mono{font-family:"DejaVu Sans Mono",monospace}
+
+/* scoreboard */
+#board{position:absolute;left:100px;top:420px;width:880px;padding:26px 40px 30px;border-radius:30px;background:#0f3b26;border:10px solid #6b4128;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0}
+#board .bt{text-align:center;font-size:36px;font-weight:900;color:#ffe9a8;letter-spacing:4px;margin-bottom:18px}
+.br{position:relative;height:120px;border-top:3px solid rgba(255,255,255,.18);font-weight:900}
+.br .nm{position:absolute;left:20px;top:0;line-height:120px;font-size:64px;color:#fff;letter-spacing:3px;padding:0 12px;border-radius:12px}
+.br .sc{position:absolute;right:20px;top:14px;width:200px;height:92px;line-height:92px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:70px;background:#06180f;color:#ffd23c;border-radius:12px}
+#qm{position:absolute;right:-70px;top:0;line-height:120px;font-size:80px;color:var(--yellow);opacity:0}
+#mrow{opacity:0}
+#field{position:absolute;left:100px;top:920px;width:880px;height:330px;border-radius:50%;background:radial-gradient(ellipse at center,#2f7a3b 0%,#1d5a2a 70%);border:8px solid #f0f6ff;opacity:0}
+#ball{position:absolute;left:520px;top:1065px;width:44px;height:44px;border-radius:22px;background:#d7263d;border:3px solid #fff;opacity:0;z-index:4}
+#four{position:absolute;left:0;right:0;top:1290px;text-align:center;font-size:110px;font-weight:900;color:var(--yellow);opacity:0}
+.kv{position:absolute;font-size:44px;font-weight:900;padding:8px 22px;border-radius:16px;opacity:0}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:54px;font-weight:900;opacity:0}
+.pill{position:absolute;padding:10px 30px;border-radius:30px;font-size:44px;font-weight:900;opacity:0}
+/* code */
+#code,#code2{position:absolute;left:60px;top:290px;width:960px;padding:22px 30px;border-radius:24px;border:4px solid var(--cyan);background:rgba(4,10,22,.95);opacity:0}
+.l{position:relative;font-family:"DejaVu Sans Mono",monospace;font-weight:700;font-size:44px;height:68px;line-height:68px;white-space:pre;opacity:0;border-radius:8px;padding-left:6px}
+.s{color:#c3e88d}.f{color:var(--cyan)}.n{color:#f78c6c}.cm{color:#7d8db0}
+.hb{border-radius:6px}
+.note{position:absolute;left:40px;right:40px;text-align:center;font-size:44px;font-weight:800;opacity:0}
+.ch{position:absolute;width:960px;left:60px;height:100px;border-radius:22px;border:5px solid #3b4e6b;background:rgba(4,10,22,.9);font-weight:900;font-size:50px;line-height:90px;padding-left:36px;opacity:0}
+.ch .x{position:absolute;right:30px;top:0;opacity:0}
+#cd{position:absolute;left:440px;top:1160px;width:200px;height:200px;border-radius:100px;border:10px solid var(--yellow);opacity:0}
+#cd span{position:absolute;inset:0;text-align:center;line-height:180px;font-weight:900;font-size:110px;opacity:0}
+.ob{position:absolute;top:1160px;width:420px;padding:16px;border-radius:24px;border:5px solid var(--green);background:rgba(4,10,22,.95);text-align:center;opacity:0}
+.ob span{display:block;font-size:32px;font-weight:800;color:#b8c7e0}
+.ob b{display:block;font-family:"DejaVu Sans Mono",monospace;font-size:90px;line-height:110px;color:var(--green)}
+#mini{position:absolute;left:580px;top:1160px;width:440px;height:180px;border-radius:24px;background:#0f3b26;border:8px solid #6b4128;opacity:0}
+#mini .nm{position:absolute;left:24px;top:0;line-height:164px;font-size:46px;font-weight:900}
+#mini .o,#mini .w{position:absolute;right:24px;top:36px;width:150px;height:92px;line-height:92px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:64px;font-weight:900;background:#06180f;color:#ffd23c;border-radius:12px}
+#mini .w{opacity:0;color:var(--green)}
+.rc{position:absolute;left:60px;width:960px;height:120px;border-radius:24px;border:5px solid #3b4e6b;background:rgba(4,10,22,.94);opacity:0}
+.rc b{position:absolute;left:24px;top:24px;width:220px;height:66px;line-height:66px;text-align:center;border-radius:16px;font-size:38px;font-weight:900;color:#081124}
+.rc > span{position:absolute;left:280px;top:0;line-height:110px;font-family:"DejaVu Sans Mono",monospace;font-size:42px;font-weight:700;white-space:pre}
+#prog{position:absolute;left:0;bottom:0;height:10px;width:1080px;background:var(--cyan);transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="68.6" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="68.6" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="68.6" data-track-index="1"><div id="badge">THE CODING MECHANIC</div><div id="ep">EP 42</div><div id="topic">DICTIONARIES · ADD, READ, CHANGE</div></div>
+<div class="clip" data-start="0" data-duration="68.6" data-track-index="2">
+<div class="c" id="c0" style="top:262px;font-size:44px"><span class="gr">ADD</span> · <span class="cy">READ</span> · <span class="y">CHANGE</span> AN ENTRY</div>
+<div class="g" id="s1">
+ <div id="board"><div class="bt">🏏 SCOREBOARD</div>
+  <div class="br" id="arow"><div class="nm" id="anm">ARJUN</div><div class="sc" id="asc">25</div><div id="qm">?</div></div>
+  <div class="br" id="mrow"><div class="nm" id="mnm">MAYA</div><div class="sc" id="msc">0</div></div></div>
+ <div id="field"></div><div id="ball"></div>
+ <div id="four">FOUR! 🏏</div>
+ <div class="tag" id="t0" style="top:1320px;font-size:56px">What should it show now?</div>
+ <div class="kv" id="kk" style="left:140px;top:870px;background:var(--yellow);color:#081124">KEY = name</div>
+ <div class="kv" id="kvv" style="left:600px;top:870px;background:var(--green);color:#081124">VALUE = runs</div>
+ <div class="tag" id="t1" style="top:1000px;font-size:52px">A <span class="cy">dictionary</span> works like this scoreboard</div>
+ <div class="pill" id="pa" style="left:120px;top:1010px;background:rgba(61,220,132,.2);border:4px solid var(--green);color:var(--green)">➕ ADD a new batter</div>
+ <div class="pill" id="pr" style="left:120px;top:1110px;background:rgba(46,197,255,.15);border:4px solid var(--cyan);color:var(--cyan)">🔍 READ by name: MAYA → 0</div>
+</div>
+<div id="code">
+ <div class="l" id="A0">scores<span class="hb bk">[</span><span class="s">"Maya"</span><span class="hb bk">]</span> <span class="hb eq">=</span> <span class="n">0</span>    <span class="cm">← add</span></div>
+ <div class="l" id="A1"><span class="f">print</span>(scores<span class="hb bk">[</span><span class="s">"Maya"</span><span class="hb bk">]</span>) <span class="cm">← read</span></div>
+</div>
+<div class="note" id="n0" style="top:520px"><span class="mono y">[ ]</span> hold the name</div>
+<div class="note" id="n1" style="top:610px"><span class="mono y">=</span> puts the value under it</div>
+<div class="ob" id="o0" style="left:330px;top:760px"><span>OUTPUT</span><b>0</b></div>
+<div id="code2">
+ <div class="l" id="L0">scores = {<span class="s">"Arjun"</span>: <span class="n">25</span>}</div>
+ <div class="l" id="L1">scores[<span class="s">"Arjun"</span>] = <span class="n">29</span></div>
+ <div class="l" id="L2"><span class="f">print</span>(scores[<span class="s">"Arjun"</span>])</div>
+</div>
+<div class="ch" id="A" style="top:600px">A) 25</div>
+<div class="ch" id="B" style="top:720px">B) 29</div>
+<div class="ch" id="C" style="top:840px">C) 25, 29<span class="x">❌</span></div>
+<div class="ch" id="D" style="top:960px">D) Error<span class="x">❌</span></div>
+<div id="cd"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+<div class="ob" id="out" style="left:60px"><span>OUTPUT</span><b>29</b></div>
+<div id="mini"><div class="nm">ARJUN</div><div class="o">25</div><div class="w">29</div></div>
+<div class="tag" id="p0" style="top:1380px;font-size:48px">Same name → the old value is <span class="y">replaced</span></div>
+<div class="tag" id="p1" style="top:1470px;font-size:44px">Not both scores. <span class="r">Not an error.</span></div>
+<div class="g" id="fin" style="opacity:0">
+ <div class="rc" id="r0" style="top:460px"><b style="background:var(--green)">ADD</b><span>scores[<span class="s">"Maya"</span>] = <span class="n">0</span></span></div>
+ <div class="rc" id="r1" style="top:610px"><b style="background:var(--cyan)">READ</b><span>scores[<span class="s">"Maya"</span>]</span></div>
+ <div class="rc" id="r2" style="top:760px"><b style="background:var(--yellow)">CHANGE</b><span>scores[<span class="s">"Arjun"</span>] = <span class="n">29</span></span></div>
+ <div class="tag" id="e0" style="top:950px;font-size:38px;white-space:nowrap"><span class="gr">new name</span> adds · <span class="cy">name</span> reads · <span class="y">same name</span> changes</div>
+ <div class="tag" id="e1" style="top:1110px;font-size:50px">Next: <span class="cy">dictionary</span> or <span class="y">list</span>? Which one when?</div>
+ <div class="tag" id="e2" style="top:1200px;font-size:40px;color:#b8c7e0">EP43: Lists or dictionaries?</div>
+</div>
+<div id="prog"></div>
+</div></div>
+<script>
+const tl=gsap.timeline({paused:true});
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.4,immediateRender:false},t); if(d) tl.to(id,{opacity:0,duration:.3},d);};
+tl.to("#prog",{scaleX:1,duration:68.6,ease:"none"},0);
+show("#c0",0.05,null);
+// 0-9.5 the scoreboard: 25, a boundary, what now?
+tl.fromTo("#board",{opacity:0,y:30},{opacity:1,y:0,duration:.3},0);
+tl.to("#field",{opacity:1,duration:.3},0.1);
+tl.to("#asc",{scale:1.12,duration:.25,yoyo:true,repeat:1},1.8);
+tl.set("#ball",{opacity:1},4.0);
+tl.fromTo("#ball",{x:0,y:0},{x:390,y:-70,duration:1.0,ease:"power1.out",immediateRender:false},4.0);
+tl.to("#field",{borderColor:"#FFD23C",duration:.15,yoyo:true,repeat:3},5.0);
+tl.to("#ball",{opacity:0,duration:.2},5.2);
+tl.fromTo("#four",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},5.6);
+tl.to("#four",{opacity:0,duration:.3},7.2);
+show("#t0",7.4,9.5);
+tl.fromTo("#qm",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,immediateRender:false},7.5);
+tl.to("#qm",{scale:1.15,duration:.3,yoyo:true,repeat:3},7.9);
+// 9.9-17.9 a dictionary is like this scoreboard: name = key, runs = value
+tl.to("#field,#qm",{opacity:0,duration:.4},9.5);
+show("#t1",9.9,17.7);
+tl.to("#anm",{backgroundColor:"rgba(255,210,60,.35)",duration:.2},12.4);
+show("#kk",12.4,null);
+tl.to("#asc",{boxShadow:"0 0 40px rgba(61,220,132,.9)",duration:.2},14.4);
+show("#kvv",14.4,null);
+// 18.0-25.6 add a new batter, read by name
+tl.to("#kk,#kvv",{opacity:0,duration:.3},17.8);
+tl.to("#anm",{backgroundColor:"rgba(0,0,0,0)",duration:.2},17.8);
+tl.to("#asc",{boxShadow:"0 0 0px rgba(61,220,132,0)",duration:.2},17.8);
+tl.fromTo("#mrow",{opacity:0,x:-60},{opacity:1,x:0,duration:.4,immediateRender:false},18.3);
+show("#pa",18.4,null);
+tl.to("#mnm",{backgroundColor:"rgba(46,197,255,.35)",duration:.2},22.4);
+tl.to("#msc",{boxShadow:"0 0 40px rgba(46,197,255,.9)",scale:1.1,duration:.25},23.2);
+show("#pr",23.2,null);
+// 25.9-31.6 in code: [ ] and =
+tl.to("#s1,#c0",{opacity:0,duration:.4},25.6);
+tl.to("#code",{opacity:1,duration:.3},26.0);
+tl.to("#A0",{opacity:1,duration:.3},26.0);
+tl.to("#A1",{opacity:1,duration:.3},26.4);
+tl.to(".bk",{backgroundColor:"rgba(255,210,60,.45)",duration:.2},27.4);
+show("#n0",27.4,null);
+tl.to(".eq",{backgroundColor:"rgba(255,210,60,.45)",duration:.2},29.3);
+show("#n1",29.3,null);
+tl.fromTo("#o0",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.3,immediateRender:false},30.0);
+// 32.2-41.0 the test
+tl.to("#code,#n0,#n1,#o0",{opacity:0,duration:.35},31.5);
+tl.to("#code2",{opacity:1,duration:.3},32.0);
+tl.to("#L0",{opacity:1,duration:.3},32.2);
+tl.to("#L1",{opacity:1,duration:.3},35.0);
+tl.to("#L1",{backgroundColor:"rgba(46,197,255,.25)",duration:.2},35.0);
+tl.to("#L1",{backgroundColor:"rgba(46,197,255,0)",duration:.2},37.6);
+tl.to("#L2",{opacity:1,duration:.3},37.6);
+tl.fromTo(".ch",{opacity:0,x:40},{opacity:1,x:0,duration:.3,stagger:.12,immediateRender:false},37.8);
+// 41.05-46.0 five seconds to think
+tl.to("#cd",{opacity:1,duration:.3},40.9);
+[0,1,2,3,4].forEach(k=>{tl.fromTo("#cd span:nth-child("+(k+1)+")",{opacity:0,scale:1.5},{opacity:1,scale:1},41.05+k*.98);
+ tl.to("#cd span:nth-child("+(k+1)+")",{opacity:0,duration:.15},41.05+k*.98+.83);});
+tl.to("#cd",{opacity:0,duration:.3},46.0);
+// 46.4 answer B: 29
+tl.to("#B",{borderColor:"#3ddc84",backgroundColor:"rgba(61,220,132,.25)",scale:1.03,duration:.3},46.4);
+tl.to("#A,#C,#D",{opacity:.25,duration:.3},46.4);
+tl.fromTo("#out",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},48.0);
+// 49.4 same name -> replaced
+tl.to("#L1",{backgroundColor:"rgba(255,210,60,.3)",duration:.2},49.4);
+tl.fromTo("#mini",{opacity:0,y:30},{opacity:1,y:0,duration:.35,immediateRender:false},49.6);
+tl.to("#mini .o",{y:-60,opacity:0,duration:.5},52.3);
+tl.fromTo("#mini .w",{opacity:0,y:60},{opacity:1,y:0,duration:.5,immediateRender:false},52.4);
+show("#p0",52.1,null);
+// 54.6 not both, not an error
+tl.to("#C",{opacity:1,borderColor:"#ff4d4d",duration:.2},54.6); tl.to("#C .x",{opacity:1,duration:.2},54.6);
+tl.to("#D",{opacity:1,borderColor:"#ff4d4d",duration:.2},56.3); tl.to("#D .x",{opacity:1,duration:.2},56.3);
+show("#p1",55.2,null);
+// 58.2 recap
+tl.to("#code2,.ch,#out,#mini,#p0,#p1",{opacity:0,duration:.4},57.9);
+tl.to("#fin",{opacity:1,duration:.1},58.3);
+tl.to("#c0",{opacity:1,duration:.4},58.3);
+tl.fromTo("#r0",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,immediateRender:false},59.0);
+tl.fromTo("#r1",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,immediateRender:false},60.4);
+tl.fromTo("#r2",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,immediateRender:false},61.7);
+show("#e0",62.4,null);
+show("#e1",64.2,null); show("#e2",65.2,null);
+tl.to("#root",{opacity:0,y:-30,duration:.6},67.9);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>

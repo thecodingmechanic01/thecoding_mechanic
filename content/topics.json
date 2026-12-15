@@ -3826,5 +3826,19 @@
    "youtube_time_utc": "10:45",
    "youtube_title": "How does your phone know Mom's number? 📱 Look it up by name #Shorts"
   }
+ },
+ {
+  "id": 42,
+  "slug": "dictionary-add-read-change",
+  "title": "Dictionaries: add, read and change an entry",
+  "caption": "Arjun is on 25 runs. He hits a boundary: four more. What should the scoreboard show now? 🏏\n\nA dictionary works like a scoreboard: you add a new name, read a value by its name, and change a value when it goes up.\n\nQuick check: scores = {\"Arjun\": 25}, then scores[\"Arjun\"] = 29. What does print(scores[\"Arjun\"]) show? Comment your answer.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep42_index.html",
+  "script": "content/drafts/stories/ep42_script.md",
+  "voice_file": "content/drafts/stories/ep42_vo_elevenlabs.mp3",
+  "video": "output/ep42_story/ep42.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 68.6
  }
 ]
