@@ -3858,5 +3858,19 @@
    "youtube_time_utc": "16:45",
    "youtube_title": "Arjun hits a boundary. What should the scoreboard show? 🏏 #Shorts"
   }
+ },
+ {
+  "id": 43,
+  "slug": "lists-or-dictionaries",
+  "title": "Lists or dictionaries: which one to use?",
+  "caption": "You need the third book in a series, and the chilli from the spice rack. Do you find each one by its position, or by its name? 📚🌶️\n\nA list keeps things in order and you read them by position. A dictionary lets you look things up by a name.\n\nQuick check: a train's stops in order, or each friend's birthday found by their name. List or dictionary for each? Comment your answers.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep43_index.html",
+  "script": "content/drafts/stories/ep43_script.md",
+  "voice_file": "content/drafts/stories/ep43_vo_elevenlabs.mp3",
+  "video": "output/ep43_story/ep43.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 85.5
  }
 ]

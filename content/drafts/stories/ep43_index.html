@@ -1,0 +1,159 @@
+<!doctype html><html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+:root{--navy:#081124;--navy2:#0E1E3A;--cyan:#2EC5FF;--yellow:#FFD23C;--white:#F0F6FF;--red:#ff4d4d;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:"DejaVu Sans","Noto Color Emoji",sans-serif;color:var(--white)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--navy2) 0%,var(--navy) 70%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,197,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(46,197,255,.07) 2px,transparent 2px);background-size:60px 60px}
+#badge{position:absolute;left:60px;top:110px;padding:12px 26px;border:2px solid rgba(46,197,255,.5);border-radius:30px;background:rgba(46,197,255,.1);color:var(--cyan);font-weight:800;font-size:28px}
+#ep{position:absolute;right:60px;top:110px;padding:12px 26px;border-radius:30px;background:rgba(255,210,60,.12);color:var(--yellow);font-weight:800;font-size:28px;border:2px solid rgba(255,210,60,.5)}
+#topic{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+.g{position:absolute;inset:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;font-size:62px;opacity:0}
+.y{color:var(--yellow)}.r{color:var(--red)}.gr{color:var(--green)}.cy{color:var(--cyan)}.mono{font-family:"DejaVu Sans Mono",monospace}
+
+.pan{position:absolute;top:400px;width:460px;height:620px;border-radius:30px;border:5px solid #3b4e6b;background:rgba(4,10,22,.85);opacity:0}
+.pan .ph{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:34px;font-weight:900;letter-spacing:2px}
+.shelf{position:absolute;left:30px;right:30px;top:520px;height:18px;border-radius:6px;background:#8a5a33}
+.bk{position:absolute;top:150px;width:110px;height:370px;border-radius:10px 10px 4px 4px;border:4px solid rgba(255,255,255,.25);text-align:center}
+.bk b{display:block;margin-top:40px;font-size:84px;font-weight:900;color:#fff}
+.bk i{display:block;margin-top:30px;font-style:normal;font-size:26px;font-weight:900;color:rgba(255,255,255,.8);letter-spacing:2px}
+.jar{position:absolute;width:190px;height:210px;border-radius:30px 30px 20px 20px;border:5px solid rgba(255,255,255,.35);text-align:center}
+.jar .lid{position:absolute;left:30px;right:30px;top:-26px;height:28px;border-radius:8px;background:#4d6690}
+.jar .lb{position:absolute;left:10px;right:10px;top:80px;padding:8px 0;border-radius:10px;background:#fbf8ef;color:#1b2333;font-size:26px;font-weight:900}
+.jar .no{position:absolute;left:0;right:0;top:24px;font-size:30px;font-weight:900;color:#fff;opacity:0}
+.jar .mk{position:absolute;right:-10px;top:-20px;font-size:50px;opacity:0}
+#hand{position:absolute;font-size:90px;opacity:0;z-index:6}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:54px;font-weight:900;opacity:0}
+.lt{position:absolute;top:1060px;width:460px;text-align:center;font-size:44px;font-weight:900;opacity:0}
+.qc{position:absolute;left:60px;width:960px;padding:30px;border-radius:30px;border:5px solid var(--cyan);background:rgba(4,10,22,.94);text-align:center;opacity:0}
+.qc .qt{font-size:52px;font-weight:900;line-height:66px}
+.pod{display:inline-block;margin:26px 14px 0;width:200px;padding:16px 0;border-radius:18px;font-size:44px;font-weight:900;background:#1d2c48}
+.mrow{font-family:"DejaVu Sans Mono",monospace;font-size:46px;font-weight:700;line-height:66px;margin-top:6px}
+.btn{position:absolute;top:1060px;width:440px;height:130px;border-radius:30px;border:6px solid #3b4e6b;background:rgba(4,10,22,.9);text-align:center;line-height:118px;font-size:56px;font-weight:900;opacity:0}
+#cd{position:absolute;left:440px;top:1280px;width:200px;height:200px;border-radius:100px;border:10px solid var(--yellow);opacity:0}
+#cd span,#cd2 span{position:absolute;inset:0;text-align:center;line-height:180px;font-weight:900;font-size:110px;opacity:0}
+#cd2{position:absolute;left:440px;top:1280px;width:200px;height:200px;border-radius:100px;border:10px solid var(--yellow);opacity:0}
+.cc{position:absolute;left:60px;width:960px;padding:20px 30px 24px;border-radius:26px;border:5px solid var(--yellow);background:rgba(4,10,22,.95);opacity:0}
+.cc .h{font-size:36px;font-weight:900;margin-bottom:6px}
+.l{font-family:"DejaVu Sans Mono",monospace;font-weight:700;font-size:42px;line-height:64px;white-space:pre}
+.s{color:#c3e88d}.n{color:#f78c6c}.cm{color:#7d8db0}
+#prog{position:absolute;left:0;bottom:0;height:10px;width:1080px;background:var(--cyan);transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.5" data-width="1080" data-height="1920">
+<div id="grid" class="clip" data-start="0" data-duration="85.5" data-track-index="0"></div>
+<div class="clip" data-start="0" data-duration="85.5" data-track-index="1"><div id="badge">THE CODING MECHANIC</div><div id="ep">EP 43</div><div id="topic">LISTS OR DICTIONARIES?</div></div>
+<div class="clip" data-start="0" data-duration="85.5" data-track-index="2">
+<div class="c" id="c0" style="top:262px;font-size:42px"><span class="cy">LIST</span> = ORDER · <span class="y">DICTIONARY</span> = NAME</div>
+<div class="g" id="s1">
+ <div class="pan" id="pl" style="left:50px"><div class="ph cy">BOOK SERIES</div><div class="shelf"></div><div class="bk" id="b0" style="left:40px;background:#2b6cb0"><b>1</b><i>BOOK</i></div><div class="bk" id="b1" style="left:175px;background:#9b2c2c"><b>2</b><i>BOOK</i></div><div class="bk" id="b2" style="left:310px;background:#2f855a"><b>3</b><i>BOOK</i></div></div>
+ <div class="pan" id="pr" style="left:570px"><div class="ph y">SPICE RACK</div><div class="jar" id="j0" style="left:25px;top:150px;background:#3a3a3a"><div class="lid"></div><div class="lb">PEPPER</div><div class="no">jar 1</div><div class="mk">❌</div></div><div class="jar" id="j1" style="left:240px;top:150px;background:#d69e2e"><div class="lid"></div><div class="lb">TURMERIC</div><div class="no">jar 2</div><div class="mk">❌</div></div><div class="jar" id="j2" style="left:25px;top:420px;background:#8b5a2b"><div class="lid"></div><div class="lb">CUMIN</div><div class="no">jar 3</div><div class="mk">❌</div></div><div class="jar" id="j3" style="left:240px;top:420px;background:#c53030"><div class="lid"></div><div class="lb">CHILLI</div><div class="no">jar 4</div><div class="mk">✅</div></div></div>
+ <div id="hand">👈</div>
+ <div class="lt" id="q0" style="left:50px"><span class="cy">by POSITION?</span></div>
+ <div class="lt" id="q1" style="left:570px"><span class="y">by NAME?</span></div>
+ <div class="lt" id="lL" style="left:50px;font-size:40px"><span class="cy">LIST</span> = POSITION<br>/ ORDER</div>
+ <div class="lt" id="lD" style="left:570px;font-size:40px"><span class="y">DICTIONARY</span> = NAME<br>/ KEY</div>
+ <div class="tag" id="m0" style="top:1110px;font-size:46px">In a <span class="cy">list</span>: check jar after jar… 🐢</div>
+ <div class="tag" id="m1" style="top:1200px;font-size:46px">In a <span class="y">dictionary</span>: ask for chilli directly ⚡</div>
+</div>
+<div class="g" id="s2" style="opacity:0">
+ <div class="tag" id="yt" style="top:400px;font-size:72px;color:var(--yellow)">YOUR TURN!</div>
+ <div class="qc" id="Q1" style="top:520px"><div class="qt">🏁 The finishing order of a race</div><div class="pod">1st</div><div class="pod">2nd</div><div class="pod">3rd</div></div>
+ <div class="qc" id="Q2" style="top:520px;border-color:var(--yellow)"><div class="qt">📝 Each student's marks,<br>found by name</div><div class="mrow">Riya 82 · Sam 74 · Zoya 91</div></div>
+ <div class="btn" id="bL" style="left:60px">LIST</div>
+ <div class="btn" id="bD" style="left:580px">DICTIONARY</div>
+ <div id="cd"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+ <div id="cd2"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+ <div class="tag" id="w1" style="top:1260px;font-size:50px">The <span class="cy">order</span> is the whole point</div>
+ <div class="tag" id="w2" style="top:1260px;font-size:50px">Look each student up <span class="y">by name</span></div>
+</div>
+<div class="g" id="s3" style="opacity:0">
+ <div class="cc" id="k0" style="top:440px;border-color:var(--cyan)"><div class="h cy">LIST: read by position</div><div class="l">race = [<span class="s">"Riya"</span>, <span class="s">"Sam"</span>, <span class="s">"Zoya"</span>]</div><div class="l">race[<span class="n">0</span>]       <span class="cm">→</span> <span class="gr">Riya</span>  <span class="cm">(1st place)</span></div></div>
+ <div class="cc" id="k1" style="top:760px"><div class="h y">DICTIONARY: read by name</div><div class="l">marks = {<span class="s">"Riya"</span>: <span class="n">82</span>, <span class="s">"Sam"</span>: <span class="n">74</span>}</div><div class="l">marks[<span class="s">"Riya"</span>] <span class="cm">→</span> <span class="gr">82</span></div></div>
+ <div class="tag" id="r0" style="top:1110px;font-size:48px"><span class="cy">LIST</span> → positions &amp; order</div>
+ <div class="tag" id="r1" style="top:1190px;font-size:48px"><span class="y">DICTIONARY</span> → look up by name</div>
+ <div class="tag" id="x0" style="top:1340px;font-size:46px">Next: every item <span class="gr">only once</span>? That's a <span class="gr">SET</span></div>
+ <div class="tag" id="x1" style="top:1420px;font-size:40px;color:#b8c7e0">EP44: Sets: each item only once</div>
+</div>
+<div id="prog"></div>
+</div></div>
+<script>
+const tl=gsap.timeline({paused:true});
+const show=(id,t,d)=>{tl.fromTo(id,{opacity:0,y:20},{opacity:1,y:0,duration:.4,immediateRender:false},t); if(d) tl.to(id,{opacity:0,duration:.3},d);};
+const lit=(id,c,t)=>tl.to(id,{boxShadow:"0 0 50px "+c,borderColor:"#fff",duration:.2},t);
+const unlit=(id,t)=>tl.to(id,{boxShadow:"0 0 0px rgba(0,0,0,0)",borderColor:"rgba(255,255,255,.3)",duration:.2},t);
+tl.to("#prog",{scaleX:1,duration:85.5,ease:"none"},0);
+show("#c0",0.05,67.6);
+// 0-7.6 hook: third book? chilli?
+tl.fromTo("#pl",{opacity:0,x:-40},{opacity:1,x:0,duration:.35},0);
+tl.fromTo("#pr",{opacity:0,x:40},{opacity:1,x:0,duration:.35},0.1);
+lit("#b2","rgba(46,197,255,.9)",0.9); tl.to("#b2",{y:-30,duration:.3},0.9);
+lit("#j3","rgba(255,210,60,.9)",2.3); tl.to("#j3",{scale:1.06,duration:.3},2.3);
+show("#q0",4.6,7.6); show("#q1",6.4,7.6);
+// 7.9-17.2 lists: order matters, books 1 2 3
+tl.to("#b2",{y:0,duration:.3},7.7); unlit("#b2",7.7);
+tl.to("#j3",{scale:1,duration:.3},7.7); unlit("#j3",7.7);
+tl.to("#pr",{opacity:.3,duration:.4},7.8);
+lit("#pl","rgba(46,197,255,.6)",7.9);
+show("#lL",8.0,null);
+[12.6,13.4,14.2].forEach((t,k)=>{lit("#b"+k,"rgba(46,197,255,.9)",t); tl.to("#b"+k,{y:-30,duration:.25},t); if(k<2){unlit("#b"+k,t+.7); tl.to("#b"+k,{y:0,duration:.25},t+.7);}});
+// 17.6-28.5 dictionary: the label
+tl.to("#pl",{opacity:.3,boxShadow:"0 0 0px rgba(0,0,0,0)",duration:.4},17.4);
+tl.to("#b2",{y:0,duration:.3},17.4); unlit("#b2",17.4);
+tl.to("#pr",{opacity:1,duration:.4},17.5);
+tl.to(".jar .no",{opacity:1,duration:.3},19.7);
+tl.to(".jar .no",{opacity:.15,duration:.3},21.6);
+tl.set("#hand",{left:985,top:1150},0);
+tl.to("#hand",{opacity:1,duration:.2},22.3);
+tl.to("#hand",{left:985,top:860,duration:.6,ease:"power2.out"},22.4);
+lit("#j3","rgba(255,210,60,.9)",23.0); tl.to("#j3",{scale:1.06,duration:.3},23.0);
+show("#lD",24.9,null);
+// 28.9-37.7 the common mistake: jar after jar
+tl.to("#pl,#lL,#lD,#hand",{opacity:0,duration:.4},28.6);
+tl.to("#j3",{scale:1,duration:.3},28.6); unlit("#j3",28.6);
+tl.to("#pr",{left:310,duration:.5,ease:"power2.inOut"},28.8);
+show("#m0",29.0,null);
+[31.3,32.1,32.9].forEach((t,k)=>{lit("#j"+k,"rgba(255,77,77,.9)",t); tl.to("#j"+k+" .mk",{opacity:1,duration:.15},t+.2); unlit("#j"+k,t+.7);});
+lit("#j3","rgba(61,220,132,.9)",33.8); tl.to("#j3 .mk",{opacity:1,duration:.15},34.0);
+show("#m1",35.2,null);
+tl.to("#j0 .mk,#j1 .mk,#j2 .mk",{opacity:0,duration:.2},35.2);
+tl.to("#j0,#j1,#j2",{opacity:.35,duration:.3},35.3);
+tl.to("#j3",{scale:1.1,duration:.25,yoyo:true,repeat:1},36.0);
+// 38.1-49.4 question 1: race order
+tl.to("#s1",{opacity:0,duration:.4},37.7);
+tl.to("#s2",{opacity:1,duration:.1},38.1);
+show("#yt",38.15,null);
+tl.fromTo("#Q1",{opacity:0,y:30},{opacity:1,y:0,duration:.4,immediateRender:false},40.2);
+tl.fromTo("#bL,#bD",{opacity:0,y:30},{opacity:1,y:0,duration:.35,stagger:.15,immediateRender:false},42.7);
+tl.to("#cd",{opacity:1,duration:.3},44.35);
+[0,1,2,3,4].forEach(k=>{tl.fromTo("#cd span:nth-child("+(k+1)+")",{opacity:0,scale:1.5},{opacity:1,scale:1},44.5+k*.98);
+ tl.to("#cd span:nth-child("+(k+1)+")",{opacity:0,duration:.15},44.5+k*.98+.83);});
+tl.to("#cd",{opacity:0,duration:.3},49.4);
+// 49.5 it's a list
+tl.to("#bL",{borderColor:"#3ddc84",backgroundColor:"rgba(61,220,132,.25)",scale:1.05,duration:.3},49.5);
+tl.to("#bD",{opacity:.3,duration:.3},49.5);
+show("#w1",50.6,52.5);
+// 52.8-63.9 question 2: student marks
+tl.to("#Q1",{opacity:0,duration:.3},52.5);
+tl.to("#bL",{borderColor:"#3b4e6b",backgroundColor:"rgba(4,10,22,.9)",scale:1,duration:.3},52.6);
+tl.to("#bD",{opacity:1,duration:.3},52.6);
+tl.fromTo("#Q2",{opacity:0,y:30},{opacity:1,y:0,duration:.4,immediateRender:false},53.4);
+tl.to("#bL,#bD",{scale:1.05,duration:.2,yoyo:true,repeat:1},57.2);
+tl.to("#cd2",{opacity:1,duration:.3},58.8);
+[0,1,2,3,4].forEach(k=>{tl.fromTo("#cd2 span:nth-child("+(k+1)+")",{opacity:0,scale:1.5},{opacity:1,scale:1},58.95+k*.98);
+ tl.to("#cd2 span:nth-child("+(k+1)+")",{opacity:0,duration:.15},58.95+k*.98+.83);});
+tl.to("#cd2",{opacity:0,duration:.3},63.85);
+// 64.0 it's a dictionary
+tl.to("#bD",{borderColor:"#3ddc84",backgroundColor:"rgba(61,220,132,.25)",scale:1.05,duration:.3},64.0);
+tl.to("#bL",{opacity:.3,duration:.3},64.0);
+show("#w2",65.4,null);
+// 67.8 code, recap, next
+tl.to("#s2",{opacity:0,duration:.4},67.5);
+tl.to("#s3",{opacity:1,duration:.1},67.9);
+tl.fromTo("#k0",{opacity:0,x:-40},{opacity:1,x:0,duration:.4,immediateRender:false},68.8);
+tl.fromTo("#k1",{opacity:0,x:-40},{opacity:1,x:0,duration:.4,immediateRender:false},71.0);
+show("#r0",74.0,null); show("#r1",76.6,null);
+show("#x0",79.5,null); show("#x1",83.3,null);
+tl.to("#root",{opacity:0,y:-30,duration:.6},84.8);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>
