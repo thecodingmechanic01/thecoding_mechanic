@@ -3871,6 +3871,24 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 85.5
+  "length_s": 85.5,
+  "approved": {
+   "date": "2026-12-16",
+   "by": "owner",
+   "video": "output/ep43_story/ep43.mp4",
+   "sha256": "e3dab70fc4977ee536d3de4db649c88ec0e927b14c786d5f870d4334e760383b",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_nAFXzq-cDrah/files/ywigfdo3htra",
+   "length_s": 85.5
+  },
+  "posted": {
+   "date": "2026-12-16",
+   "media_id": "18160055482539594",
+   "time_utc": "16:37",
+   "slot": "manual (owner said post)",
+   "permalink": "https://www.instagram.com/reel/DhBDEXUh4dp/",
+   "youtube_id": "HyTDeGgqdBY",
+   "youtube_time_utc": "16:36",
+   "youtube_title": "Third book or the chilli jar: position or name? 📚🌶️ #Shorts"
+  }
  }
 ]
