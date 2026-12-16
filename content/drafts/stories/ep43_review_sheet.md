@@ -1,6 +1,6 @@
 # EP43 review sheet: Lists or dictionaries, which one to use? (85.5 s)
 
-Video: output/ep43_story/ep43.mp4 · sha256 732c234c48e492e096b9ddcc0827a3a3ca5004e86420d669ca284a34240099e8
+Video: output/ep43_story/ep43.mp4 · sha256 e3dab70fc4977ee536d3de4db649c88ec0e927b14c786d5f870d4334e760383b
 Voice: Bella, eleven_v4, one take (550 credits). Two 5 s thinking gaps inserted at 44.5 s and 58.9 s.
 Times come from the pauses in the voice (no transcript), so they are within about half a second.
 
