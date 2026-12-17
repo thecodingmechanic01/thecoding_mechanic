@@ -3903,6 +3903,23 @@
   "voice": "elevenlabs bella eleven_v4",
   "renderer": "hyperframes-story",
   "script_by": "owner",
-  "length_s": 82.5
+  "length_s": 82.5,
+  "approved": {
+   "date": "2026-12-17",
+   "by": "owner",
+   "video": "output/ep44_story/ep44.mp4",
+   "sha256": "77aa7595c9a7b71602002e288beb2ccaeb9a31b2433df1330314bca6b628b4e2",
+   "s3key": "session_scope/ok_pzbNNo5ZrxUx/pr_xmXXg5w4bSVo/trs_KVVZ72kN8V1W/files/d7etf9uu1pya",
+   "length_s": 82.5
+  },
+  "posted": {
+   "date": "2026-12-17",
+   "media_id": "18136385048493663",
+   "time_utc": "05:45",
+   "slot": "manual (owner said post)",
+   "permalink": "https://www.instagram.com/reel/DhCdN_9BMeQ/",
+   "youtube_pending": "upload quota exceeded at 05:44 UTC; retry after the daily reset (08:00 UTC)",
+   "youtube_title": "Asha arrives twice. Does she go on the list twice? 🎉 #Shorts"
+  }
  }
 ]
