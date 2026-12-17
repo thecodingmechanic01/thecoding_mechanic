@@ -3890,5 +3890,19 @@
    "youtube_time_utc": "16:36",
    "youtube_title": "Third book or the chilli jar: position or name? 📚🌶️ #Shorts"
   }
+ },
+ {
+  "id": 44,
+  "slug": "sets-each-item-only-once",
+  "title": "Sets: each item only once",
+  "caption": "Asha arrives at the party, then arrives again. Should her name go on the guest list twice? 🎉📋\n\nA set keeps each item only once. Add the same item again and nothing changes. One catch: a set doesn't keep the order you added things in.\n\nQuick check: a set gets red, blue, red, green, blue. How many colours does it hold? Comment your answer.\n\n#LearnToCode #CodingForBeginners #ProgrammingBasics #TechEducation #CodeNewbie",
+  "page": "content/drafts/stories/ep44_index.html",
+  "script": "content/drafts/stories/ep44_script.md",
+  "voice_file": "content/drafts/stories/ep44_vo_elevenlabs.mp3",
+  "video": "output/ep44_story/ep44.mp4",
+  "voice": "elevenlabs bella eleven_v4",
+  "renderer": "hyperframes-story",
+  "script_by": "owner",
+  "length_s": 82.5
  }
 ]
